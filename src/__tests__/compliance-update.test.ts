@@ -19,8 +19,8 @@ const service = vi.hoisted(() => ({
   getComplianceDocumentById: vi.fn(),
   updateComplianceDocument: vi.fn()
 }));
-vi.mock('$server/services/complianceService', () => service);
-vi.mock('$server/config/logger', () => ({ default: { error: vi.fn() } }));
+vi.mock('#server/services/complianceService', () => service);
+vi.mock('#server/config/logger', () => ({ default: { error: vi.fn() } }));
 import { PUT } from '../routes/api/vehicles/[id]/compliance/[complianceId]/+server';
 
 beforeEach(() => {
