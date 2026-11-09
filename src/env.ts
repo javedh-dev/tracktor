@@ -1,6 +1,6 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 
-// All variables are optional; defaults live in $lib/config/env*.ts
+// All variables are optional; defaults live in #lib/config/env*.ts
 const optional = (value: string | undefined) => value;
 
 export const variables = defineEnvVars({
@@ -17,6 +17,13 @@ export const variables = defineEnvVars({
   LOG_LEVEL: { schema: optional },
   LOG_REQUESTS: { schema: optional },
   NODE_ENV: { schema: optional },
+  OIDC_ENABLED: { schema: optional },
+  OIDC_ISSUER: { schema: optional },
+  OIDC_CLIENT_ID: { schema: optional },
+  OIDC_CLIENT_SECRET: { schema: optional },
+  OIDC_REDIRECT_URI: { schema: optional },
+  OIDC_SCOPES: { schema: optional },
+  OIDC_DISABLE_LOCAL_AUTH: { schema: optional },
   RUNTIME: { schema: optional },
   UPLOADS_DIR: { schema: optional }
 });
