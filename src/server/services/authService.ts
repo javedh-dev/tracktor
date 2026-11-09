@@ -1,4 +1,4 @@
-import { credentialsSchema } from '#lib/domain/auth';
+import { credentialsSchema, usernameSchema, passwordSchema } from '#lib/domain/auth';
 import bcrypt from 'bcrypt';
 import { AppError } from '../exceptions/AppError';
 import { Status } from '../exceptions/AppError';
@@ -134,7 +134,7 @@ export const updateUserProfile = async (
       throw new AppError('Username already exists', Status.BAD_REQUEST);
     }
 
-    updates.username = data.username;
+    updates.username = usernameSchema.parse(data.username);
   }
 
   // Handle password update
@@ -148,7 +148,7 @@ export const updateUserProfile = async (
       throw new AppError('Current password is incorrect', Status.UNAUTHORIZED);
     }
 
-    updates.passwordHash = await hashPassword(data.newPassword);
+    updates.passwordHash = await hashPassword(passwordSchema.parse(data.newPassword));
   }
 
   if (Object.keys(updates).length === 0) {
@@ -157,5 +157,7 @@ export const updateUserProfile = async (
 
   await db.update(schema.usersTable).set(updates).where(eq(schema.usersTable.id, userId));
 
+  if (updates.passwordHash)
+    await db.delete(schema.sessionsTable).where(eq(schema.sessionsTable.userId, userId));
   return { id: user.id, username: updates.username || user.username };
 };

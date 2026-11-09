@@ -15,6 +15,7 @@ const existing = {
   notes: null,
   attachment: 'invoice.pdf'
 };
+const user = { id: 'driver-id', username: 'driver', role: 'driver', isActive: true } as const;
 const service = vi.hoisted(() => ({
   getComplianceDocumentById: vi.fn(),
   updateComplianceDocument: vi.fn()
@@ -26,11 +27,12 @@ import { PUT } from '../routes/api/vehicles/[id]/compliance/[complianceId]/+serv
 beforeEach(() => {
   vi.clearAllMocks();
   service.getComplianceDocumentById.mockResolvedValue(existing);
-  service.updateComplianceDocument.mockImplementation(async (_v, _id, body) => body);
+  service.updateComplianceDocument.mockImplementation(async (_access, _v, _id, body) => body);
 });
 
 it('updates a refined compliance schema and preserves omitted fields (#242)', async () => {
   const response = await PUT({
+    locals: { user },
     params: { id: existing.vehicleId, complianceId: existing.id },
     request: new Request('http://localhost/api/compliance', {
       method: 'PUT',
@@ -38,7 +40,13 @@ it('updates a refined compliance schema and preserves omitted fields (#242)', as
     })
   } as any);
   expect(response.status).toBe(200);
+  expect(service.getComplianceDocumentById).toHaveBeenCalledWith(
+    user,
+    existing.vehicleId,
+    existing.id
+  );
   expect(service.updateComplianceDocument).toHaveBeenCalledWith(
+    user,
     existing.vehicleId,
     existing.id,
     expect.objectContaining({ issuer: 'Updated insurer', attachment: 'invoice.pdf' })
@@ -53,6 +61,7 @@ it('retains the other-type label invariant on partial updates', async () => {
   });
   await expect(
     PUT({
+      locals: { user },
       params: { id: existing.vehicleId, complianceId: existing.id },
       request: new Request('http://localhost/api/compliance', {
         method: 'PUT',
