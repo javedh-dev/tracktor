@@ -3,7 +3,7 @@
   import FuelLogImportForm from './FuelLogImportForm.svelte';
   import FuelLogList from './FuelLogList.svelte';
   import { sheetStore } from '$stores/sheet.svelte';
-  import { fuel_import_title, fuel_add_title } from '$lib/paraglide/messages/_index.js';
+  import { fuel_import_title, fuel_add_title } from '$lib/paraglide/messages';
 </script>
 
 <FuelLogList

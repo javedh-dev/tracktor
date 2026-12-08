@@ -38,7 +38,7 @@ Note: test coverage is currently minimal (essentially a placeholder in `src/__te
 
 ## Architecture
 
-### Path aliases (defined in `svelte.config.js`)
+### Path aliases (defined in the `sveltekit()` options in `vite.config.js`)
 
 `$lib` → `src/lib`, `$ui` → `src/lib/components/ui`, `$appui` → `src/lib/components/app`, `$layout` → `src/lib/components/layout`, `$feature` → `src/lib/components/feature`, `$stores` → `src/lib/stores`, `$services` → `src/lib/services`, `$helper` → `src/lib/helper`, `$dashboard` → `src/lib/components/dashboard`, `$server` → `src/server`. Prefer these aliases over long relative paths.
 

@@ -88,7 +88,7 @@ This is a recent change: the previous client-only `src/routes/dashboard/+layout.
 ## Conventions
 
 - **ESM only** (`"type": "module"` in `package.json`).
-- **Aliases** from `svelte.config.js` are preferred over `../../../` relative paths.
+- **Aliases** from `vite.config.js` are preferred over `../../../` relative paths.
 - **Svelte 5 runes** are used in newer components and stores; legacy store usage is being phased out.
 - **Strict TypeScript** is expected; annotate public APIs and shared helpers.
 - **Zod** is the canonical validation library for domain entities.

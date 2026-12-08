@@ -31,7 +31,7 @@
     maintenance_stat_due_soon,
     maintenance_tab_overview,
     maintenance_tab_history
-  } from '$lib/paraglide/messages/_index.js';
+  } from '$lib/paraglide/messages';
 
   let lastScopeKey: string | undefined;
 

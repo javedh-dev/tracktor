@@ -9,7 +9,7 @@
   import Wrench from '@lucide/svelte/icons/wrench';
   import Bell from '@lucide/svelte/icons/bell';
   import { ACCENT } from '$lib/helper/accent-color.helper';
-  import { widget_calendar_no_activity_or_reminders } from '$lib/paraglide/messages/_index.js';
+  import { widget_calendar_no_activity_or_reminders } from '$lib/paraglide/messages';
 
   let { summary, loading }: { summary: DashboardSummary | null; loading: boolean } = $props();
 

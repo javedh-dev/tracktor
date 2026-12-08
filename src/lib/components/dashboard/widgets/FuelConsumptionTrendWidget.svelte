@@ -4,7 +4,7 @@
   import { chartStore } from '$stores/chart.svelte';
   import { fuelLogStore } from '$stores/fuel-log.svelte';
   import { vehicleStore } from '$stores/vehicle.svelte';
-  import { widget_fuel_consumption_trend } from '$lib/paraglide/messages/_index.js';
+  import { widget_fuel_consumption_trend } from '$lib/paraglide/messages';
   import { getLocale } from '$lib/paraglide/runtime.js';
   import { formatDate } from '$lib/helper/format.helper';
 

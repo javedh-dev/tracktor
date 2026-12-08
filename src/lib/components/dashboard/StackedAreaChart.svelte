@@ -14,7 +14,7 @@
     reports_type_fuel,
     reports_type_maintenance,
     reports_type_compliance
-  } from '$lib/paraglide/messages/_index.js';
+  } from '$lib/paraglide/messages';
   import { formatCurrency, formatDate } from '$lib/helper/format.helper';
   import { getLocale } from '$lib/paraglide/runtime.js';
 

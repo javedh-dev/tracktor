@@ -7,7 +7,7 @@
   import type { Vehicle } from '$lib/domain/vehicle';
   import VehicleTypeBadge from '$feature/vehicle/VehicleTypeBadge.svelte';
   import { cn } from '$lib/utils';
-  import { vehicle_scope_all } from '$lib/paraglide/messages/_index.js';
+  import { vehicle_scope_all } from '$lib/paraglide/messages';
 
   let {
     vehicles,

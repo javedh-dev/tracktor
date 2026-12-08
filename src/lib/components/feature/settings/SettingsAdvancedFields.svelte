@@ -17,9 +17,9 @@
   <Form.Field {form} name="customCss" class="w-full">
     <Form.Control>
       {#snippet children({ props })}
-        <FormLabel description={m.settings_desc_custom_css()}
-          >{m.settings_label_custom_css()}</FormLabel
-        >
+        <FormLabel description={m.settings_desc_custom_css()}>
+          {m.settings_label_custom_css()}
+        </FormLabel>
         <Textarea
           {...props}
           placeholder={m.settings_custom_css_placeholder()}

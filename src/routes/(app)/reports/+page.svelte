@@ -24,7 +24,7 @@
     reports_chart_breakdown_title,
     reports_chart_trend_title,
     reports_chart_trend_unavailable
-  } from '$lib/paraglide/messages/_index.js';
+  } from '$lib/paraglide/messages';
 
   onMount(() => {
     dashboardStore.fetchSummary();

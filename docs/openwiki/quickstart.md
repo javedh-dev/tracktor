@@ -36,7 +36,7 @@ This wiki is a navigation layer over the source code and the existing `docs/` gu
 | PDF         | `pdfkit` for maintenance log export     |
 | Container   | Docker / Docker Compose                 |
 
-Source of truth: `package.json`, `svelte.config.js`, `vite.config.js`, `drizzle.config.js`.
+Source of truth: `package.json`, `vite.config.js`, `src/env.ts`, `drizzle.config.js`.
 
 ## Run the project locally
 
@@ -107,7 +107,7 @@ See `git log --oneline` and `git diff HEAD` for the exact delta.
 ## Agent notes
 
 - The repo uses ESM only (`"type": "module"`).
-- Aliases are defined in `svelte.config.js`; prefer them over deep relative paths.
+- Aliases are defined in `vite.config.js`; prefer them over deep relative paths.
 - Svelte 5 runes are used in newer `.svelte` and `.svelte.ts` files.
 - Strict TypeScript is expected; avoid `any` unless the surrounding code already uses it.
 - ESLint fails on unused imports.

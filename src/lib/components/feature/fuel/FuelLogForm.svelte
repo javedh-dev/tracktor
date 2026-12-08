@@ -54,7 +54,7 @@
     fuel_toast_saved,
     fuel_toast_updated,
     fuel_toast_error_prefix
-  } from '$lib/paraglide/messages/_index.js';
+  } from '$lib/paraglide/messages';
 
   let { data } = $props();
   type CalculatedField = 'fuelAmount' | 'rate' | 'cost';
@@ -233,8 +233,9 @@
             description={selectedVehicle?.fuelType === 'electric'
               ? form_volume_energy()
               : form_volume_fuel()}
-            >{volumeLabel} ({getFuelUnit(selectedVehicle?.fuelType as string)})</FormLabel
           >
+            {volumeLabel} ({getFuelUnit(selectedVehicle?.fuelType as string)})
+          </FormLabel>
           <Input
             {...props}
             bind:value={$formData.fuelAmount}
@@ -273,8 +274,10 @@
           <FormLabel
             description={selectedVehicle?.fuelType === 'electric'
               ? form_cost_desc_ev()
-              : form_cost_desc()}>{form_cost()}</FormLabel
+              : form_cost_desc()}
           >
+            {form_cost()}
+          </FormLabel>
           <Input
             {...props}
             bind:value={$formData.cost}

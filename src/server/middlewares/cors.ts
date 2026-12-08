@@ -1,5 +1,5 @@
 import { serverEnv } from '$lib/config/env.server';
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 import type { ApiResponse } from '$lib/response';
 
 export function getCorsOrigin(request: Request): string {

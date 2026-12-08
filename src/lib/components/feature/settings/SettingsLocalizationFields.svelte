@@ -48,8 +48,9 @@
   <Form.Field {form} name="timezone" class="w-full">
     <Form.Control>
       {#snippet children({ props })}
-        <FormLabel description={m.settings_desc_timezone()}>{m.settings_label_timezone()}</FormLabel
-        >
+        <FormLabel description={m.settings_desc_timezone()}>
+          {m.settings_label_timezone()}
+        </FormLabel>
         <SearchableSelect
           bind:value={$formData.timezone}
           options={getTimezoneOptions()}
@@ -64,8 +65,9 @@
   <Form.Field {form} name="currency" class="w-full">
     <Form.Control>
       {#snippet children({ props })}
-        <FormLabel description={m.settings_desc_currency()}>{m.settings_label_currency()}</FormLabel
-        >
+        <FormLabel description={m.settings_desc_currency()}>
+          {m.settings_label_currency()}
+        </FormLabel>
         <SearchableSelect
           bind:value={$formData.currency}
           icon={Currency}
@@ -80,9 +82,9 @@
   <Form.Field {form} name="dateFormat" class="w-full">
     <Form.Control>
       {#snippet children({ props })}
-        <FormLabel description={m.settings_desc_date_format()}
-          >{m.settings_label_date_format()}</FormLabel
-        >
+        <FormLabel description={m.settings_desc_date_format()}>
+          {m.settings_label_date_format()}
+        </FormLabel>
         <Input
           {...props}
           bind:value={$formData.dateFormat}

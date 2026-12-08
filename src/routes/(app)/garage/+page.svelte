@@ -13,7 +13,7 @@
     vehicle_list_empty,
     vehicles_title,
     vehicles_description
-  } from '$lib/paraglide/messages/_index.js';
+  } from '$lib/paraglide/messages';
 </script>
 
 <div class="space-y-6">

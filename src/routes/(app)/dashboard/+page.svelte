@@ -33,7 +33,7 @@
     dashboard_cta_heading,
     dashboard_cta_description,
     dashboard_cta_button_label
-  } from '$lib/paraglide/messages/_index.js';
+  } from '$lib/paraglide/messages';
 
   let resetDialogOpen = $state(false);
 

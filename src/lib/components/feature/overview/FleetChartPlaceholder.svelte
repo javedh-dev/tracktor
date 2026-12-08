@@ -1,7 +1,7 @@
 <script lang="ts">
   import CircleSlash2 from '@lucide/svelte/icons/circle-slash-2';
   import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import { overview_chart_pick_vehicle } from '$lib/paraglide/messages/_index.js';
+  import { overview_chart_pick_vehicle } from '$lib/paraglide/messages';
 
   interface Props {
     title?: string;

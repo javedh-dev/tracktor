@@ -1,5 +1,5 @@
 import { env } from '$lib/config/env.server';
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 import { errorResponse } from './cors';
 import { AppError, Status } from '$server/exceptions/AppError';
 import { validateSession, getUsersCount } from '$server/services/authService';

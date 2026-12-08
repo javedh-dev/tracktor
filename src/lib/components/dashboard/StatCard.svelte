@@ -52,8 +52,9 @@
   <div class="flex h-full min-w-0 flex-col justify-center gap-0.5">
     <span
       class="text-foreground truncate text-2xl leading-tight font-bold tracking-tight tabular-nums"
-      >{value}</span
     >
+      {value}
+    </span>
     {@render trendBadge()}
   </div>
 {:else}
@@ -74,11 +75,12 @@
     <div class="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
       <span
         class="text-muted-foreground truncate text-[11px] font-semibold tracking-[0.08em] uppercase"
-        >{label}</span
       >
-      <span class="text-foreground truncate text-xl font-bold tracking-tight tabular-nums"
-        >{value}</span
-      >
+        {label}
+      </span>
+      <span class="text-foreground truncate text-xl font-bold tracking-tight tabular-nums">
+        {value}
+      </span>
       {@render trendBadge()}
     </div>
   </div>

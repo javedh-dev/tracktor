@@ -1,5 +1,6 @@
 import { logger } from '$server/config';
-import type { Handle, RequestEvent } from '@sveltejs/kit';
+import type { RequestEvent } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 import { env } from '$lib/config/env.server';
 
 function getClientAddress(event: RequestEvent): string {

@@ -100,9 +100,9 @@
     <Form.Field {form} name="dueDate" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.reminder_form_due_date_desc()} required
-            >{m.reminder_form_due_date_label()}</FormLabel
-          >
+          <FormLabel description={m.reminder_form_due_date_desc()} required>
+            {m.reminder_form_due_date_label()}
+          </FormLabel>
           <Input {...props} bind:value={$formData.dueDate} type="calendar" icon={Calendar1} />
         {/snippet}
       </Form.Control>
@@ -112,18 +112,18 @@
     <Form.Field {form} name="type" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.reminder_form_type_desc()} required
-            >{m.reminder_form_type_label()}</FormLabel
-          >
+          <FormLabel description={m.reminder_form_type_desc()} required>
+            {m.reminder_form_type_label()}
+          </FormLabel>
           <Select.Root bind:value={$formData.type} type="single">
             <Select.Trigger {...props} class="w-full">
               <div class="flex items-center gap-2">
                 <Layers class="h-4 w-4" />
-                <span
-                  >{$formData.type
+                <span>
+                  {$formData.type
                     ? getReminderTypeLabel($formData.type, m)
-                    : m.common_select_placeholder({ name: m.reminder_form_type_label() })}</span
-                >
+                    : m.common_select_placeholder({ name: m.reminder_form_type_label() })}
+                </span>
               </div>
             </Select.Trigger>
             <Select.Content>
@@ -140,9 +140,9 @@
     <Form.Field {form} name="remindSchedule" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.reminder_form_schedule_desc()} required
-            >{m.reminder_form_schedule_label()}</FormLabel
-          >
+          <FormLabel description={m.reminder_form_schedule_desc()} required>
+            {m.reminder_form_schedule_label()}
+          </FormLabel>
           <Select.Root bind:value={$formData.remindSchedule} type="single">
             <Select.Trigger {...props} class="w-full">
               <div class="flex items-center gap-2">
@@ -185,9 +185,9 @@
     <Form.Field {form} name="note" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.reminder_form_note_desc()}
-            >{m.reminder_form_note_label()}</FormLabel
-          >
+          <FormLabel description={m.reminder_form_note_desc()}>
+            {m.reminder_form_note_label()}
+          </FormLabel>
           <Textarea
             {...props}
             placeholder={m.reminder_form_note_placeholder()}

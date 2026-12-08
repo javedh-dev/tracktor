@@ -5,7 +5,7 @@
   import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
   import { formatCurrency, formatDate } from '$lib/helper/format.helper';
   import { ACCENT } from '$lib/helper/accent-color.helper';
-  import { vehicle_hub_activity_empty } from '$lib/paraglide/messages/_index.js';
+  import { vehicle_hub_activity_empty } from '$lib/paraglide/messages';
 
   let {
     entries,

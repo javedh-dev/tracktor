@@ -73,7 +73,7 @@
     fuel_empty_list,
     common_yes,
     common_no
-  } from '$lib/paraglide/messages/_index.js';
+  } from '$lib/paraglide/messages';
 
   interface Props {
     addAction?: (() => void) | null;
@@ -489,9 +489,9 @@
 
 {#snippet badge({ value }: { value: boolean })}
   <div class="flex flex-row justify-center">
-    <Badge variant="outline"
-      ><span>{formatTableBoolean(value, common_yes(), common_no())}</span></Badge
-    >
+    <Badge variant="outline">
+      <span>{formatTableBoolean(value, common_yes(), common_no())}</span>
+    </Badge>
   </div>
 {/snippet}
 

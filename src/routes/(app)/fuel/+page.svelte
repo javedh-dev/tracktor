@@ -24,7 +24,7 @@
     fuel_stat_entries,
     widget_fuel_consumption_trend,
     widget_mileage_overview
-  } from '$lib/paraglide/messages/_index.js';
+  } from '$lib/paraglide/messages';
 
   const fuelLogs = $derived(fuelLogStore.fuelLogs ?? []);
   const totalFuelUsed = $derived(fuelLogs.reduce((sum, l) => sum + (l.fuelAmount || 0), 0));

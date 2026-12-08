@@ -1,4 +1,4 @@
-import { env as publicEnv } from '$env/dynamic/public';
+import * as publicEnv from '$app/env/public';
 import { resolve } from '$app/paths';
 
 /**

@@ -7,7 +7,7 @@ import {
   clearNotification
 } from '$lib/services/notification.service';
 import { toast } from 'svelte-sonner';
-import * as m from '$lib/paraglide/messages/_index.js';
+import * as m from '$lib/paraglide/messages';
 
 type NotificationType = Notification['type'];
 

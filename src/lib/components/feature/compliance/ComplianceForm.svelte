@@ -118,9 +118,9 @@
       <Form.Control>
         {#snippet children({ props })}
           {@const TypeIcon = getComplianceTypeIcon($formData.type)}
-          <FormLabel description={m.compliance_form_type_desc()} required
-            >{m.compliance_form_type_label()}</FormLabel
-          >
+          <FormLabel description={m.compliance_form_type_desc()} required>
+            {m.compliance_form_type_label()}
+          </FormLabel>
           <Select.Root bind:value={$formData.type} type="single">
             <Select.Trigger {...props} class="w-full">
               <div class="flex items-center justify-start">
@@ -147,9 +147,9 @@
       <Form.Field {form} name="otherLabel" class="w-full">
         <Form.Control>
           {#snippet children({ props })}
-            <FormLabel description={m.compliance_form_other_label_desc()} required
-              >{m.compliance_form_other_label_label()}</FormLabel
-            >
+            <FormLabel description={m.compliance_form_other_label_desc()} required>
+              {m.compliance_form_other_label_label()}
+            </FormLabel>
             <Input {...props} bind:value={$formData.otherLabel} />
           {/snippet}
         </Form.Control>
@@ -159,9 +159,9 @@
 
     <Form.Field {form} name="attachment" class="w-full">
       <Form.Control>
-        <FormLabel description={m.compliance_form_attachment_desc()}
-          >{m.compliance_form_attachment_label()}</FormLabel
-        >
+        <FormLabel description={m.compliance_form_attachment_desc()}>
+          {m.compliance_form_attachment_label()}
+        </FormLabel>
         <FileDropZone
           bind:file={sf.attachment}
           existingFileUrl={existingAttachmentUrl}
@@ -175,9 +175,9 @@
     <Form.Field {form} name="issuer" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.compliance_form_issuer_desc()}
-            >{getComplianceIssuerLabel($formData.type, m)}</FormLabel
-          >
+          <FormLabel description={m.compliance_form_issuer_desc()}>
+            {getComplianceIssuerLabel($formData.type, m)}
+          </FormLabel>
           <AutocompleteInput
             {...props}
             bind:value={$formData.issuer}
@@ -193,9 +193,9 @@
     <Form.Field {form} name="documentNumber" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.compliance_form_document_number_desc()}
-            >{getComplianceDocumentNumberLabel($formData.type, m)}</FormLabel
-          >
+          <FormLabel description={m.compliance_form_document_number_desc()}>
+            {getComplianceDocumentNumberLabel($formData.type, m)}
+          </FormLabel>
           <Input {...props} bind:value={$formData.documentNumber} icon={IdCard} />
         {/snippet}
       </Form.Control>
@@ -205,9 +205,9 @@
     <Form.Field {form} name="startDate" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.compliance_form_start_date_desc()}
-            >{m.compliance_form_start_date_label()}</FormLabel
-          >
+          <FormLabel description={m.compliance_form_start_date_desc()}>
+            {m.compliance_form_start_date_label()}
+          </FormLabel>
           <Input {...props} bind:value={$formData.startDate} icon={Calendar1} type="calendar" />
         {/snippet}
       </Form.Control>
@@ -234,9 +234,9 @@
     <Form.Field {form} name="cost" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.compliance_form_cost_desc()}
-            >{m.compliance_form_cost_label()}</FormLabel
-          >
+          <FormLabel description={m.compliance_form_cost_desc()}>
+            {m.compliance_form_cost_label()}
+          </FormLabel>
           <Input {...props} bind:value={$formData.cost} icon={Banknote} type="number" step=".001" />
         {/snippet}
       </Form.Control>
@@ -246,9 +246,9 @@
     <Form.Field {form} name="notes" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.compliance_form_notes_desc()}
-            >{m.compliance_form_notes_label()}</FormLabel
-          >
+          <FormLabel description={m.compliance_form_notes_desc()}>
+            {m.compliance_form_notes_label()}
+          </FormLabel>
           <Textarea
             {...props}
             placeholder={m.compliance_form_notes_placeholder()}

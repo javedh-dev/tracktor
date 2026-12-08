@@ -63,9 +63,9 @@
           {:else}
             <Icon class="h-5 w-5 opacity-50" />
           {/if}
-          <span class=""
-            >{selectedValue || value || m.common_select_placeholder({ name: displayName })}</span
-          >
+          <span class="">
+            {selectedValue || value || m.common_select_placeholder({ name: displayName })}
+          </span>
         </div>
 
         <ChevronsUpDownIcon class="ml-2 size-4 shrink-0 opacity-50" />

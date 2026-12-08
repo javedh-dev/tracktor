@@ -46,7 +46,7 @@
   import {
     feature_reminders_disabled_title,
     feature_reminders_disabled_hint
-  } from '$lib/paraglide/messages/_index.js';
+  } from '$lib/paraglide/messages';
 
   const scope = $derived(readVehicleScope(page.url, vehicleStore.vehicles));
 

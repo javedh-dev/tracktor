@@ -10,7 +10,7 @@ This page covers deployment, environment configuration, database operations, and
 
 ## Environment variables
 
-Defined and typed in `src/lib/config/env.server.ts`. Public variables must be prefixed with `TRACKTOR_` per `svelte.config.js`.
+Defined and typed in `src/lib/config/env.server.ts`. Every variable must be declared in `src/env.ts` (`public: true` exposes it to the browser).
 
 | Variable                | Default                                                                        | Purpose                                                  |
 | ----------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------- |

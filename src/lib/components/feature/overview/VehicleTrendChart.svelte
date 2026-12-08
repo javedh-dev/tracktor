@@ -11,7 +11,7 @@
   import LegendInfoGroup from '$appui/LegendInfoGroup.svelte';
   import CircleSlash2 from '@lucide/svelte/icons/circle-slash-2';
   import Skeleton from '$ui/skeleton/skeleton.svelte';
-  import { overview_chart_no_data } from '$lib/paraglide/messages/_index.js';
+  import { overview_chart_no_data } from '$lib/paraglide/messages';
 
   let {
     series,

@@ -2,7 +2,7 @@
   import * as Chart from '$ui/chart/index.js';
   import { PieChart } from 'layerchart';
   import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
-  import { donut_chart_no_data } from '$lib/paraglide/messages/_index.js';
+  import { donut_chart_no_data } from '$lib/paraglide/messages';
 
   interface DonutDataPoint {
     name: string;
@@ -81,12 +81,12 @@
     <div
       class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5 px-4 text-center"
     >
-      <span class="text-muted-foreground max-w-full truncate text-xs font-medium"
-        >{hovered.name}</span
-      >
-      <span class="text-foreground text-xl font-bold tracking-tight tabular-nums"
-        >{hovered.value.toLocaleString()}</span
-      >
+      <span class="text-muted-foreground max-w-full truncate text-xs font-medium">
+        {hovered.name}
+      </span>
+      <span class="text-foreground text-xl font-bold tracking-tight tabular-nums">
+        {hovered.value.toLocaleString()}
+      </span>
       <span class="text-muted-foreground text-[11px] font-medium">{hovered.percentage}%</span>
     </div>
   {:else if centerLabel}
@@ -94,9 +94,9 @@
       class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5 text-center"
     >
       <span class="text-muted-foreground text-xs font-medium">{centerLabel}</span>
-      <span class="text-foreground text-xl font-bold tracking-tight tabular-nums"
-        >{centerValueFormatter(total)}</span
-      >
+      <span class="text-foreground text-xl font-bold tracking-tight tabular-nums">
+        {centerValueFormatter(total)}
+      </span>
     </div>
   {/if}
 {/snippet}

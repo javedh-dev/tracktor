@@ -5,7 +5,7 @@
   import { fuelLogStore } from '$stores/fuel-log.svelte';
   import { vehicleStore } from '$stores/vehicle.svelte';
   import { formatDate, formatMileage } from '$lib/helper/format.helper';
-  import { widget_mileage_overview } from '$lib/paraglide/messages/_index.js';
+  import { widget_mileage_overview } from '$lib/paraglide/messages';
   import { getLocale } from '$lib/paraglide/runtime.js';
 
   // The dashboard doesn't pre-populate fuelLogStore (unlike the fuel page's

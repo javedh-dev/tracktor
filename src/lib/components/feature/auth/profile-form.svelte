@@ -113,9 +113,9 @@
         <Form.Field {form} name="currentPassword" class="w-full">
           <Form.Control>
             {#snippet children({ props })}
-              <FormLabel description={m.profile_current_password_desc()}
-                >{m.profile_current_password()}</FormLabel
-              >
+              <FormLabel description={m.profile_current_password_desc()}>
+                {m.profile_current_password()}
+              </FormLabel>
               <Input
                 {...props}
                 bind:value={$formData.currentPassword}
@@ -131,9 +131,9 @@
         <Form.Field {form} name="newPassword" class="w-full">
           <Form.Control>
             {#snippet children({ props })}
-              <FormLabel description={m.profile_new_password_desc()}
-                >{m.profile_new_password()}</FormLabel
-              >
+              <FormLabel description={m.profile_new_password_desc()}>
+                {m.profile_new_password()}
+              </FormLabel>
               <Input
                 {...props}
                 bind:value={$formData.newPassword}
@@ -149,9 +149,9 @@
         <Form.Field {form} name="confirmPassword" class="w-full">
           <Form.Control>
             {#snippet children({ props })}
-              <FormLabel description={m.profile_confirm_password_desc()}
-                >{m.profile_confirm_password()}</FormLabel
-              >
+              <FormLabel description={m.profile_confirm_password_desc()}>
+                {m.profile_confirm_password()}
+              </FormLabel>
               <Input
                 {...props}
                 bind:value={$formData.confirmPassword}

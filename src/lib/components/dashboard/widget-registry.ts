@@ -19,7 +19,7 @@ import Route from '@lucide/svelte/icons/route';
 import Fuel from '@lucide/svelte/icons/fuel';
 import DollarSign from '@lucide/svelte/icons/dollar-sign';
 import CircleGauge from '@lucide/svelte/icons/circle-gauge';
-import * as w from '$lib/paraglide/messages/_index.js';
+import * as w from '$lib/paraglide/messages';
 
 interface WidgetDefinition {
   type: WidgetType;

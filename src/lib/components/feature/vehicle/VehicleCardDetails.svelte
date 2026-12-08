@@ -14,11 +14,9 @@
 <div class="flex items-center justify-between">
   <LicensePlate registrationNumber={vehicle.licensePlate} />
   <div class="flex gap-2">
-    <Badge variant="secondary" class="text-xs"
-      >{vehicle.fuelType
-        ? getFuelTypeLabel(vehicle.fuelType, m)
-        : getFuelTypeLabel('petrol', m)}</Badge
-    >
+    <Badge variant="secondary" class="text-xs">
+      {vehicle.fuelType ? getFuelTypeLabel(vehicle.fuelType, m) : getFuelTypeLabel('petrol', m)}
+    </Badge>
     <Badge variant="outline" class="text-sm">{vehicle.year}</Badge>
   </div>
 </div>

@@ -378,9 +378,9 @@
               <ul class="text-destructive list-inside list-disc space-y-1 text-sm">
                 {#each errorEntries as [field, errorArray]}
                   <li>
-                    <span class="font-medium capitalize"
-                      >{field.replace(/([A-Z])/g, ' $1').trim()}:</span
-                    >
+                    <span class="font-medium capitalize">
+                      {field.replace(/([A-Z])/g, ' $1').trim()}:
+                    </span>
                     {errorArray.join(', ')}
                   </li>
                 {/each}

@@ -149,9 +149,9 @@
 <Dialog.Root {open} {onOpenChange}>
   <Dialog.Content class="max-h-[90vh] overflow-y-auto sm:max-w-150">
     <Dialog.Header>
-      <Dialog.Title
-        >{editingProvider ? m.notif_dialog_edit_title() : m.notif_dialog_add_title()}</Dialog.Title
-      >
+      <Dialog.Title>
+        {editingProvider ? m.notif_dialog_edit_title() : m.notif_dialog_add_title()}
+      </Dialog.Title>
       <Dialog.Description>
         {m.notif_dialog_desc()}
       </Dialog.Description>
@@ -243,9 +243,9 @@
     </div>
 
     <Dialog.Footer>
-      <Button variant="outline" onclick={() => onOpenChange(false)} disabled={saving}
-        >{m.notif_dialog_cancel()}</Button
-      >
+      <Button variant="outline" onclick={() => onOpenChange(false)} disabled={saving}>
+        {m.notif_dialog_cancel()}
+      </Button>
       <Button onclick={handleSave} disabled={saving}>
         {#if saving}
           <Loader2 class="mr-2 h-4 w-4 animate-spin" />

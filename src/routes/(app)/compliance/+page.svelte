@@ -29,7 +29,7 @@
   import {
     feature_compliance_disabled_title,
     feature_compliance_disabled_hint
-  } from '$lib/paraglide/messages/_index.js';
+  } from '$lib/paraglide/messages';
 
   let typeFilter = $state<string>('all');
   let statusFilter = $state<string>('all');

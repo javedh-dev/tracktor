@@ -117,7 +117,7 @@
   const userInitial = $derived(authStore.user?.username?.charAt(0)?.toUpperCase() || 'U');
 
   function handleNavClick(href: string) {
-    goto(href, { noScroll: true, keepFocus: true });
+    goto(href, { reset: false });
   }
 
   // The underlying Sidebar.MenuButton always renders `data-active="false"` instead of

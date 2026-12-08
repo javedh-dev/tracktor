@@ -74,9 +74,9 @@
           id="file-preview-filename"
           class="mr-4 flex flex-1 items-center gap-2 overflow-hidden px-2"
         >
-          <span class={cn('truncate text-sm font-medium', isViewable ? 'drop-shadow-md' : '')}
-            >{fileName}</span
-          >
+          <span class={cn('truncate text-sm font-medium', isViewable ? 'drop-shadow-md' : '')}>
+            {fileName}
+          </span>
         </div>
         <div id="file-preview-actions" class="flex shrink-0 items-center gap-2">
           <Button
