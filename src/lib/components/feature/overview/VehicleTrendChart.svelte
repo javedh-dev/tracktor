@@ -45,15 +45,16 @@
     'var(--chart-5)'
   ];
 
-  const computeAverage = (data: VehicleTrendSeries['data']): number | undefined => {
-    const values = data.map((d) => d.y).filter((v): v is number => typeof v === 'number');
+  const computeAverage = (s: VehicleTrendSeries): number | undefined => {
+    if (typeof s.average === 'number') return s.average;
+    const values = s.data.map((d) => d.y).filter((v): v is number => typeof v === 'number');
     if (!values.length) return undefined;
     return values.reduce((sum, v) => sum + v, 0) / values.length;
   };
 
   const coloredSeries = $derived(
     series.map((s, i) => {
-      const average = computeAverage(s.data);
+      const average = computeAverage(s);
       return {
         ...s,
         color: s.color ?? PALETTE[i % PALETTE.length],

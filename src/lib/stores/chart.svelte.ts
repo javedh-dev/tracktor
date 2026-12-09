@@ -47,7 +47,11 @@ export interface VehicleTrendSeries {
   fuelType: Vehicle['fuelType'];
   color: string | null;
   data: DataPoint[];
+  /** Server-computed average; when set it replaces the mean of the plotted points. */
+  average?: number | null;
 }
+
+type VehicleWithMileage = Vehicle & { overallMileage?: number | null };
 
 const groupByVehicle = (
   logs: FuelLog[],
@@ -85,8 +89,14 @@ class ChartStore {
   costData? = $derived<DataPoint[]>(calculateCostData(fuelLogStore.fuelLogs || []));
   fuelAmountData? = $derived<DataPoint[]>(calculateFuelAmountData(fuelLogStore.fuelLogs || []));
 
+  // The overall average is distance-weighted on the server; a mean of the plotted
+  // points would change with the selected unit.
   mileageByVehicle = $derived<VehicleTrendSeries[]>(
-    groupByVehicle(fuelLogStore.fuelLogs || [], calculateMileageData)
+    groupByVehicle(fuelLogStore.fuelLogs || [], calculateMileageData).map((series) => ({
+      ...series,
+      average: (vehicleStore.vehicles?.find((v) => v.id === series.vehicleId) as VehicleWithMileage)
+        ?.overallMileage
+    }))
   );
   fuelAmountByVehicle = $derived<VehicleTrendSeries[]>(
     groupByVehicle(fuelLogStore.fuelLogs || [], calculateFuelAmountData)

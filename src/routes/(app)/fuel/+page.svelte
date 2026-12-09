@@ -4,6 +4,7 @@
   import DollarSign from '@lucide/svelte/icons/dollar-sign';
   import Route from '@lucide/svelte/icons/route';
   import Gauge from '@lucide/svelte/icons/gauge';
+  import type { Vehicle } from '#lib/domain/vehicle';
   import { fuelLogStore } from '#stores/fuel-log.svelte';
   import { chartStore } from '#stores/chart.svelte';
   import { ACCENT } from '#lib/helper/accent-color.helper';
@@ -42,10 +43,15 @@
     )
   );
   const totalCost = $derived(fuelLogs.reduce((sum, l) => sum + (l.cost || 0), 0));
+  // Mean of each vehicle's distance-weighted average, not of the per-fill values.
   const avgMileage = $derived.by(() => {
-    const withMileage = fuelLogs.filter((l) => l.mileage);
-    if (withMileage.length === 0) return 0;
-    return withMileage.reduce((sum, l) => sum + (l.mileage || 0), 0) / withMileage.length;
+    const ids = new Set(fuelLogs.map((l) => l.vehicleId).filter((id): id is string => !!id));
+    const averages = (vehicleStore.vehicles ?? [])
+      .filter((v) => !!v.id && ids.has(v.id))
+      .map((v) => (v as Vehicle & { overallMileage?: number | null }).overallMileage)
+      .filter((v): v is number => typeof v === 'number' && v > 0);
+    if (averages.length === 0) return 0;
+    return averages.reduce((sum, v) => sum + v, 0) / averages.length;
   });
   const totalEntries = $derived(fuelLogs.length);
 </script>
