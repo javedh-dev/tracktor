@@ -1,6 +1,6 @@
-import type { Vehicle } from '$lib/domain/vehicle';
-import { apiClient } from '$lib/helper/api.helper';
-import type { ApiResponse } from '$lib/response';
+import type { Vehicle } from '#lib/domain/vehicle';
+import { apiClient } from '#lib/helper/api.helper';
+import type { ApiResponse } from '#lib/response';
 
 class VehicleStore {
   vehicles = $state<Vehicle[]>();

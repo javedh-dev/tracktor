@@ -1,5 +1,5 @@
-import { type ThemeName, type ThemeConfig, type DarkVariant } from '$lib/types/theme';
-import { themes } from '$lib/config/themes';
+import { type ThemeName, type ThemeConfig, type DarkVariant } from '#lib/types/theme';
+import { themes } from '#lib/config/themes';
 import {
   getStoredTheme,
   saveTheme,
@@ -8,7 +8,7 @@ import {
   getStoredDarkVariant,
   saveDarkVariant,
   setDarkVariantAttr
-} from '$lib/utils/theme';
+} from '#lib/utils/theme';
 
 const DARK_VARIANTS: DarkVariant[] = ['default', 'dim', 'oled'];
 

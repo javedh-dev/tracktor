@@ -1,11 +1,11 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import PageHeader from '$dashboard/PageHeader.svelte';
-  import FeatureGate from '$feature/FeatureGate.svelte';
+  import PageHeader from '#dashboard/PageHeader.svelte';
+  import FeatureGate from '#feature/FeatureGate.svelte';
   import VehicleScopeSelector from './VehicleScopeSelector.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
   import { page } from '$app/state';
-  import { readVehicleScope, type VehicleScope } from '$lib/scope/vehicle-scope.svelte';
+  import { readVehicleScope, type VehicleScope } from '#lib/scope/vehicle-scope.svelte';
 
   interface Props {
     /** Omit for pages with no feature toggle (e.g. Reports) — the gate then always renders. */

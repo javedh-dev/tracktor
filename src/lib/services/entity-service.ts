@@ -1,5 +1,5 @@
-import type { Response } from '$lib/domain/shared';
-import { apiClient } from '$lib/helper/api.helper';
+import type { Response } from '#lib/domain/shared';
+import { apiClient } from '#lib/helper/api.helper';
 import { uploadFile } from './file.service';
 
 function extractApiError(e: unknown, fallback: string): string {

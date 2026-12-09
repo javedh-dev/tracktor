@@ -1,5 +1,5 @@
-import { apiClient } from '$lib/helper/api.helper';
-import type { DashboardSummary } from '$lib/domain/dashboard';
+import { apiClient } from '#lib/helper/api.helper';
+import type { DashboardSummary } from '#lib/domain/dashboard';
 
 class DashboardStore {
   summary = $state<DashboardSummary | null>(null);

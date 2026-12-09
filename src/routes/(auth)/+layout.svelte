@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { env } from '$lib/config/env';
-  import { m } from '$lib/paraglide/messages';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { env } from '#lib/config/env';
+  import { m } from '#lib/paraglide/messages';
   import Tractor from '@lucide/svelte/icons/tractor';
   import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 

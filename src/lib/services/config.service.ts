@@ -1,6 +1,6 @@
-import type { Config } from '$lib/domain/config';
-import type { Response } from '$lib/domain/shared';
-import { apiClient } from '$lib/helper/api.helper';
+import type { Config } from '#lib/domain/config';
+import type { Response } from '#lib/domain/shared';
+import { apiClient } from '#lib/helper/api.helper';
 
 export const saveConfig = async (configs: Config[]): Promise<Response<any>> => {
   const res: Response<any> = { status: 'OK' };

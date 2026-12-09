@@ -3,11 +3,11 @@
   import Loader2 from '@lucide/svelte/icons/loader-2';
   import Mail from '@lucide/svelte/icons/mail';
   import Webhook from '@lucide/svelte/icons/webhook';
-  import Input from '$appui/input.svelte';
-  import Button from '$ui/button/button.svelte';
-  import * as Dialog from '$ui/dialog';
-  import { Label } from '$ui/label';
-  import * as Select from '$ui/select';
+  import Input from '#appui/input.svelte';
+  import Button from '#ui/button/button.svelte';
+  import * as Dialog from '#ui/dialog';
+  import { Label } from '#ui/label';
+  import * as Select from '#ui/select';
   import type {
     CreateNotificationProvider,
     EmailProviderConfig,
@@ -16,8 +16,8 @@
     NotificationProviderWithParsedConfig,
     UpdateNotificationProvider,
     WebhookProviderConfig
-  } from '$lib/domain/notification-provider';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/domain/notification-provider';
+  import * as m from '#lib/paraglide/messages';
   import { toast } from 'svelte-sonner';
   import EmailProviderForm from './EmailProviderForm.svelte';
   import GotifyProviderForm from './GotifyProviderForm.svelte';
@@ -149,9 +149,9 @@
 <Dialog.Root {open} {onOpenChange}>
   <Dialog.Content class="max-h-[90vh] overflow-y-auto sm:max-w-150">
     <Dialog.Header>
-      <Dialog.Title
-        >{editingProvider ? m.notif_dialog_edit_title() : m.notif_dialog_add_title()}</Dialog.Title
-      >
+      <Dialog.Title>
+        {editingProvider ? m.notif_dialog_edit_title() : m.notif_dialog_add_title()}
+      </Dialog.Title>
       <Dialog.Description>
         {m.notif_dialog_desc()}
       </Dialog.Description>
@@ -243,9 +243,9 @@
     </div>
 
     <Dialog.Footer>
-      <Button variant="outline" onclick={() => onOpenChange(false)} disabled={saving}
-        >{m.notif_dialog_cancel()}</Button
-      >
+      <Button variant="outline" onclick={() => onOpenChange(false)} disabled={saving}>
+        {m.notif_dialog_cancel()}
+      </Button>
       <Button onclick={handleSave} disabled={saving}>
         {#if saving}
           <Loader2 class="mr-2 h-4 w-4 animate-spin" />

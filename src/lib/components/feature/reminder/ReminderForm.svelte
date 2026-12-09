@@ -1,8 +1,8 @@
 <script lang="ts">
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import Input from '$appui/input.svelte';
-  import { Textarea } from '$ui/textarea';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import Input from '#appui/input.svelte';
+  import { Textarea } from '#ui/textarea';
   import {
     REMINDER_TYPES,
     REMINDER_SCHEDULES,
@@ -11,27 +11,27 @@
     getReminderScheduleLabel,
     getRecurrenceTypeLabel,
     getReminderTypeLabel
-  } from '$lib/domain/reminder';
-  import configs from '$stores/config.svelte';
-  import { createSheetForm } from '$lib/composables/sheet-form.svelte';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import SubmitButton from '$appui/SubmitButton.svelte';
-  import type { Reminder } from '$lib/domain/reminder';
+  } from '#lib/domain/reminder';
+  import configs from '#stores/config.svelte';
+  import { createSheetForm } from '#lib/composables/sheet-form.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import SubmitButton from '#appui/SubmitButton.svelte';
+  import type { Reminder } from '#lib/domain/reminder';
   import Calendar1 from '@lucide/svelte/icons/calendar-1';
   import BellRing from '@lucide/svelte/icons/bell-ring';
   import Layers from '@lucide/svelte/icons/layers';
-  import * as Select from '$ui/select/index.js';
-  import { formatDate, parseDate } from '$lib/helper/format.helper';
-  import { reminderStore } from '$stores/reminder.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import { saveReminder } from '$lib/services/reminder.service';
+  import * as Select from '#ui/select/index.js';
+  import { formatDate, parseDate } from '#lib/helper/format.helper';
+  import { reminderStore } from '#stores/reminder.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import { saveReminder } from '#lib/services/reminder.service';
   import { toast } from 'svelte-sonner';
-  import * as m from '$lib/paraglide/messages';
-  import RecurrenceFields from '$lib/components/feature/shared/RecurrenceFields.svelte';
-  import VehicleSelectField from '$feature/shared/VehicleSelectField.svelte';
+  import * as m from '#lib/paraglide/messages';
+  import RecurrenceFields from '#lib/components/feature/shared/RecurrenceFields.svelte';
+  import VehicleSelectField from '#feature/shared/VehicleSelectField.svelte';
   import { page } from '$app/state';
-  import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
-  import Checkbox from '$lib/components/ui/checkbox/checkbox.svelte';
+  import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
+  import Checkbox from '#lib/components/ui/checkbox/checkbox.svelte';
 
   let { data }: { data?: Partial<Reminder> } = $props();
 
@@ -100,9 +100,9 @@
     <Form.Field {form} name="dueDate" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.reminder_form_due_date_desc()} required
-            >{m.reminder_form_due_date_label()}</FormLabel
-          >
+          <FormLabel description={m.reminder_form_due_date_desc()} required>
+            {m.reminder_form_due_date_label()}
+          </FormLabel>
           <Input {...props} bind:value={$formData.dueDate} type="calendar" icon={Calendar1} />
         {/snippet}
       </Form.Control>
@@ -112,18 +112,18 @@
     <Form.Field {form} name="type" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.reminder_form_type_desc()} required
-            >{m.reminder_form_type_label()}</FormLabel
-          >
+          <FormLabel description={m.reminder_form_type_desc()} required>
+            {m.reminder_form_type_label()}
+          </FormLabel>
           <Select.Root bind:value={$formData.type} type="single">
             <Select.Trigger {...props} class="w-full">
               <div class="flex items-center gap-2">
                 <Layers class="h-4 w-4" />
-                <span
-                  >{$formData.type
+                <span>
+                  {$formData.type
                     ? getReminderTypeLabel($formData.type, m)
-                    : m.common_select_placeholder({ name: m.reminder_form_type_label() })}</span
-                >
+                    : m.common_select_placeholder({ name: m.reminder_form_type_label() })}
+                </span>
               </div>
             </Select.Trigger>
             <Select.Content>
@@ -140,9 +140,9 @@
     <Form.Field {form} name="remindSchedule" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.reminder_form_schedule_desc()} required
-            >{m.reminder_form_schedule_label()}</FormLabel
-          >
+          <FormLabel description={m.reminder_form_schedule_desc()} required>
+            {m.reminder_form_schedule_label()}
+          </FormLabel>
           <Select.Root bind:value={$formData.remindSchedule} type="single">
             <Select.Trigger {...props} class="w-full">
               <div class="flex items-center gap-2">
@@ -185,9 +185,9 @@
     <Form.Field {form} name="note" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          <FormLabel description={m.reminder_form_note_desc()}
-            >{m.reminder_form_note_label()}</FormLabel
-          >
+          <FormLabel description={m.reminder_form_note_desc()}>
+            {m.reminder_form_note_label()}
+          </FormLabel>
           <Textarea
             {...props}
             placeholder={m.reminder_form_note_placeholder()}

@@ -1,16 +1,16 @@
 <script lang="ts">
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import Input from '$appui/input.svelte';
-  import SubmitButton from '$appui/SubmitButton.svelte';
-  import { authStore } from '$stores/auth.svelte';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import Input from '#appui/input.svelte';
+  import SubmitButton from '#appui/SubmitButton.svelte';
+  import { authStore } from '#stores/auth.svelte';
   import { superForm, defaults } from 'sveltekit-superforms';
   import { zod4 } from 'sveltekit-superforms/adapters';
   import { z } from 'zod/v4';
   import User from '@lucide/svelte/icons/user';
   import Lock from '@lucide/svelte/icons/lock';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import * as m from '#lib/paraglide/messages';
 
   let processing = $state(false);
 
@@ -113,9 +113,9 @@
         <Form.Field {form} name="currentPassword" class="w-full">
           <Form.Control>
             {#snippet children({ props })}
-              <FormLabel description={m.profile_current_password_desc()}
-                >{m.profile_current_password()}</FormLabel
-              >
+              <FormLabel description={m.profile_current_password_desc()}>
+                {m.profile_current_password()}
+              </FormLabel>
               <Input
                 {...props}
                 bind:value={$formData.currentPassword}
@@ -131,9 +131,9 @@
         <Form.Field {form} name="newPassword" class="w-full">
           <Form.Control>
             {#snippet children({ props })}
-              <FormLabel description={m.profile_new_password_desc()}
-                >{m.profile_new_password()}</FormLabel
-              >
+              <FormLabel description={m.profile_new_password_desc()}>
+                {m.profile_new_password()}
+              </FormLabel>
               <Input
                 {...props}
                 bind:value={$formData.newPassword}
@@ -149,9 +149,9 @@
         <Form.Field {form} name="confirmPassword" class="w-full">
           <Form.Control>
             {#snippet children({ props })}
-              <FormLabel description={m.profile_confirm_password_desc()}
-                >{m.profile_confirm_password()}</FormLabel
-              >
+              <FormLabel description={m.profile_confirm_password_desc()}>
+                {m.profile_confirm_password()}
+              </FormLabel>
               <Input
                 {...props}
                 bind:value={$formData.confirmPassword}

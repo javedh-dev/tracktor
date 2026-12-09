@@ -1,14 +1,7 @@
-import { env as privateEnv } from '$env/dynamic/private';
+import * as privateEnv from '$app/env/private';
 import { clientEnv as publicClientEnv } from './env';
 
-/**
- * Client-side environment configuration, plus the server-only way of disabling auth
- * (the private env var also works, so it can be set in container deployments).
- */
-export const clientEnv = {
-  ...publicClientEnv,
-  DISABLE_AUTH: publicClientEnv.DISABLE_AUTH || privateEnv.TRACKTOR_DISABLE_AUTH === 'true'
-} as const;
+export const clientEnv = publicClientEnv;
 
 function getCorsOrigins(origins?: string): string[] {
   if (!origins) {

@@ -1,14 +1,15 @@
 import * as schema from '../db/schema/index';
 import { db } from '../db/index';
 import { eq, sql } from 'drizzle-orm';
-import type { Vehicle, VehicleActivityEntry } from '$lib/domain/vehicle';
+import type { Vehicle, VehicleActivityEntry } from '#lib/domain/vehicle';
 import { performDelete } from '../utils/serviceUtils';
 import { requireRecord } from './service-response.helper';
+import { getMileageConverter } from './configService';
 import {
   computeAverageMileage,
   computeLatestOdometer,
   type FuelLogInput
-} from '$lib/domain/fuel/mileage';
+} from '#lib/domain/fuel/mileage';
 
 type VehicleMutationPayload = Omit<Vehicle, 'id'>;
 
@@ -94,6 +95,7 @@ export const getAllVehicles = async () => {
     fuelLogsByVehicle.get(log.vehicleId)!.push(log);
   }
 
+  const toDisplayMileage = await getMileageConverter();
   const enrichedVehicles = vehicles.map((vehicle) => {
     const vehicleFuelLogs = fuelLogsByVehicle.get(vehicle.id) || [];
 
@@ -103,7 +105,10 @@ export const getAllVehicles = async () => {
       maxMaintenanceOdometer.get(vehicle.id) ?? null
     );
 
-    const overallMileage = computeAverageMileage(vehicleFuelLogs);
+    const overallMileage = toDisplayMileage(
+      computeAverageMileage(vehicleFuelLogs),
+      vehicle.fuelType
+    );
 
     const parsedVehicle = parseVehicleRecord(vehicle);
 
@@ -148,7 +153,10 @@ export const getVehicleById = async (id: string) => {
     maxFuelOdometerRow?.odometer ?? null,
     maxMaintenanceOdometerRow?.odometer ?? null
   );
-  const overallMileage = computeAverageMileage(fuelLogs);
+  const overallMileage = (await getMileageConverter())(
+    computeAverageMileage(fuelLogs),
+    vehicle.fuelType
+  );
 
   return {
     ...parseVehicleRecord(vehicle),

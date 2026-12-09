@@ -5,7 +5,7 @@ import {
   widgetMinSize,
   type WidgetLayoutItem,
   type WidgetMinSize
-} from '$lib/domain/dashboard';
+} from '#lib/domain/dashboard';
 import { clamp, ROW_UNIT_PX } from './widget-size';
 import { moveElement, resizeElement, type GridRect } from './grid-layout';
 

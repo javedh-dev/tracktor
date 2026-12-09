@@ -3,8 +3,8 @@ import type {
   GotifyProviderConfig,
   NotificationProviderWithParsedConfig,
   WebhookProviderConfig
-} from '$lib/domain/notification-provider';
-import { AppError, Status } from '$server/exceptions/AppError';
+} from '#lib/domain/notification-provider';
+import { AppError, Status } from '#server/exceptions/AppError';
 
 import {
   sendGotify,

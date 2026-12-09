@@ -1,5 +1,6 @@
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import tailwindcss from '@tailwindcss/vite';
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
@@ -7,7 +8,19 @@ export default defineConfig(() => {
   return {
     plugins: [
       tailwindcss(),
-      sveltekit(),
+      sveltekit({
+        adapter: adapter({
+          out: 'build',
+          precompress: process.env.NODE_ENV === 'production',
+          envPrefix: ''
+        }),
+        paths: {
+          base: /** @type {'' | `/${string}`} */ (process.env.BASE_URL || '')
+        },
+        csrf: {
+          trustedOrigins: ['*']
+        }
+      }),
       paraglideVitePlugin({
         project: './i18n/project.inlang',
         outdir: './src/lib/paraglide'

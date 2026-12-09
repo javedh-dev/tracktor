@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { withBase } from '$lib/utils';
+  import { withBase } from '#lib/utils';
 
   interface Props {
     image: string | null | undefined;

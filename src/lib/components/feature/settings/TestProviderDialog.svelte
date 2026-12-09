@@ -5,14 +5,14 @@
   import Webhook from '@lucide/svelte/icons/webhook';
   import { toast } from 'svelte-sonner';
 
-  import Button from '$ui/button/button.svelte';
-  import * as Dialog from '$ui/dialog';
-  import { Label } from '$ui/label';
-  import { Textarea } from '$ui/textarea';
-  import Input from '$appui/input.svelte';
-  import type { NotificationProviderWithParsedConfig } from '$lib/domain/notification-provider';
-  import { testProvider } from '$lib/services/notification-provider.service';
-  import * as m from '$lib/paraglide/messages';
+  import Button from '#ui/button/button.svelte';
+  import * as Dialog from '#ui/dialog';
+  import { Label } from '#ui/label';
+  import { Textarea } from '#ui/textarea';
+  import Input from '#appui/input.svelte';
+  import type { NotificationProviderWithParsedConfig } from '#lib/domain/notification-provider';
+  import { testProvider } from '#lib/services/notification-provider.service';
+  import * as m from '#lib/paraglide/messages';
 
   type ProviderWithChannels = NotificationProviderWithParsedConfig & {
     channels: Array<'reminder' | 'alert' | 'information'>;

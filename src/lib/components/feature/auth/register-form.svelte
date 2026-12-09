@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { FieldGroup, Field, FieldLabel } from '$ui/field/index.js';
-  import Input from '$appui/input.svelte';
-  import { authStore } from '$stores/auth.svelte';
+  import { FieldGroup, Field, FieldLabel } from '#ui/field/index.js';
+  import Input from '#appui/input.svelte';
+  import { authStore } from '#stores/auth.svelte';
   import { goto } from '$app/navigation';
   import UserIcon from '@lucide/svelte/icons/circle-user-round';
   import RectangleEllipsis from '@lucide/svelte/icons/rectangle-ellipsis';
-  import SubmitButton from '$appui/SubmitButton.svelte';
+  import SubmitButton from '#appui/SubmitButton.svelte';
   import { toast } from 'svelte-sonner';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   let username = $state('');
   let password = $state('');

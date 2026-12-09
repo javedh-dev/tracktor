@@ -1,11 +1,11 @@
 <script lang="ts">
-  import CrudActionsMenu from '$appui/CrudActionsMenu.svelte';
-  import type { MaintenanceLog } from '$lib/domain/maintenance';
+  import CrudActionsMenu from '#appui/CrudActionsMenu.svelte';
+  import type { MaintenanceLog } from '#lib/domain/maintenance';
   import { toast } from 'svelte-sonner';
-  import { deleteMaintenanceLog } from '$lib/services/maintenance.service';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import { deleteMaintenanceLog } from '#lib/services/maintenance.service';
+  import { sheetStore } from '#stores/sheet.svelte';
   import MaintenanceForm from './MaintenanceForm.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   let { maintenanceLog, onaction }: { maintenanceLog: MaintenanceLog; onaction: () => void } =
     $props();

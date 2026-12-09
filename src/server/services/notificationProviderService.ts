@@ -4,19 +4,19 @@ import type {
   NotificationProviderType,
   NotificationProviderWithParsedConfig,
   UpdateNotificationProvider
-} from '$lib/domain/notification-provider';
+} from '#lib/domain/notification-provider';
 import {
   createNotificationProviderSchema,
   notificationProviderConfigSchema,
   notificationProviderChannelsSchema,
   notificationProviderTypeSchema,
   updateNotificationProviderSchema
-} from '$lib/domain/notification-provider';
-import logger from '$server/config/logger';
-import { db } from '$server/db';
-import * as schema from '$server/db/schema';
-import { AppError, Status } from '$server/exceptions/AppError';
-import { decryptWithSecret, encryptWithSecret } from '$server/services/crypto.service';
+} from '#lib/domain/notification-provider';
+import logger from '#server/config/logger';
+import { db } from '#server/db';
+import * as schema from '#server/db/schema';
+import { AppError, Status } from '#server/exceptions/AppError';
+import { decryptWithSecret, encryptWithSecret } from '#server/services/crypto.service';
 import { eq } from 'drizzle-orm';
 import { resolveUpdatedConfig } from './notification-provider-service.helper';
 import { requireRecord } from './service-response.helper';

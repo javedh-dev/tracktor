@@ -1,4 +1,4 @@
-import type { NotificationProviderConfig } from '$lib/domain/notification-provider';
+import type { NotificationProviderConfig } from '#lib/domain/notification-provider';
 
 function resolveEmailConfig(
   existingConfig: NotificationProviderConfig,

@@ -1,11 +1,11 @@
 <script lang="ts">
   import Gauge from '@lucide/svelte/icons/gauge';
   import IdCard from '@lucide/svelte/icons/id-card';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import { formatDistance } from '$lib/helper/format.helper';
-  import { getVehicleTypeLabel } from '$lib/domain/vehicle';
-  import type { Vehicle } from '$lib/domain/vehicle';
-  import * as m from '$lib/paraglide/messages';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import { formatDistance } from '#lib/helper/format.helper';
+  import { getVehicleTypeLabel } from '#lib/domain/vehicle';
+  import type { Vehicle } from '#lib/domain/vehicle';
+  import * as m from '#lib/paraglide/messages';
   import VehicleImage from './VehicleImage.svelte';
   import VehicleTypeBadge from './VehicleTypeBadge.svelte';
 

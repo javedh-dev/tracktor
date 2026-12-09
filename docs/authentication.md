@@ -12,6 +12,26 @@ Tracktor uses username/password authentication with session management for secur
 
 ## Creating User Accounts
 
+Registration is available only until the first account exists. The API enforces
+this restriction with an atomic database insert; hiding the registration page is
+not the security boundary. Concurrent setup requests cannot create a second user.
+Existing accounts are not deleted or altered by this restriction.
+
+### Local account recovery
+
+Do not reopen public registration on an initialized instance. To recover the owner
+account, stop Tracktor, make a backup of the SQLite database, and update that user's
+`password_hash` locally with a bcrypt hash generated using the application's
+installed `bcrypt` package. Remove that user's rows from `sessions`, then restart
+Tracktor and sign in. Keep the database and password hash private. This preserves
+the owner's user ID and vehicle data without exposing a public setup window.
+
+If reinitialization is required, create a separate instance with a new empty data
+directory, restrict it to localhost, create the owner account, and then restore
+the vehicle data through the supported import flow. Preserve the original data
+directory until recovery is verified. There is intentionally no remote switch
+that reopens registration while accounts exist.
+
 ### Web Interface
 
 1. Navigate to the login page
@@ -48,12 +68,47 @@ GET /api/auth
 
 ## Session Management
 
+Session cookies always use `HttpOnly`, `SameSite=Lax`, and path `/`. They use
+`Secure` when the adapter request URL is HTTPS or `HTTP_MODE=https` is configured.
+Local HTTP development uses a non-Secure cookie unless HTTPS mode is forced.
+Login creates a new random token; logout invalidates its database session and
+expires the cookie with matching scope and security attributes. The browser cookie
+lasts 30 days. Database sessions renew for 30 days when fewer than 15 days remain;
+an expired browser cookie still requires a new login.
+
+Behind HTTPS termination, set `ORIGIN=https://tracktor.example` and
+`HTTP_MODE=https`. Alternatively, configure adapter-node's `PROTOCOL_HEADER` and
+`HOST_HEADER` only when a trusted proxy overwrites those headers and direct access
+to the backend is blocked. Tracktor does not trust raw forwarded headers itself.
+See the [adapter-node documentation](https://svelte.dev/docs/kit/adapter-node#Environment-variables).
+An HTTPS session cookie cannot be used through a plain HTTP access path.
+
 - Sessions stored in database and linked to user accounts
 - HTTP-only secure cookies (in production)
 - Automatic session refresh when approaching expiration
 - Sessions invalidated on logout
 
 ## Security
+
+### Login attempt limits
+
+The login endpoint reserves attempts before checking passwords, including concurrent
+requests. After five attempts for one username or 30 attempts from one address,
+further requests receive a generic HTTP 429 response with `Retry-After`. Backoff
+grows from one second to a maximum of 60 seconds; counters expire after 15 minutes.
+A successful login clears the username counter but retains the IP counter to resist
+password spraying. Unknown and existing usernames share the same limit policy.
+
+Counters are process-local and reset on restart. They are bounded to 10,000 entries;
+new keys are temporarily rejected when full instead of evicting active lockouts.
+For multiple instances, add a shared rate limiter at the reverse proxy. A persistent
+distributed backend is not included in this change.
+
+The address comes from adapter-node's `getClientAddress()`. Behind a trusted proxy,
+configure `ADDRESS_HEADER` and `XFF_DEPTH` for the actual proxy chain, overwrite the
+forwarded address header, and block direct backend access. Do not trust arbitrary
+client-supplied forwarding headers. See the
+[adapter-node documentation](https://svelte.dev/docs/kit/adapter-node#Environment-variables).
 
 - **Password Hashing**: Bcrypt with salt rounds
 - **Session Tokens**: Cryptographically secure tokens

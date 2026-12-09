@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Calendar as CalendarPrimitive } from 'bits-ui';
-  import { cn, type WithoutChildrenOrChild } from '$lib/utils.js';
+  import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 
   let {
@@ -23,6 +23,7 @@
       <select {...props} {value} {onchange}>
         {#each monthItems as monthItem (monthItem.value)}
           <option
+            class="bg-popover text-popover-foreground"
             value={monthItem.value}
             selected={value !== undefined
               ? monthItem.value === value

@@ -1,8 +1,8 @@
-import type { Config, Configs } from '$lib/domain/config';
-import { BOOLEAN_CONFIG_KEYS } from '$lib/domain/config';
-import { apiClient } from '$lib/helper/api.helper';
-import type { ApiResponse } from '$lib/response';
-import { setLocale } from '$lib/paraglide/runtime.js';
+import type { Config, Configs } from '#lib/domain/config';
+import { BOOLEAN_CONFIG_KEYS } from '#lib/domain/config';
+import { apiClient } from '#lib/helper/api.helper';
+import type { ApiResponse } from '#lib/response';
+import { setLocale } from '#lib/paraglide/runtime.js';
 
 /** Default config values used as initial state and fallbacks. */
 const DEFAULT_CONFIGS: Configs = {
@@ -13,6 +13,7 @@ const DEFAULT_CONFIGS: Configs = {
   unitOfLpg: 'liter',
   unitOfCng: 'kilogram',
   mileageUnitFormat: 'distance-per-fuel',
+  weekStartDay: 'locale',
   locale: 'en',
   timezone: 'UTC',
   featureFuelLog: true,

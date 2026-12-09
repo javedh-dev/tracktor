@@ -1,25 +1,25 @@
 <script lang="ts">
-  import SettingsSection from '$feature/settings/SettingsSection.svelte';
-  import PageHeader from '$dashboard/PageHeader.svelte';
-  import { configStore } from '$stores/config.svelte';
-  import { themeStore } from '$lib/stores/theme.svelte';
-  import SubmitButton from '$appui/SubmitButton.svelte';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import Button from '$ui/button/button.svelte';
+  import SettingsSection from '#feature/settings/SettingsSection.svelte';
+  import PageHeader from '#dashboard/PageHeader.svelte';
+  import { configStore } from '#stores/config.svelte';
+  import { themeStore } from '#lib/stores/theme.svelte';
+  import SubmitButton from '#appui/SubmitButton.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import Button from '#ui/button/button.svelte';
   import { toast } from 'svelte-sonner';
   import { superForm, defaults } from 'sveltekit-superforms';
   import { zod4 } from 'sveltekit-superforms/adapters';
-  import { getTimezoneOptions, isValidFormat, isValidTimezone } from '$lib/helper/format.helper';
-  import * as m from '$lib/paraglide/messages';
-  import { saveConfig } from '$lib/services/config.service';
-  import { rawConfigToFormData, formDataToConfigs } from '$helper/config.helper';
+  import { getTimezoneOptions, isValidFormat, isValidTimezone } from '#lib/helper/format.helper';
+  import * as m from '#lib/paraglide/messages';
+  import { saveConfig } from '#lib/services/config.service';
+  import { rawConfigToFormData, formDataToConfigs } from '#helper/config.helper';
   import {
     createSettingsConfigSchema,
     createSettingsOptions,
     type SettingsConfig
-  } from '$helper/settings-form.helper';
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import { locales, getLocale, setLocale } from '$lib/paraglide/runtime.js';
+  } from '#helper/settings-form.helper';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import { locales, getLocale, setLocale } from '#lib/paraglide/runtime.js';
   import Palette from '@lucide/svelte/icons/palette';
   import Earth from '@lucide/svelte/icons/earth';
   import Code from '@lucide/svelte/icons/code';
@@ -28,13 +28,13 @@
   import Bell from '@lucide/svelte/icons/bell';
   import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
   import Lock from '@lucide/svelte/icons/lock';
-  import { ACCENT } from '$helper/accent-color.helper';
-  import NotificationProvidersSettings from '$feature/settings/NotificationProvidersSettings.svelte';
-  import SettingsFeaturesTab from '$feature/settings/SettingsFeaturesTab.svelte';
-  import SettingsAppearanceFields from '$feature/settings/SettingsAppearanceFields.svelte';
-  import SettingsLocalizationFields from '$feature/settings/SettingsLocalizationFields.svelte';
-  import SettingsAdvancedFields from '$feature/settings/SettingsAdvancedFields.svelte';
-  import SettingsUnitsTab from '$feature/settings/SettingsUnitsTab.svelte';
+  import { ACCENT } from '#helper/accent-color.helper';
+  import NotificationProvidersSettings from '#feature/settings/NotificationProvidersSettings.svelte';
+  import SettingsFeaturesTab from '#feature/settings/SettingsFeaturesTab.svelte';
+  import SettingsAppearanceFields from '#feature/settings/SettingsAppearanceFields.svelte';
+  import SettingsLocalizationFields from '#feature/settings/SettingsLocalizationFields.svelte';
+  import SettingsAdvancedFields from '#feature/settings/SettingsAdvancedFields.svelte';
+  import SettingsUnitsTab from '#feature/settings/SettingsUnitsTab.svelte';
 
   let processing = $state(false);
   let notificationProcessingEnabled = $state(true);
@@ -118,6 +118,7 @@
     uovOptions,
     gasUnitOptions,
     mileageUnitFormatOptions,
+    weekStartDayOptions,
     localeOptions
   } = createSettingsOptions(m, locales);
 
@@ -309,6 +310,7 @@
               {processing}
               {localeOptions}
               {currencyOptions}
+              {weekStartDayOptions}
               {getTimezoneOptions}
               {isValidFormat}
               messages={m}
@@ -378,9 +380,9 @@
               <ul class="text-destructive list-inside list-disc space-y-1 text-sm">
                 {#each errorEntries as [field, errorArray]}
                   <li>
-                    <span class="font-medium capitalize"
-                      >{field.replace(/([A-Z])/g, ' $1').trim()}:</span
-                    >
+                    <span class="font-medium capitalize">
+                      {field.replace(/([A-Z])/g, ' $1').trim()}:
+                    </span>
                     {errorArray.join(', ')}
                   </li>
                 {/each}

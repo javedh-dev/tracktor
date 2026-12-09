@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { withBase } from '$lib/utils';
-  import { FileDropZone, AutocompleteInput } from '$lib/components/app';
-  import CustomFieldsEditor from '$lib/components/app/CustomFieldsEditor.svelte';
+  import { withBase } from '#lib/utils';
+  import { FileDropZone, AutocompleteInput } from '#lib/components/app';
+  import CustomFieldsEditor from '#lib/components/app/CustomFieldsEditor.svelte';
   import {
     getVehicleMakeSuggestions,
     getVehicleModelSuggestions
-  } from '$lib/services/autocomplete.service';
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import Input from '$appui/input.svelte';
-  import { saveVehicleWithImage } from '$lib/services/vehicle.service';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  } from '#lib/services/autocomplete.service';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import Input from '#appui/input.svelte';
+  import { saveVehicleWithImage } from '#lib/services/vehicle.service';
+  import { vehicleStore } from '#stores/vehicle.svelte';
   import {
     vehicleSchema,
     FUEL_TYPES,
@@ -20,7 +20,7 @@
     getVehicleTypeLabel,
     getVehicleTypeIcon,
     vintageVehicleColor
-  } from '$lib/domain/vehicle';
+  } from '#lib/domain/vehicle';
   import Building2 from '@lucide/svelte/icons/building-2';
   import Calendar from '@lucide/svelte/icons/calendar';
   import CarFront from '@lucide/svelte/icons/car-front';
@@ -28,13 +28,13 @@
   import Fingerprint from '@lucide/svelte/icons/fingerprint';
   import IdCard from '@lucide/svelte/icons/id-card';
   import Fuel from '@lucide/svelte/icons/fuel';
-  import SubmitButton from '$appui/SubmitButton.svelte';
-  import * as Select from '$ui/select/index.js';
+  import SubmitButton from '#appui/SubmitButton.svelte';
+  import * as Select from '#ui/select/index.js';
   import { toast } from 'svelte-sonner';
   import { superForm, defaults } from 'sveltekit-superforms';
   import { zod4 } from 'sveltekit-superforms/adapters';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import * as m from '#lib/paraglide/messages';
 
   let { data } = $props();
 

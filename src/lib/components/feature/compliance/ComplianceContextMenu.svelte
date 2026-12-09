@@ -1,11 +1,11 @@
 <script lang="ts">
-  import CrudActionsMenu from '$appui/CrudActionsMenu.svelte';
-  import { deleteComplianceDocument } from '$lib/services/compliance.service';
-  import type { Compliance } from '$lib/domain/compliance';
+  import CrudActionsMenu from '#appui/CrudActionsMenu.svelte';
+  import { deleteComplianceDocument } from '#lib/services/compliance.service';
+  import type { Compliance } from '#lib/domain/compliance';
   import { toast } from 'svelte-sonner';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
   import ComplianceForm from './ComplianceForm.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   let { document, onaction }: { document: Compliance; onaction: () => void } = $props();
 

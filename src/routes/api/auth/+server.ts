@@ -1,8 +1,10 @@
 import type { RequestHandler } from './$types';
-import { error } from '@sveltejs/kit';
-import * as authService from '$server/services/authService';
-import { env } from '$lib/config/env.server';
-import { jsonResponse, withRouteErrorHandling } from '$server/utils/route-handler';
+import { error, json } from '@sveltejs/kit';
+import * as authService from '#server/services/authService';
+import { env } from '#lib/config/env.server';
+import { jsonResponse, withRouteErrorHandling } from '#server/utils/route-handler';
+import { loginAttempts } from '#server/services/login-attempts';
+import { sessionCookieOptions } from '#server/utils/session-cookie';
 
 // POST /api/auth - Login with username/password
 export const POST: RequestHandler = async (event) => {
@@ -10,21 +12,35 @@ export const POST: RequestHandler = async (event) => {
     const body = await event.request.json();
 
     // Validate request body
-    if (!body.username || !body.password) {
+    if (
+      typeof body.username !== 'string' ||
+      !body.username ||
+      body.username.length > 256 ||
+      typeof body.password !== 'string' ||
+      !body.password
+    ) {
       throw error(400, 'Username and password are required');
     }
 
+    const retryAfter = loginAttempts.reserve(event.getClientAddress(), body.username);
+    if (retryAfter) {
+      return json(
+        { success: false, message: 'Too many login attempts. Please try again later.' },
+        { status: 429, headers: { 'Retry-After': String(retryAfter) } }
+      );
+    }
+
     const result = await authService.loginUser(body.username, body.password);
+    loginAttempts.succeed(body.username);
 
     // Set session cookie
     if (result.sessionToken) {
-      event.cookies.set('session', result.sessionToken, {
-        path: '/',
-        httpOnly: true,
-        secure: env.HTTP_MODE === 'https',
-        sameSite: 'lax',
-        maxAge: 60 * 60 * 24 * 30 // 30 days
-      });
+      // 30 days; HTTPS is inferred from the trusted adapter URL or explicitly configured.
+      event.cookies.set(
+        'session',
+        result.sessionToken,
+        sessionCookieOptions(event.url, env.HTTP_MODE)
+      );
     }
 
     return jsonResponse(result);
@@ -67,7 +83,7 @@ export const DELETE: RequestHandler = async (event) => {
 
     if (sessionToken) {
       // Get session ID from token for logout
-      const { validateSessionToken } = await import('$server/utils/session');
+      const { validateSessionToken } = await import('#server/utils/session');
       const { session } = await validateSessionToken(sessionToken);
 
       if (session) {
@@ -76,13 +92,8 @@ export const DELETE: RequestHandler = async (event) => {
     }
 
     // Clear session cookie with proper options
-    event.cookies.set('session', '', {
-      path: '/',
-      httpOnly: true,
-      secure: env.HTTP_MODE === 'https',
-      sameSite: 'lax',
-      maxAge: 0 // Expire immediately
-    });
+    // Expire immediately using the same cookie scope and security attributes as login.
+    event.cookies.set('session', '', sessionCookieOptions(event.url, env.HTTP_MODE, true));
 
     return jsonResponse(undefined, 'Logout successful');
   });

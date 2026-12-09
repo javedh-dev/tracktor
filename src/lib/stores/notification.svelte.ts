@@ -1,13 +1,13 @@
 import { goto } from '$app/navigation';
-import type { Notification } from '$lib/domain/notification';
+import type { Notification } from '#lib/domain/notification';
 import {
   getAllNotifications,
   markNotificationAsRead,
   markAllNotificationsAsRead,
   clearNotification
-} from '$lib/services/notification.service';
+} from '#lib/services/notification.service';
 import { toast } from 'svelte-sonner';
-import * as m from '$lib/paraglide/messages/_index.js';
+import * as m from '#lib/paraglide/messages';
 
 type NotificationType = Notification['type'];
 

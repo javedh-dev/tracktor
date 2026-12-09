@@ -1,5 +1,5 @@
-import type { Config, Configs } from '$lib/domain/config';
-import { BOOLEAN_CONFIG_KEYS } from '$lib/domain/config';
+import type { Config, Configs } from '#lib/domain/config';
+import { BOOLEAN_CONFIG_KEYS } from '#lib/domain/config';
 
 /**
  * Build a form-friendly record from the raw Config[] array.

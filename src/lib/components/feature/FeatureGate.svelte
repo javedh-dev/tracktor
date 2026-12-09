@@ -3,8 +3,8 @@
     isFeatureEnabled,
     areAllFeaturesEnabled,
     isAnyFeatureEnabled
-  } from '$lib/helper/feature.helper';
-  import { configStore } from '$stores/config.svelte';
+  } from '#lib/helper/feature.helper';
+  import { configStore } from '#stores/config.svelte';
 
   interface Props {
     /**

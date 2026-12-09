@@ -1,35 +1,35 @@
 <script lang="ts">
-  import { withBase } from '$lib/utils';
-  import Checkbox from '$ui/checkbox/checkbox.svelte';
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import Input from '$appui/input.svelte';
-  import { Textarea } from '$ui/textarea';
+  import { withBase } from '#lib/utils';
+  import Checkbox from '#ui/checkbox/checkbox.svelte';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import Input from '#appui/input.svelte';
+  import { Textarea } from '#ui/textarea';
   import {
     formatDate,
     getCurrencySymbol,
     getFuelUnit,
     parseDate,
     roundNumber
-  } from '$lib/helper/format.helper';
-  import { saveFuelLogWithAttachment } from '$lib/services/fuel.service';
-  import { fuelLogStore } from '$stores/fuel-log.svelte';
-  import { createSheetForm } from '$lib/composables/sheet-form.svelte';
-  import { FileDropZone } from '$lib/components/app';
-  import { fuelFormSchema } from '$lib/domain/fuel';
-  import configs from '$stores/config.svelte';
+  } from '#lib/helper/format.helper';
+  import { saveFuelLogWithAttachment } from '#lib/services/fuel.service';
+  import { fuelLogStore } from '#stores/fuel-log.svelte';
+  import { createSheetForm } from '#lib/composables/sheet-form.svelte';
+  import { FileDropZone } from '#lib/components/app';
+  import { fuelFormSchema } from '#lib/domain/fuel';
+  import configs from '#stores/config.svelte';
   import Banknote from '@lucide/svelte/icons/banknote';
   import Calendar1 from '@lucide/svelte/icons/calendar-1';
   import CircleGauge from '@lucide/svelte/icons/circle-gauge';
   import Fuel from '@lucide/svelte/icons/fuel';
-  import SubmitButton from '$appui/SubmitButton.svelte';
+  import SubmitButton from '#appui/SubmitButton.svelte';
 
   import { toast } from 'svelte-sonner';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
   import { page } from '$app/state';
-  import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
-  import VehicleSelectField from '$feature/shared/VehicleSelectField.svelte';
+  import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
+  import VehicleSelectField from '#feature/shared/VehicleSelectField.svelte';
   import {
     form_date,
     form_date_desc,
@@ -54,7 +54,7 @@
     fuel_toast_saved,
     fuel_toast_updated,
     fuel_toast_error_prefix
-  } from '$lib/paraglide/messages/_index.js';
+  } from '#lib/paraglide/messages';
 
   let { data } = $props();
   type CalculatedField = 'fuelAmount' | 'rate' | 'cost';
@@ -78,7 +78,7 @@
           sf.removeExistingAttachment
         ).then((res) => {
           if (res.status == 'OK') {
-            toast.success(data ? fuel_toast_updated() : fuel_toast_saved());
+            toast.success(data?.id ? fuel_toast_updated() : fuel_toast_saved());
             sf.attachment = undefined;
             sheetStore.closeSheet(() => fuelLogStore.reloadFuelLogs());
           } else {
@@ -164,7 +164,7 @@
 
   $effect(() => {
     sf.resetAttachment();
-    if (data) {
+    if (data?.id) {
       formData.set({
         ...data,
         date: formatDate(data.date),
@@ -233,8 +233,9 @@
             description={selectedVehicle?.fuelType === 'electric'
               ? form_volume_energy()
               : form_volume_fuel()}
-            >{volumeLabel} ({getFuelUnit(selectedVehicle?.fuelType as string)})</FormLabel
           >
+            {volumeLabel} ({getFuelUnit(selectedVehicle?.fuelType as string)})
+          </FormLabel>
           <Input
             {...props}
             bind:value={$formData.fuelAmount}
@@ -273,8 +274,10 @@
           <FormLabel
             description={selectedVehicle?.fuelType === 'electric'
               ? form_cost_desc_ev()
-              : form_cost_desc()}>{form_cost()}</FormLabel
+              : form_cost_desc()}
           >
+            {form_cost()}
+          </FormLabel>
           <Input
             {...props}
             bind:value={$formData.cost}

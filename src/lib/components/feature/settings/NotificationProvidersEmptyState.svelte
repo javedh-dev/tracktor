@@ -1,7 +1,7 @@
 <script lang="ts">
   import BellOff from '@lucide/svelte/icons/bell-off';
-  import * as Card from '$ui/card';
-  import * as m from '$lib/paraglide/messages';
+  import * as Card from '#ui/card';
+  import * as m from '#lib/paraglide/messages';
 </script>
 
 <Card.Root class="border-dashed">

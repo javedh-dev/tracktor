@@ -1,17 +1,17 @@
 <script lang="ts">
-  import { Button } from '$ui/button';
-  import { Input } from '$ui/input';
-  import { Label } from '$ui/label';
-  import { Textarea } from '$ui/textarea';
-  import * as Tabs from '$ui/tabs';
-  import { Checkbox } from '$ui/checkbox';
+  import { Button } from '#ui/button';
+  import { Input } from '#ui/input';
+  import { Label } from '#ui/label';
+  import { Textarea } from '#ui/textarea';
+  import * as Tabs from '#ui/tabs';
+  import { Checkbox } from '#ui/checkbox';
   import Download from '@lucide/svelte/icons/download';
   import Upload from '@lucide/svelte/icons/upload';
   import Lock from '@lucide/svelte/icons/lock';
   import Unlock from '@lucide/svelte/icons/unlock';
   import { toast } from 'svelte-sonner';
-  import * as m from '$lib/paraglide/messages';
-  import { withBase } from '$lib/utils';
+  import * as m from '#lib/paraglide/messages';
+  import { withBase } from '#lib/utils';
 
   let exportPassword = $state('');
   let importPassword = $state('');

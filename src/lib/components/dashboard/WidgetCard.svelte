@@ -1,10 +1,10 @@
 <script lang="ts">
   import type { Component, Snippet } from 'svelte';
-  import { cn } from '$lib/utils';
-  import type { WidgetLayoutItem } from '$lib/domain/dashboard';
+  import { cn } from '#lib/utils';
+  import type { WidgetLayoutItem } from '#lib/domain/dashboard';
   import { widgetGridVars } from './widget-size';
   import { getGridInteraction } from './grid-interaction.svelte';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
   import X from '@lucide/svelte/icons/x';
 
   let {

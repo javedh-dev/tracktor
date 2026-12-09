@@ -1,16 +1,17 @@
 import { sequence } from '@sveltejs/kit/hooks';
-import { paraglideMiddleware } from '$lib/paraglide/server';
-import type { Handle, HandleServerError } from '@sveltejs/kit';
+import { paraglideMiddleware } from '#lib/paraglide/server';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 
-import { handleCors } from '$server/middlewares/cors';
-import { handleAuth } from '$server/middlewares/auth';
-import { handleLogging } from '$server/middlewares/logging';
-import { initializeDatabase } from '$server/db/init';
-import { appAsciiArt, appVersion, logger } from '$server/config';
-import { env } from '$lib/config/env.server';
-import { getTextDirection } from '$lib/utils';
-import { ensureAppDirectories } from '$server/utils/fs';
-import { initializeNotificationScheduler } from '$server/services/notificationSchedulerService';
+import { handleCors } from '#server/middlewares/cors';
+import { handleAuth } from '#server/middlewares/auth';
+import { handleLogging } from '#server/middlewares/logging';
+import { handlePreload } from '#server/middlewares/preload';
+import { initializeDatabase } from '#server/db/init';
+import { appAsciiArt, appVersion, logger } from '#server/config';
+import { env } from '#lib/config/env.server';
+import { getTextDirection } from '#lib/utils';
+import { ensureAppDirectories } from '#server/utils/fs';
+import { initializeNotificationScheduler } from '#server/services/notificationSchedulerService';
 
 const envSnapshot = () => ({
   APP_VERSION: appVersion,
@@ -89,15 +90,20 @@ const handleInit: Handle = async ({ event, resolve }) => {
 };
 
 const handleParaglide: Handle = ({ event, resolve }) =>
-  paraglideMiddleware(event.request, ({ request, locale }) => {
-    event.request = request;
-
-    return resolve(event, {
+  paraglideMiddleware(event.request, ({ locale }) =>
+    resolve(event, {
       transformPageChunk: ({ html }) =>
         html
           .replace('%paraglide.lang%', locale)
           .replace('dir="%paraglide.lang%"', `dir="${getTextDirection(locale)}"`)
-    });
-  });
+    })
+  );
 
-export const handle = sequence(handleInit, handleCors, handleAuth, handleLogging, handleParaglide);
+export const handle = sequence(
+  handleInit,
+  handleCors,
+  handleAuth,
+  handleLogging,
+  handleParaglide,
+  handlePreload
+);

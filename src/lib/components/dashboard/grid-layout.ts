@@ -1,4 +1,4 @@
-import { GRID_COLUMNS, GRID_MAX_ROW_SPAN } from '$lib/domain/dashboard';
+import { GRID_COLUMNS, GRID_MAX_ROW_SPAN } from '#lib/domain/dashboard';
 import { clamp } from './widget-size';
 
 export interface GridRect {

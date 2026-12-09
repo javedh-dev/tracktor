@@ -1,9 +1,9 @@
 <script lang="ts">
   import * as FormPrimitive from 'formsnap';
-  import { Label } from '$lib/components/ui/label/index.js';
-  import { cn } from '$lib/utils.js';
+  import { Label } from '#lib/components/ui/label/index.js';
+  import { cn } from '#lib/utils.js';
   import BadgeInfo from '@lucide/svelte/icons/badge-info';
-  import IconWithPopover from '$lib/components/app/IconWithPopover.svelte';
+  import IconWithPopover from '#lib/components/app/IconWithPopover.svelte';
 
   let {
     ref = $bindable(null),

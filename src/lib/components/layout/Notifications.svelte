@@ -10,15 +10,15 @@
   import Info from '@lucide/svelte/icons/info';
   import X from '@lucide/svelte/icons/x';
 
-  import { browser } from '$app/environment';
-  import type { Notification } from '$lib/domain/notification';
-  import { notificationStore } from '$stores/notification.svelte';
-  import { getLocale } from '$lib/paraglide/runtime.js';
-  import { authStore } from '$lib/stores/auth.svelte';
+  import { browser } from '$app/env';
+  import type { Notification } from '#lib/domain/notification';
+  import { notificationStore } from '#stores/notification.svelte';
+  import { getLocale } from '#lib/paraglide/runtime.js';
+  import { authStore } from '#lib/stores/auth.svelte';
   import * as DropdownMenu from '../ui/dropdown-menu';
   import Button from '../ui/button/button.svelte';
-  import * as m from '$lib/paraglide/messages/_index.js';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
+  import * as m from '#lib/paraglide/messages';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
 
   type NotificationType = Notification['type'];
 

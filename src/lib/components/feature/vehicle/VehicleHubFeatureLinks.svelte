@@ -6,16 +6,16 @@
   import BellRing from '@lucide/svelte/icons/bell-ring';
   import CirclePlus from '@lucide/svelte/icons/circle-plus';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
-  import FeatureGate from '$feature/FeatureGate.svelte';
-  import Button from '$ui/button/button.svelte';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import { Features } from '$lib/helper/feature.helper';
-  import { formatDate } from '$lib/helper/format.helper';
+  import FeatureGate from '#feature/FeatureGate.svelte';
+  import Button from '#ui/button/button.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import { Features } from '#lib/helper/feature.helper';
+  import { formatDate } from '#lib/helper/format.helper';
   import FuelLogForm from '../fuel/FuelLogForm.svelte';
   import MaintenanceForm from '../maintenance/MaintenanceForm.svelte';
-  import type { VehicleHubSummary } from '$lib/domain/vehicle';
-  import * as m from '$lib/paraglide/messages';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
+  import type { VehicleHubSummary } from '#lib/domain/vehicle';
+  import * as m from '#lib/paraglide/messages';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
 
   interface Props {
     vehicle: VehicleHubSummary;

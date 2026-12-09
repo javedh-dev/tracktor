@@ -1,17 +1,22 @@
 <script lang="ts">
-  import StatCard from '$dashboard/StatCard.svelte';
+  import StatCard from '#dashboard/StatCard.svelte';
   import Fuel from '@lucide/svelte/icons/fuel';
   import DollarSign from '@lucide/svelte/icons/dollar-sign';
   import Route from '@lucide/svelte/icons/route';
   import Gauge from '@lucide/svelte/icons/gauge';
-  import { fuelLogStore } from '$stores/fuel-log.svelte';
-  import { chartStore } from '$stores/chart.svelte';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
-  import { formatCurrency, formatMileage } from '$lib/helper/format.helper';
-  import VehicleTrendChart from '$feature/overview/VehicleTrendChart.svelte';
-  import FuelLogTab from '$feature/fuel/FuelLogTab.svelte';
-  import { Features } from '$lib/helper/feature.helper';
-  import FeaturePageShell from '$feature/shared/FeaturePageShell.svelte';
+  import type { Vehicle } from '#lib/domain/vehicle';
+  import { fuelLogStore } from '#stores/fuel-log.svelte';
+  import { chartStore } from '#stores/chart.svelte';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
+  import { formatCurrency, formatDate, formatMileage, formatFuel } from '#lib/helper/format.helper';
+  import { formatFuelTotals } from '#lib/helper/unit.helper';
+  import configs from '#stores/config.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import VehicleTrendChart from '#feature/overview/VehicleTrendChart.svelte';
+  import { getLocale } from '#lib/paraglide/runtime.js';
+  import FuelLogTab from '#feature/fuel/FuelLogTab.svelte';
+  import { Features } from '#lib/helper/feature.helper';
+  import FeaturePageShell from '#feature/shared/FeaturePageShell.svelte';
   import {
     feature_fuel_disabled_title,
     feature_fuel_disabled_hint,
@@ -20,16 +25,33 @@
     fuel_stat_used,
     fuel_stat_spent,
     fuel_stat_avg_mileage,
-    fuel_stat_entries
-  } from '$lib/paraglide/messages/_index.js';
+    fuel_stat_entries,
+    widget_fuel_consumption_trend,
+    widget_mileage_overview
+  } from '#lib/paraglide/messages';
 
   const fuelLogs = $derived(fuelLogStore.fuelLogs ?? []);
-  const totalFuelUsed = $derived(fuelLogs.reduce((sum, l) => sum + (l.fuelAmount || 0), 0));
+  const totalFuelUsed = $derived(
+    formatFuelTotals(
+      fuelLogs.map((log) => ({
+        fuelAmount: log.fuelAmount,
+        fuelType:
+          vehicleStore.vehicles?.find((vehicle) => vehicle.id === log.vehicleId)?.fuelType ??
+          'petrol'
+      })),
+      configs
+    )
+  );
   const totalCost = $derived(fuelLogs.reduce((sum, l) => sum + (l.cost || 0), 0));
+  // Mean of each vehicle's distance-weighted average, not of the per-fill values.
   const avgMileage = $derived.by(() => {
-    const withMileage = fuelLogs.filter((l) => l.mileage);
-    if (withMileage.length === 0) return 0;
-    return withMileage.reduce((sum, l) => sum + (l.mileage || 0), 0) / withMileage.length;
+    const ids = new Set(fuelLogs.map((l) => l.vehicleId).filter((id): id is string => !!id));
+    const averages = (vehicleStore.vehicles ?? [])
+      .filter((v) => !!v.id && ids.has(v.id))
+      .map((v) => (v as Vehicle & { overallMileage?: number | null }).overallMileage)
+      .filter((v): v is number => typeof v === 'number' && v > 0);
+    if (averages.length === 0) return 0;
+    return averages.reduce((sum, v) => sum + v, 0) / averages.length;
   });
   const totalEntries = $derived(fuelLogs.length);
 </script>
@@ -46,7 +68,7 @@
       <StatCard
         icon={Fuel}
         label={fuel_stat_used()}
-        value={totalFuelUsed > 0 ? `${totalFuelUsed.toFixed(1)} L` : '--'}
+        value={totalFuelUsed || '--'}
         color={ACCENT.moss.gradient}
       />
       <StatCard
@@ -72,19 +94,24 @@
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <VehicleTrendChart
         series={chartStore.fuelAmountByVehicle}
-        title="Fuel Consumption Trend"
+        title={widget_fuel_consumption_trend()}
         loading={fuelLogStore.processing}
-        valueFormatter={(value) => `${value.toFixed(1)} L`}
-        xFormatter={(v: Date) =>
-          v.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+        valueFormatter={(value, series) => formatFuel(value, series.fuelType)}
+        xFormatter={(value: Date) => formatDate(value)}
+        xAxisFormatter={(value: Date) => value.toLocaleDateString(getLocale(), { month: 'short' })}
       />
       <VehicleTrendChart
         series={chartStore.mileageByVehicle}
-        title="Mileage Overview"
+        title={widget_mileage_overview()}
         loading={fuelLogStore.processing}
         valueFormatter={(value, series) => formatMileage(value, series.fuelType)}
-        xFormatter={(v: Date) =>
-          v.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+        xFormatter={(value: Date) =>
+          value.toLocaleDateString(getLocale(), {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          })}
+        xAxisFormatter={(value: Date) => value.toLocaleDateString(getLocale(), { month: 'short' })}
       />
     </div>
 

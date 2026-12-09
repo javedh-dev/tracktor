@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ResourceState from '$appui/ResourceState.svelte';
+  import ResourceState from '#appui/ResourceState.svelte';
 
   interface Props {
     processing: boolean;

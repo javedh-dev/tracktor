@@ -1,4 +1,4 @@
-import { configStore } from '$stores/config.svelte';
+import { configStore } from '#stores/config.svelte';
 
 /**
  * Check if a specific feature is enabled in the configuration

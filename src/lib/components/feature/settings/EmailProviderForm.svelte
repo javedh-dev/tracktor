@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Input from '$appui/input.svelte';
-  import { Label } from '$ui/label';
-  import { Checkbox } from '$ui/checkbox';
-  import type { EmailProviderConfig } from '$lib/domain/notification-provider';
-  import * as m from '$lib/paraglide/messages';
+  import Input from '#appui/input.svelte';
+  import { Label } from '#ui/label';
+  import { Checkbox } from '#ui/checkbox';
+  import type { EmailProviderConfig } from '#lib/domain/notification-provider';
+  import * as m from '#lib/paraglide/messages';
 
   interface Props {
     config?: EmailProviderConfig;

@@ -1,15 +1,15 @@
 <script lang="ts">
   import type { LayoutProps } from './$types';
-  import * as Sidebar from '$ui/sidebar/index.js';
-  import AppSidebar from '$layout/AppSidebar.svelte';
-  import AppSheet from '$layout/AppSheet.svelte';
-  import Notifications from '$layout/Notifications.svelte';
-  import { configStore } from '$lib/stores/config.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import { authStore } from '$stores/auth.svelte';
-  import { env } from '$lib/config/env';
+  import * as Sidebar from '#ui/sidebar/index.js';
+  import AppSidebar from '#layout/AppSidebar.svelte';
+  import AppSheet from '#layout/AppSheet.svelte';
+  import Notifications from '#layout/Notifications.svelte';
+  import { configStore } from '#lib/stores/config.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import { authStore } from '#stores/auth.svelte';
+  import { env } from '#lib/config/env';
   import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-  import { demo_banner } from '$lib/paraglide/messages/_index.js';
+  import { demo_banner } from '#lib/paraglide/messages';
 
   let { data, children }: LayoutProps = $props();
 

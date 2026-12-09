@@ -1,7 +1,8 @@
 <script lang="ts">
-  import * as Chart from '$ui/chart/index.js';
+  import * as Chart from '#ui/chart/index.js';
   import { PieChart } from 'layerchart';
-  import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
+  import Skeleton from '#lib/components/ui/skeleton/skeleton.svelte';
+  import { donut_chart_no_data } from '#lib/paraglide/messages';
 
   interface DonutDataPoint {
     name: string;
@@ -80,12 +81,12 @@
     <div
       class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5 px-4 text-center"
     >
-      <span class="text-muted-foreground max-w-full truncate text-xs font-medium"
-        >{hovered.name}</span
-      >
-      <span class="text-foreground text-xl font-bold tracking-tight tabular-nums"
-        >{hovered.value.toLocaleString()}</span
-      >
+      <span class="text-muted-foreground max-w-full truncate text-xs font-medium">
+        {hovered.name}
+      </span>
+      <span class="text-foreground text-xl font-bold tracking-tight tabular-nums">
+        {hovered.value.toLocaleString()}
+      </span>
       <span class="text-muted-foreground text-[11px] font-medium">{hovered.percentage}%</span>
     </div>
   {:else if centerLabel}
@@ -93,16 +94,16 @@
       class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5 text-center"
     >
       <span class="text-muted-foreground text-xs font-medium">{centerLabel}</span>
-      <span class="text-foreground text-xl font-bold tracking-tight tabular-nums"
-        >{centerValueFormatter(total)}</span
-      >
+      <span class="text-foreground text-xl font-bold tracking-tight tabular-nums">
+        {centerValueFormatter(total)}
+      </span>
     </div>
   {/if}
 {/snippet}
 
 <div
   class={bare
-    ? 'donut-chart relative flex h-full flex-col'
+    ? 'donut-chart relative flex h-full min-h-56 flex-col lg:min-h-0'
     : 'donut-chart bg-secondary lg:bg-background/50 relative rounded-lg px-4 pt-2 pb-6 lg:p-6'}
 >
   {#if title}
@@ -125,7 +126,7 @@
       class="flex flex-col items-center justify-center gap-2 {chartAreaClass}"
       style={chartStyle}
     >
-      <span class="text-muted-foreground text-sm">No data available</span>
+      <span class="text-muted-foreground text-sm">{donut_chart_no_data()}</span>
     </div>
   {:else if data.length === 1}
     {@const size = ringSize}

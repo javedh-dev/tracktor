@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatTableCurrency } from '$helper/table-cell.helper';
+  import { formatTableCurrency } from '#helper/table-cell.helper';
   let { value }: { value: unknown } = $props();
 </script>
 

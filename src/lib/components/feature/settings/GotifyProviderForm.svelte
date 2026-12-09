@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Input from '$appui/input.svelte';
-  import { Label } from '$ui/label';
-  import type { GotifyProviderConfig } from '$lib/domain/notification-provider';
-  import * as m from '$lib/paraglide/messages';
+  import Input from '#appui/input.svelte';
+  import { Label } from '#ui/label';
+  import type { GotifyProviderConfig } from '#lib/domain/notification-provider';
+  import * as m from '#lib/paraglide/messages';
 
   interface Props {
     config?: GotifyProviderConfig;

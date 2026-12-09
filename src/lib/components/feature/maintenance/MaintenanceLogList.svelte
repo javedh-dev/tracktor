@@ -5,10 +5,10 @@
     formatTableCurrency,
     formatTableDate,
     formatTableDistance
-  } from '$helper/table-cell.helper';
-  import { parseDate } from '$helper/format.helper';
-  import { downloadCsv } from '$helper/csv-export.helper';
-  import { getColumnDisplayName } from '$helper/table.helper';
+  } from '#helper/table-cell.helper';
+  import { parseDate } from '#helper/format.helper';
+  import { downloadCsv } from '#helper/csv-export.helper';
+  import { getColumnDisplayName } from '#helper/table.helper';
   import Banknote from '@lucide/svelte/icons/banknote';
   import Calendar1 from '@lucide/svelte/icons/calendar-1';
   import CircleGauge from '@lucide/svelte/icons/circle-gauge';
@@ -20,32 +20,32 @@
   import Columns3 from '@lucide/svelte/icons/columns-3';
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import SearchIcon from '@lucide/svelte/icons/search';
-  import TableSkeleton from '$appui/TableSkeleton.svelte';
-  import AppTable from '$layout/AppTable.svelte';
-  import TableDetailPanel from '$layout/TableDetailPanel.svelte';
-  import DetailFieldList from '$layout/DetailFieldList.svelte';
-  import Button from '$ui/button/button.svelte';
-  import Input from '$appui/input.svelte';
-  import * as DropdownMenu from '$ui/dropdown-menu';
+  import TableSkeleton from '#appui/TableSkeleton.svelte';
+  import AppTable from '#layout/AppTable.svelte';
+  import TableDetailPanel from '#layout/TableDetailPanel.svelte';
+  import DetailFieldList from '#layout/DetailFieldList.svelte';
+  import Button from '#ui/button/button.svelte';
+  import Input from '#appui/input.svelte';
+  import * as DropdownMenu from '#ui/dropdown-menu';
   import type { ColumnDef, Table } from '@tanstack/table-core';
-  import { renderComponent, renderSnippet } from '$ui/data-table';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import StoreResourceState from '$appui/StoreResourceState.svelte';
+  import { renderComponent, renderSnippet } from '#ui/data-table';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import StoreResourceState from '#appui/StoreResourceState.svelte';
   import MaintenanceContextMenu from './MaintenanceContextMenu.svelte';
-  import type { MaintenanceLog } from '$lib/domain/maintenance';
-  import { maintenanceStore } from '$stores/maintenance.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  import type { MaintenanceLog } from '#lib/domain/maintenance';
+  import { maintenanceStore } from '#stores/maintenance.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
   import { page } from '$app/state';
-  import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
-  import DateCell from '$lib/components/feature/shared/DateCell.svelte';
-  import OdometerCell from '$lib/components/feature/shared/OdometerCell.svelte';
-  import CostCell from '$lib/components/feature/shared/CostCell.svelte';
-  import NotesCell from '$lib/components/feature/shared/NotesCell.svelte';
-  import AttachmentCell from '$lib/components/feature/shared/AttachmentCell.svelte';
-  import VehicleCell from '$lib/components/feature/shared/VehicleCell.svelte';
-  import AttachmentPreview from '$lib/components/app/AttachmentPreview.svelte';
+  import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
+  import DateCell from '#lib/components/feature/shared/DateCell.svelte';
+  import OdometerCell from '#lib/components/feature/shared/OdometerCell.svelte';
+  import CostCell from '#lib/components/feature/shared/CostCell.svelte';
+  import NotesCell from '#lib/components/feature/shared/NotesCell.svelte';
+  import AttachmentCell from '#lib/components/feature/shared/AttachmentCell.svelte';
+  import VehicleCell from '#lib/components/feature/shared/VehicleCell.svelte';
+  import AttachmentPreview from '#lib/components/app/AttachmentPreview.svelte';
   import Car from '@lucide/svelte/icons/car';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   interface Props {
     addAction?: (() => void) | null;

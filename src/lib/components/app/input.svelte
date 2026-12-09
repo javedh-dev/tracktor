@@ -1,11 +1,14 @@
 <script lang="ts">
   import type { HTMLInputAttributes, HTMLInputTypeAttribute } from 'svelte/elements';
-  import { cn, type WithElementRef } from '$lib/utils.js';
+  import { cn, type WithElementRef } from '#lib/utils.js';
   import type { Component } from 'svelte';
-  import * as Popover from '$ui/popover';
-  import { Calendar } from '$lib/components/ui/calendar/index.js';
-  import { formatDateForCalendar } from '$lib/helper/format.helper';
-  import * as m from '$lib/paraglide/messages';
+  import * as Popover from '#ui/popover';
+  import { Calendar } from '#lib/components/ui/calendar/index.js';
+  import { resolveWeekStartsOn } from '#lib/helper/date.helper';
+  import { formatDateForCalendar, parseDateForCalendar } from '#lib/helper/format.helper';
+  import * as m from '#lib/paraglide/messages';
+  import { configStore } from '#stores/config.svelte';
+  import type { DateValue } from '@internationalized/date';
 
   type InputType = Exclude<HTMLInputTypeAttribute, 'file'> | 'calendar';
 
@@ -27,6 +30,17 @@
   }: Props = $props();
 
   let open = $state(false);
+  let calendarValue = $state<DateValue>();
+
+  $effect(() => {
+    if (open) {
+      calendarValue = typeof value === 'string' ? parseDateForCalendar(value) : undefined;
+    }
+  });
+
+  const weekStartsOn = $derived(
+    resolveWeekStartsOn(configStore.configs.weekStartDay, configStore.configs.locale)
+  );
 </script>
 
 <div id="input-wrapper" class="relative">
@@ -75,6 +89,8 @@
           id="date-calendar"
           type="single"
           captionLayout="dropdown"
+          bind:value={calendarValue}
+          {weekStartsOn}
           onValueChange={(v) => {
             if (v) {
               value = formatDateForCalendar(v);

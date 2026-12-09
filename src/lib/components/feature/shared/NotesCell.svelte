@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatTableText } from '$helper/table-cell.helper';
+  import { formatTableText } from '#helper/table-cell.helper';
   let { value }: { value: unknown } = $props();
 </script>
 

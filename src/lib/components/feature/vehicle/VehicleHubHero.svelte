@@ -4,15 +4,15 @@
   import Rabbit from '@lucide/svelte/icons/rabbit';
   import Fuel from '@lucide/svelte/icons/fuel';
   import Wrench from '@lucide/svelte/icons/wrench';
-  import Badge from '$ui/badge/badge.svelte';
+  import Badge from '#ui/badge/badge.svelte';
   import { toast } from 'svelte-sonner';
-  import { getFuelTypeLabel, getVehicleTypeLabel } from '$lib/domain/vehicle';
-  import { formatDistance, formatMileage } from '$lib/helper/format.helper';
-  import type { VehicleHubSummary } from '$lib/domain/vehicle';
-  import * as m from '$lib/paraglide/messages';
+  import { getFuelTypeLabel, getVehicleTypeLabel } from '#lib/domain/vehicle';
+  import { formatDistance, formatMileage } from '#lib/helper/format.helper';
+  import type { VehicleHubSummary } from '#lib/domain/vehicle';
+  import * as m from '#lib/paraglide/messages';
   import VehicleImage from './VehicleImage.svelte';
   import VehicleTypeBadge from './VehicleTypeBadge.svelte';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
 
   interface Props {
     vehicle: VehicleHubSummary;

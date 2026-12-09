@@ -1,7 +1,7 @@
 <script lang="ts">
   import CircleSlash2 from '@lucide/svelte/icons/circle-slash-2';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import { overview_chart_pick_vehicle } from '$lib/paraglide/messages/_index.js';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import { overview_chart_pick_vehicle } from '#lib/paraglide/messages';
 
   interface Props {
     title?: string;
@@ -16,7 +16,7 @@
 
 <div
   class={bare
-    ? 'area-chart relative flex h-full flex-col'
+    ? 'area-chart relative flex h-full min-h-56 flex-col lg:min-h-0'
     : 'area-chart lg:bg-background/50 bg-secondary relative flex h-64 flex-col rounded-xl border px-4 pt-2 pb-6 lg:p-6'}
 >
   {#if title}

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Sidebar from '$ui/sidebar/index.js';
-  import * as Avatar from '$ui/avatar/index.js';
-  import * as DropdownMenu from '$ui/dropdown-menu/index.js';
+  import * as Sidebar from '#ui/sidebar/index.js';
+  import * as Avatar from '#ui/avatar/index.js';
+  import * as DropdownMenu from '#ui/dropdown-menu/index.js';
 
   import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
   import Fuel from '@lucide/svelte/icons/fuel';
@@ -20,15 +20,15 @@
   import MoonIcon from '@lucide/svelte/icons/moon';
   import { toggleMode } from 'mode-watcher';
 
-  import { configStore } from '$stores/config.svelte';
-  import { authStore } from '$stores/auth.svelte';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import { configStore } from '#stores/config.svelte';
+  import { authStore } from '#stores/auth.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages';
-  import { env } from '$lib/config/env';
-  import ProfileForm from '$feature/auth/profile-form.svelte';
-  import DataExportImport from '$feature/data-export-import/DataExportImport.svelte';
+  import * as m from '#lib/paraglide/messages';
+  import { env } from '#lib/config/env';
+  import ProfileForm from '#feature/auth/profile-form.svelte';
+  import DataExportImport from '#feature/data-export-import/DataExportImport.svelte';
   import Warehouse from '@lucide/svelte/icons/warehouse';
 
   interface Props {
@@ -47,50 +47,50 @@
 
   const NAV_ITEMS: NavItem[] = [
     {
-      label: 'Dashboard',
+      label: m.nav_dashboard(),
       href: '/dashboard',
       icon: LayoutDashboard,
-      group: 'Overview'
+      group: m.nav_overview()
     },
     {
-      label: 'Garage',
+      label: m.nav_garage(),
       href: '/garage',
       icon: Warehouse,
-      group: 'Overview'
+      group: m.nav_overview()
     },
     {
       label: m.nav_fuel_logs(),
       href: '/fuel',
       icon: Fuel,
       featureKey: 'featureFuelLog',
-      group: 'Logs'
+      group: m.nav_logs()
     },
     {
       label: m.nav_maintenance(),
       href: '/maintenance',
       icon: Wrench,
       featureKey: 'featureMaintenance',
-      group: 'Logs'
+      group: m.nav_logs()
     },
     {
       label: m.nav_reminders(),
       href: '/reminders',
       icon: Bell,
       featureKey: 'featureReminders',
-      group: 'Logs'
+      group: m.nav_logs()
     },
     {
       label: m.nav_compliance(),
       href: '/compliance',
       icon: Shield,
       featureKey: 'featureCompliance',
-      group: 'Logs'
+      group: m.nav_logs()
     },
     {
-      label: 'Reports',
+      label: m.nav_reports(),
       href: '/reports',
       icon: BarChart3,
-      group: 'Insights'
+      group: m.nav_insights()
     }
   ];
 
@@ -117,7 +117,7 @@
   const userInitial = $derived(authStore.user?.username?.charAt(0)?.toUpperCase() || 'U');
 
   function handleNavClick(href: string) {
-    goto(href, { noScroll: true, keepFocus: true });
+    goto(href, { reset: false });
   }
 
   // The underlying Sidebar.MenuButton always renders `data-active="false"` instead of

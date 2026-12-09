@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
 import { error } from '@sveltejs/kit';
-import * as authService from '$server/services/authService';
-import { jsonResponse, withRouteErrorHandling } from '$server/utils/route-handler';
+import * as authService from '#server/services/authService';
+import { jsonResponse, withRouteErrorHandling } from '#server/utils/route-handler';
 
 // PUT /api/auth/profile - Update current user's profile (username/password)
 export const PUT: RequestHandler = async (event) => {

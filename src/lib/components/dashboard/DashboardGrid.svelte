@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import type { WidgetLayoutItem } from '$lib/domain/dashboard';
+  import type { WidgetLayoutItem } from '#lib/domain/dashboard';
   import { ROW_UNIT_PX, widgetGridVars } from './widget-size';
   import { GridInteraction, setGridInteraction } from './grid-interaction.svelte';
 

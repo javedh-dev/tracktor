@@ -1,5 +1,5 @@
 import packageInfo from '../../../package.json';
-import { env } from '$lib/config/env.server';
+import { env } from '#lib/config/env.server';
 
 export const packageVersion = packageInfo.version;
 

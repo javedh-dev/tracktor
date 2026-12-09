@@ -1,5 +1,5 @@
-import type { ThemeConfig } from '$lib/types/theme';
-import * as m from '$lib/paraglide/messages';
+import type { ThemeConfig } from '#lib/types/theme';
+import * as m from '#lib/paraglide/messages';
 
 export const themes: Record<string, ThemeConfig> = {
   slate: {

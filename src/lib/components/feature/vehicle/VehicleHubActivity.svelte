@@ -6,10 +6,10 @@
   import Shield from '@lucide/svelte/icons/shield';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
   import { formatDistanceToNow } from 'date-fns';
-  import { formatCurrency } from '$lib/helper/format.helper';
-  import type { VehicleActivityEntry, VehicleHubSummary } from '$lib/domain/vehicle';
-  import * as m from '$lib/paraglide/messages';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
+  import { formatCurrency } from '#lib/helper/format.helper';
+  import type { VehicleActivityEntry, VehicleHubSummary } from '#lib/domain/vehicle';
+  import * as m from '#lib/paraglide/messages';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
 
   interface Props {
     vehicle: VehicleHubSummary;

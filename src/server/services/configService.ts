@@ -3,6 +3,7 @@ import { Status } from '../exceptions/AppError';
 import * as schema from '../db/schema/index';
 import { db } from '../db/index';
 import { eq, inArray } from 'drizzle-orm';
+import { convertMileage } from '#lib/domain/fuel/mileage';
 import { requireRecord } from './service-response.helper';
 
 export const getAppConfigs = async () => {
@@ -24,6 +25,18 @@ export const getAppConfigByKey = async (key: string) => {
 export const getConfigsByKeys = async (keys: string[]) => {
   if (keys.length === 0) return [];
   return db.select().from(schema.configTable).where(inArray(schema.configTable.key, keys));
+};
+
+/** Returns a converter from stored distance-per-fuel to the configured display format. */
+export const getMileageConverter = async () => {
+  const rows = await getConfigsByKeys(['mileageUnitFormat', 'unitOfDistance', 'unitOfVolume']);
+  const c = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  return (mileage: number | null, fuelType?: string | null) =>
+    mileage === null || fuelType === 'electric'
+      ? mileage
+      : parseFloat(
+          convertMileage(mileage, c.mileageUnitFormat, c.unitOfDistance, c.unitOfVolume).toFixed(2)
+        );
 };
 
 export const updateAppConfig = async (configs: { key: string; value: string }[]) => {

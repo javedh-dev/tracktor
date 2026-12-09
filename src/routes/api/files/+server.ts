@@ -1,8 +1,8 @@
 import type { RequestHandler } from './$types';
 import { error } from '@sveltejs/kit';
-import { AppError, Status } from '$server/exceptions/AppError';
-import { resolveUploadFilePath, sanitizeUploadFilename } from '$server/utils/file-route';
-import { jsonResponse, withRouteErrorHandling } from '$server/utils/route-handler';
+import { AppError, Status } from '#server/exceptions/AppError';
+import { resolveUploadFilePath, sanitizeUploadFilename } from '#server/utils/file-route';
+import { jsonResponse, withRouteErrorHandling } from '#server/utils/route-handler';
 import { writeFile } from 'fs/promises';
 
 export const POST: RequestHandler = async (event) => {

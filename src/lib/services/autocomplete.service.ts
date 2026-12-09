@@ -1,5 +1,5 @@
-import type { ApiResponse } from '$lib/response';
-import { withBase } from '$lib/utils';
+import type { ApiResponse } from '#lib/response';
+import { withBase } from '#lib/utils';
 
 /**
  * Fetch autocomplete suggestions for a given field

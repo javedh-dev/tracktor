@@ -1,5 +1,5 @@
 import PDFDocument from 'pdfkit';
-import type { MaintenanceLog } from '$lib/domain/maintenance';
+import type { MaintenanceLog } from '#lib/domain/maintenance';
 import { format } from 'date-fns';
 
 interface VehicleInfo {

@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { type FuelLog } from '$lib/domain/fuel';
+  import { type FuelLog } from '#lib/domain/fuel';
   import { endOfDay } from 'date-fns';
 
-  import Badge from '$ui/badge/badge.svelte';
-  import Button from '$ui/button/button.svelte';
-  import Input from '$appui/input.svelte';
-  import * as DropdownMenu from '$ui/dropdown-menu';
+  import Badge from '#ui/badge/badge.svelte';
+  import Button from '#ui/button/button.svelte';
+  import Input from '#appui/input.svelte';
+  import * as DropdownMenu from '#ui/dropdown-menu';
   import {
     formatTableBoolean,
     formatTableCurrency,
@@ -14,8 +14,8 @@
     formatTableFuelAmount,
     formatTableMileage,
     formatTableText
-  } from '$helper/table-cell.helper';
-  import { getColumnDisplayName } from '$helper/table.helper';
+  } from '#helper/table-cell.helper';
+  import { getColumnDisplayName } from '#helper/table.helper';
   import FuelLogContextMenu from './FuelLogContextMenu.svelte';
   import Banknote from '@lucide/svelte/icons/banknote';
   import Rabbit from '@lucide/svelte/icons/rabbit';
@@ -35,29 +35,29 @@
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import SearchIcon from '@lucide/svelte/icons/search';
   import type { ColumnDef, Table } from '@tanstack/table-core';
-  import { renderComponent, renderSnippet } from '$ui/data-table';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import StoreResourceState from '$appui/StoreResourceState.svelte';
-  import TableSkeleton from '$appui/TableSkeleton.svelte';
-  import AppTable from '$layout/AppTable.svelte';
-  import TableDetailPanel from '$layout/TableDetailPanel.svelte';
-  import DetailFieldList from '$layout/DetailFieldList.svelte';
-  import DateCell from '$lib/components/feature/shared/DateCell.svelte';
-  import OdometerCell from '$lib/components/feature/shared/OdometerCell.svelte';
-  import CostCell from '$lib/components/feature/shared/CostCell.svelte';
-  import NotesCell from '$lib/components/feature/shared/NotesCell.svelte';
-  import AttachmentCell from '$lib/components/feature/shared/AttachmentCell.svelte';
-  import VehicleCell from '$lib/components/feature/shared/VehicleCell.svelte';
-  import AttachmentPreview from '$lib/components/app/AttachmentPreview.svelte';
+  import { renderComponent, renderSnippet } from '#ui/data-table';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import StoreResourceState from '#appui/StoreResourceState.svelte';
+  import TableSkeleton from '#appui/TableSkeleton.svelte';
+  import AppTable from '#layout/AppTable.svelte';
+  import TableDetailPanel from '#layout/TableDetailPanel.svelte';
+  import DetailFieldList from '#layout/DetailFieldList.svelte';
+  import DateCell from '#lib/components/feature/shared/DateCell.svelte';
+  import OdometerCell from '#lib/components/feature/shared/OdometerCell.svelte';
+  import CostCell from '#lib/components/feature/shared/CostCell.svelte';
+  import NotesCell from '#lib/components/feature/shared/NotesCell.svelte';
+  import AttachmentCell from '#lib/components/feature/shared/AttachmentCell.svelte';
+  import VehicleCell from '#lib/components/feature/shared/VehicleCell.svelte';
+  import AttachmentPreview from '#lib/components/app/AttachmentPreview.svelte';
   import Car from '@lucide/svelte/icons/car';
 
-  import { fuelLogStore } from '$stores/fuel-log.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  import { fuelLogStore } from '#stores/fuel-log.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
   import { page } from '$app/state';
-  import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
-  import { parseDate } from '$helper/format.helper';
-  import { downloadCsv } from '$helper/csv-export.helper';
-  import * as m from '$lib/paraglide/messages';
+  import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
+  import { parseDate } from '#helper/format.helper';
+  import { downloadCsv } from '#helper/csv-export.helper';
+  import * as m from '#lib/paraglide/messages';
   import {
     col_date,
     col_odometer,
@@ -73,7 +73,7 @@
     fuel_empty_list,
     common_yes,
     common_no
-  } from '$lib/paraglide/messages/_index.js';
+  } from '#lib/paraglide/messages';
 
   interface Props {
     addAction?: (() => void) | null;
@@ -220,7 +220,7 @@
         renderComponent(LabelWithIcon, {
           icon: CircleGauge,
           iconClass: 'h-4 w-4 ',
-          label: col_odometer(),
+          label: m.col_distance_driven(),
           style: 'justify-center'
         }),
       cell: ({ row }) => renderComponent(OdometerCell, { value: row.getValue('distanceDriven') })
@@ -489,9 +489,9 @@
 
 {#snippet badge({ value }: { value: boolean })}
   <div class="flex flex-row justify-center">
-    <Badge variant="outline"
-      ><span>{formatTableBoolean(value, common_yes(), common_no())}</span></Badge
-    >
+    <Badge variant="outline">
+      <span>{formatTableBoolean(value, common_yes(), common_no())}</span>
+    </Badge>
   </div>
 {/snippet}
 

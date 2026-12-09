@@ -1,5 +1,5 @@
 import { goto } from '$app/navigation';
-import { env } from '$lib/config/env';
+import { env } from '#lib/config/env';
 import { apiClient } from '../helper/api.helper';
 import type { ApiResponse } from '../response';
 import { toast } from 'svelte-sonner';

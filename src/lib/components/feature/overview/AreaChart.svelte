@@ -1,16 +1,16 @@
 <script lang="ts">
-  import * as Chart from '$ui/chart/index.js';
+  import * as Chart from '#ui/chart/index.js';
   import { scaleUtc } from 'd3-scale';
   import { curveCatmullRom } from 'd3-shape';
   import { Area, AreaChart, LinearGradient, type AreaChartProps } from 'layerchart';
   import type { Snippet } from 'svelte';
-  import type { DataPoint } from '$lib/domain/shared';
-  import ChartPoints from '$appui/ChartPoints.svelte';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import LegendInfoGroup from '$appui/LegendInfoGroup.svelte';
+  import type { DataPoint } from '#lib/domain/shared';
+  import ChartPoints from '#appui/ChartPoints.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import LegendInfoGroup from '#appui/LegendInfoGroup.svelte';
   import CircleSlash2 from '@lucide/svelte/icons/circle-slash-2';
-  import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
-  import { overview_chart_no_data } from '$lib/paraglide/messages/_index.js';
+  import Skeleton from '#lib/components/ui/skeleton/skeleton.svelte';
+  import { overview_chart_no_data } from '#lib/paraglide/messages';
 
   type ChartPoint = DataPoint & { average: number };
 
@@ -20,6 +20,7 @@
     label,
     title,
     xFormatter,
+    xAxisFormatter,
     valueFormatter,
     loading = false,
     bare = false,
@@ -30,6 +31,7 @@
     label: string;
     title: string;
     xFormatter: (_: Date) => string;
+    xAxisFormatter: (_: Date) => string;
     valueFormatter?: (_: number) => string;
     loading?: boolean;
     /** Render content only — surrounding card chrome is provided by the parent. */
@@ -46,7 +48,7 @@
       motion: 'tween'
     },
     xAxis: {
-      format: (v: Date) => v.toLocaleDateString('en-IN', { month: 'short' })
+      format: (value: Date) => xAxisFormatter(value)
     },
     yAxis: {
       format: (v: number) => valueFormatter?.(v) ?? v.toString()
@@ -88,7 +90,7 @@
 <div
   id="chart-area-{title}"
   class={bare
-    ? 'area-chart relative flex h-full flex-col'
+    ? 'area-chart relative flex h-full min-h-56 flex-col lg:min-h-0'
     : 'area-chart lg:bg-background/50 bg-secondary relative rounded-xl border px-4 pt-2 pb-6 lg:p-6'}
 >
   <div class="mb-4 flex flex-wrap items-center gap-2 font-bold">

@@ -1,8 +1,8 @@
 import { constants } from 'fs';
 import { access, mkdir, stat } from 'fs/promises';
 import path from 'path';
-import { logger } from '$server/config';
-import { serverEnv } from '$lib/config/env.server';
+import { logger } from '#server/config';
+import { serverEnv } from '#lib/config/env.server';
 
 /**
  * Ensures a directory exists and is actually a directory.

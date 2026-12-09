@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
-import * as complianceService from '$server/services/complianceService';
-import { complianceSchema } from '$lib/domain/compliance';
-import { jsonResponse, parseBody, withRouteErrorHandling } from '$server/utils/route-handler';
+import * as complianceService from '#server/services/complianceService';
+import { complianceSchema } from '#lib/domain/compliance';
+import { jsonResponse, parseBody, withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const POST: RequestHandler = async (event) => {
   return withRouteErrorHandling('Compliance POST error:', async () => {

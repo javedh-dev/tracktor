@@ -1,13 +1,13 @@
-import { parseCsvPreview, importFuelLogsFromCsv } from '$lib/helper/csv.helper';
-import { fuelLogStore } from '$stores/fuel-log.svelte';
-import { sheetStore } from '$stores/sheet.svelte';
-import { vehicleStore } from '$stores/vehicle.svelte';
+import { parseCsvPreview, importFuelLogsFromCsv } from '#lib/helper/csv.helper';
+import { fuelLogStore } from '#stores/fuel-log.svelte';
+import { sheetStore } from '#stores/sheet.svelte';
+import { vehicleStore } from '#stores/vehicle.svelte';
 import { page } from '$app/state';
-import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
+import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
 import { toast } from 'svelte-sonner';
-import { parseWithFormat } from '$lib/helper/format.helper';
-import { configStore } from '$lib/stores/config.svelte';
-import * as m from '$lib/paraglide/messages';
+import { parseWithFormat } from '#lib/helper/format.helper';
+import { configStore } from '#lib/stores/config.svelte';
+import * as m from '#lib/paraglide/messages';
 
 type FuelLogColumnKey =
   'date' | 'odometer' | 'fuelAmount' | 'cost' | 'filled' | 'missedLast' | 'notes';
@@ -69,7 +69,7 @@ const defaultMapping = (): Record<FuelLogColumnKey, string> => ({
 const autoMapHints: Record<FuelLogColumnKey, string[]> = {
   date: ['date', 'refuel date', 'refill date'],
   odometer: ['odo', 'odometer', 'mileage'],
-  fuelAmount: ['fuel', 'volume', 'litre', 'liter', 'quantity', 'energy', 'kwh'],
+  fuelAmount: ['fuel', 'volume', 'litre', 'liter', 'gallon', 'quantity', 'energy', 'kwh'],
   cost: ['cost', 'price', 'amount', 'total'],
   filled: ['full', 'filled', 'tank'],
   missedLast: ['missed', 'skip', 'skipped'],

@@ -4,9 +4,9 @@
 </script>
 
 <script lang="ts">
-  import StatCard from '$dashboard/StatCard.svelte';
-  import type { DashboardSummary } from '$lib/domain/dashboard';
-  import { formatCurrency, formatDistance, getDistanceUnit } from '$lib/helper/format.helper';
+  import StatCard from '#dashboard/StatCard.svelte';
+  import type { DashboardSummary } from '#lib/domain/dashboard';
+  import { formatCurrency, formatDistance, getDistanceUnit } from '#lib/helper/format.helper';
 
   let {
     summary,

@@ -3,8 +3,8 @@
 </script>
 
 <script lang="ts">
-  import DonutChart from '$dashboard/DonutChart.svelte';
-  import type { DashboardSummary } from '$lib/domain/dashboard';
+  import DonutChart from '#dashboard/DonutChart.svelte';
+  import type { DashboardSummary } from '#lib/domain/dashboard';
 
   let {
     summary,

@@ -1,7 +1,7 @@
-import { HttpClient } from '$lib/helper/http.helper';
-import type { Response } from '$lib/domain/shared';
-import type { ApiResponse } from '$lib/response';
-import { withBase } from '$lib/utils';
+import { HttpClient } from '#lib/helper/http.helper';
+import type { Response } from '#lib/domain/shared';
+import type { ApiResponse } from '#lib/response';
+import { withBase } from '#lib/utils';
 
 // Create a separate HTTP client for file uploads with longer timeout
 const fileUploadClient = new HttpClient({

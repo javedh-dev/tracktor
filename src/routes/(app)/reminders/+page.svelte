@@ -2,9 +2,9 @@
   import { goto } from '$app/navigation';
   import { getLocalTimeZone, type DateValue } from '@internationalized/date';
   import { toast } from 'svelte-sonner';
-  import StatCard from '$dashboard/StatCard.svelte';
-  import StatusPill from '$dashboard/StatusPill.svelte';
-  import * as Select from '$ui/select/index.js';
+  import StatCard from '#dashboard/StatCard.svelte';
+  import StatusPill from '#dashboard/StatusPill.svelte';
+  import * as Select from '#ui/select/index.js';
   import CirclePlus from '@lucide/svelte/icons/circle-plus';
   import BellRing from '@lucide/svelte/icons/bell-ring';
   import AlertTriangle from '@lucide/svelte/icons/alert-triangle';
@@ -20,33 +20,33 @@
   import BadgeCheck from '@lucide/svelte/icons/badge-check';
   import Car from '@lucide/svelte/icons/car';
   import FileText from '@lucide/svelte/icons/file-text';
-  import { Features } from '$lib/helper/feature.helper';
-  import FeaturePageShell from '$feature/shared/FeaturePageShell.svelte';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import ReminderForm from '$feature/reminder/ReminderForm.svelte';
-  import ReminderCalendar from '$feature/reminder/ReminderCalendar.svelte';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import DeleteConfirmation from '$appui/DeleteConfirmation.svelte';
-  import Button from '$ui/button/button.svelte';
-  import { reminderStore } from '$stores/reminder.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  import { Features } from '#lib/helper/feature.helper';
+  import FeaturePageShell from '#feature/shared/FeaturePageShell.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import ReminderForm from '#feature/reminder/ReminderForm.svelte';
+  import ReminderCalendar from '#feature/reminder/ReminderCalendar.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import DeleteConfirmation from '#appui/DeleteConfirmation.svelte';
+  import Button from '#ui/button/button.svelte';
+  import { reminderStore } from '#stores/reminder.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
   import { page } from '$app/state';
-  import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
-  import { deleteReminder as deleteReminderService } from '$lib/services/reminder.service';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
-  import { formatDate } from '$lib/helper/format.helper';
+  import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
+  import { deleteReminder as deleteReminderService } from '#lib/services/reminder.service';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
+  import { formatDate } from '#lib/helper/format.helper';
   import {
     REMINDER_TYPES,
     getReminderTypeLabel,
     getReminderScheduleLabel,
     getRecurrenceTypeLabel,
     type Reminder
-  } from '$lib/domain/reminder';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/domain/reminder';
+  import * as m from '#lib/paraglide/messages';
   import {
     feature_reminders_disabled_title,
     feature_reminders_disabled_hint
-  } from '$lib/paraglide/messages/_index.js';
+  } from '#lib/paraglide/messages';
 
   const scope = $derived(readVehicleScope(page.url, vehicleStore.vehicles));
 

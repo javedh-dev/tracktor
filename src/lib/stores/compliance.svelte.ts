@@ -1,4 +1,4 @@
-import type { Compliance } from '$lib/domain/compliance';
+import type { Compliance } from '#lib/domain/compliance';
 import { createEntityStore } from './entity-store.svelte';
 
 const entityStore = createEntityStore<Compliance>({

@@ -1,14 +1,17 @@
 <script lang="ts">
   import { Calendar as CalendarPrimitive } from 'bits-ui';
-  import * as CalendarUI from '$ui/calendar';
+  import * as CalendarUI from '#ui/calendar';
   import { today, getLocalTimeZone, type DateValue } from '@internationalized/date';
-  import { getLocale } from '$lib/paraglide/runtime.js';
-  import type { DashboardSummary } from '$lib/domain/dashboard';
-  import { formatDateForCalendar } from '$lib/helper/format.helper';
+  import { getLocale } from '#lib/paraglide/runtime.js';
+  import type { DashboardSummary } from '#lib/domain/dashboard';
+  import { resolveWeekStartsOn } from '#lib/helper/date.helper';
+  import { formatDateForCalendar } from '#lib/helper/format.helper';
+  import { configStore } from '#stores/config.svelte';
   import Fuel from '@lucide/svelte/icons/fuel';
   import Wrench from '@lucide/svelte/icons/wrench';
   import Bell from '@lucide/svelte/icons/bell';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
+  import { widget_calendar_no_activity_or_reminders } from '#lib/paraglide/messages';
 
   let { summary, loading }: { summary: DashboardSummary | null; loading: boolean } = $props();
 
@@ -62,6 +65,9 @@
   let placeholder = $state<DateValue>(today(getLocalTimeZone()));
 
   const selectedEvents = $derived(eventsByDate.get(selected.toString()) ?? []);
+  const weekStartsOn = $derived(
+    resolveWeekStartsOn(configStore.configs.weekStartDay, configStore.configs.locale)
+  );
 </script>
 
 {#if loading && !summary}
@@ -80,6 +86,7 @@
       weekdayFormat="short"
       monthFormat="long"
       yearFormat="numeric"
+      {weekStartsOn}
       disableDaysOutsideMonth={false}
       locale={getLocale()}
       class="w-full shrink-0 [--cell-size:--spacing(8)]"
@@ -153,7 +160,7 @@
         {formatDateForCalendar(selected)}
       </p>
       {#if selectedEvents.length === 0}
-        <p class="text-muted-foreground text-sm">No activity or reminders on this date.</p>
+        <p class="text-muted-foreground text-sm">{widget_calendar_no_activity_or_reminders()}</p>
       {:else}
         <ul class="space-y-1.5">
           {#each selectedEvents as event (event.id)}

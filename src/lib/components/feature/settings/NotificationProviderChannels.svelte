@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Checkbox } from '$ui/checkbox';
-  import * as m from '$lib/paraglide/messages';
+  import { Checkbox } from '#ui/checkbox';
+  import * as m from '#lib/paraglide/messages';
 
   type ProviderChannel = 'reminder' | 'alert' | 'information';
 

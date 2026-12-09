@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
-import * as maintenanceLogService from '$server/services/maintenanceLogService';
-import { maintenanceSchema } from '$lib/domain/maintenance';
-import { jsonResponse, parseBody, withRouteErrorHandling } from '$server/utils/route-handler';
+import * as maintenanceLogService from '#server/services/maintenanceLogService';
+import { maintenanceSchema } from '#lib/domain/maintenance';
+import { jsonResponse, parseBody, withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const GET: RequestHandler = async (event) => {
   return withRouteErrorHandling('Maintenance log GET error:', async () => {

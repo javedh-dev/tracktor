@@ -45,7 +45,7 @@ The easiest way to conditionally show/hide components based on feature flags:
 
 ```svelte
 <script>
-  import FeatureGate from '$lib/components/feature/FeatureGate.svelte';
+  import FeatureGate from '#lib/components/feature/FeatureGate.svelte';
 </script>
 
 <!-- Show component only if fuel log feature is enabled -->
@@ -85,7 +85,7 @@ import {
   getEnabledFeatures,
   areAllFeaturesEnabled,
   isAnyFeatureEnabled
-} from '$lib/helper/feature.helper';
+} from '#lib/helper/feature.helper';
 
 // Check if a single feature is enabled
 if (isFeatureEnabled(Features.FUEL_LOG)) {
@@ -110,7 +110,7 @@ if (isAnyFeatureEnabled([Features.COMPLIANCE, Features.REMINDERS])) {
 ### Direct Access via Config Store
 
 ```typescript
-import { configStore } from '$stores/config.svelte';
+import { configStore } from '#stores/config.svelte';
 
 // In a Svelte component
 let showFuelLog = $derived(configStore.configs.featureFuelLog);
@@ -122,7 +122,7 @@ You can use feature flags to conditionally show/hide navigation items:
 
 ```svelte
 <script>
-  import { configStore } from '$stores/config.svelte';
+  import { configStore } from '#stores/config.svelte';
 </script>
 
 {#if configStore.configs.featureFuelLog}

@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
-import * as providerService from '$server/services/notificationProviderService';
-import { jsonResponse, withRouteErrorHandling } from '$server/utils/route-handler';
+import * as providerService from '#server/services/notificationProviderService';
+import { jsonResponse, withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const GET: RequestHandler = async (event) => {
   return withRouteErrorHandling('Notification providers GET error:', async () => {

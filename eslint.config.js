@@ -55,7 +55,6 @@ export default [
       'unused-imports': unusedImports
     },
     rules: {
-      ...svelte.configs.recommended.rules,
       'unused-imports/no-unused-imports': 'error',
       'unused-imports/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'off',

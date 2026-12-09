@@ -1,7 +1,7 @@
 <script lang="ts">
-  import DeleteConfirmation from '$appui/DeleteConfirmation.svelte';
-  import Button from '$ui/button/button.svelte';
-  import * as DropdownMenu from '$ui/dropdown-menu';
+  import DeleteConfirmation from '#appui/DeleteConfirmation.svelte';
+  import Button from '#ui/button/button.svelte';
+  import * as DropdownMenu from '#ui/dropdown-menu';
   import EllipsisVertical from '@lucide/svelte/icons/ellipsis-vertical';
 
   interface ActionItem {

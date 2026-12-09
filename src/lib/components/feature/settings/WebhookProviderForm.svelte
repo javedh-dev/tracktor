@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Input from '$appui/input.svelte';
-  import { Label } from '$ui/label';
-  import * as Select from '$ui/select';
-  import type { WebhookProviderConfig } from '$lib/domain/notification-provider';
-  import Textarea from '$lib/components/ui/textarea/textarea.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import Input from '#appui/input.svelte';
+  import { Label } from '#ui/label';
+  import * as Select from '#ui/select';
+  import type { WebhookProviderConfig } from '#lib/domain/notification-provider';
+  import Textarea from '#lib/components/ui/textarea/textarea.svelte';
+  import * as m from '#lib/paraglide/messages';
 
   type WebhookAuthCredentials = NonNullable<WebhookProviderConfig['authCredentials']>;
 

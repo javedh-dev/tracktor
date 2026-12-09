@@ -1,7 +1,7 @@
 <script lang="ts">
-  import DonutChart from '$dashboard/DonutChart.svelte';
-  import type { DashboardSummary } from '$lib/domain/dashboard';
-  import { formatCurrency } from '$lib/helper/format.helper';
+  import DonutChart from '#dashboard/DonutChart.svelte';
+  import type { DashboardSummary } from '#lib/domain/dashboard';
+  import { formatCurrency } from '#lib/helper/format.helper';
 
   let { summary, loading }: { summary: DashboardSummary | null; loading: boolean } = $props();
 

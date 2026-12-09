@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AttachmentLink from '$lib/components/app/AttachmentLink.svelte';
+  import AttachmentLink from '#lib/components/app/AttachmentLink.svelte';
   let { value }: { value: string | null | undefined } = $props();
 </script>
 

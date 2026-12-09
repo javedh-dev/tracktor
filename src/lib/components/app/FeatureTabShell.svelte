@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import TabContainer from '$appui/TabContainer.svelte';
-  import { sheetStore } from '$lib/stores/sheet.svelte';
+  import TabContainer from '#appui/TabContainer.svelte';
+  import { sheetStore } from '#lib/stores/sheet.svelte';
 
   type SheetDataResolver = () => unknown;
   type AnyComponent = Component<any>;

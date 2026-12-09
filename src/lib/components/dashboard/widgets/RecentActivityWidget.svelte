@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ActivityFeed from '$dashboard/ActivityFeed.svelte';
-  import type { DashboardSummary } from '$lib/domain/dashboard';
+  import ActivityFeed from '#dashboard/ActivityFeed.svelte';
+  import type { DashboardSummary } from '#lib/domain/dashboard';
 
   let { summary, loading }: { summary: DashboardSummary | null; loading: boolean } = $props();
 </script>

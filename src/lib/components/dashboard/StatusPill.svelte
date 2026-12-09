@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Badge from '$ui/badge/badge.svelte';
-  import { cn } from '$lib/utils';
+  import Badge from '#ui/badge/badge.svelte';
+  import { cn } from '#lib/utils';
 
   type Status =
     | 'valid'

@@ -1,9 +1,9 @@
 import { migrate } from 'drizzle-orm/libsql/migrator';
 import { db } from './index';
 import { seedData } from './seeders';
-import { logger } from '$server/config';
+import { logger } from '#server/config';
 import { resolve } from 'path';
-import { env } from '$lib/config/env.server';
+import { env } from '#lib/config/env.server';
 
 /**
  * Initialize the database by running migrations and seeding data

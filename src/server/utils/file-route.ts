@@ -1,7 +1,7 @@
 import path from 'path';
 
-import { serverEnv } from '$lib/config/env.server';
-import { AppError, Status } from '$server/exceptions/AppError';
+import { serverEnv } from '#lib/config/env.server';
+import { AppError, Status } from '#server/exceptions/AppError';
 
 const DEFAULT_UPLOADS_DIR = './uploads';
 

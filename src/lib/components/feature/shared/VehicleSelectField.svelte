@@ -1,11 +1,11 @@
 <script lang="ts">
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import SearchableSelect from '$appui/SearchableSelect.svelte';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import SearchableSelect from '#appui/SearchableSelect.svelte';
   import Car from '@lucide/svelte/icons/car';
   import type { SuperForm } from 'sveltekit-superforms';
-  import type { Vehicle } from '$lib/domain/vehicle';
-  import * as m from '$lib/paraglide/messages';
+  import type { Vehicle } from '#lib/domain/vehicle';
+  import * as m from '#lib/paraglide/messages';
 
   interface Props {
     form: SuperForm<any>;

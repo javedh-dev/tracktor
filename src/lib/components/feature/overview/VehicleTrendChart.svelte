@@ -1,22 +1,23 @@
 <script lang="ts">
-  import * as Chart from '$ui/chart/index.js';
+  import * as Chart from '#ui/chart/index.js';
   import { scaleUtc } from 'd3-scale';
   import { curveCatmullRom } from 'd3-shape';
   import { cubicOut } from 'svelte/easing';
   import { Area, AreaChart, LinearGradient, type AreaChartProps } from 'layerchart';
   import type { Snippet } from 'svelte';
-  import type { VehicleTrendSeries } from '$stores/chart.svelte';
-  import ChartPoints from '$appui/ChartPoints.svelte';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import LegendInfoGroup from '$appui/LegendInfoGroup.svelte';
+  import type { VehicleTrendSeries } from '#stores/chart.svelte';
+  import ChartPoints from '#appui/ChartPoints.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import LegendInfoGroup from '#appui/LegendInfoGroup.svelte';
   import CircleSlash2 from '@lucide/svelte/icons/circle-slash-2';
-  import Skeleton from '$ui/skeleton/skeleton.svelte';
-  import { overview_chart_no_data } from '$lib/paraglide/messages/_index.js';
+  import Skeleton from '#ui/skeleton/skeleton.svelte';
+  import { overview_chart_no_data } from '#lib/paraglide/messages';
 
   let {
     series,
     title,
     xFormatter,
+    xAxisFormatter,
     valueFormatter,
     loading = false,
     bare = false,
@@ -25,6 +26,7 @@
     series: VehicleTrendSeries[];
     title: string;
     xFormatter: (_: Date) => string;
+    xAxisFormatter: (_: Date) => string;
     valueFormatter?: (_: number, _series: VehicleTrendSeries) => string;
     loading?: boolean;
     /** Render content only — surrounding card chrome is provided by the parent. */
@@ -43,15 +45,16 @@
     'var(--chart-5)'
   ];
 
-  const computeAverage = (data: VehicleTrendSeries['data']): number | undefined => {
-    const values = data.map((d) => d.y).filter((v): v is number => typeof v === 'number');
+  const computeAverage = (s: VehicleTrendSeries): number | undefined => {
+    if (typeof s.average === 'number') return s.average;
+    const values = s.data.map((d) => d.y).filter((v): v is number => typeof v === 'number');
     if (!values.length) return undefined;
     return values.reduce((sum, v) => sum + v, 0) / values.length;
   };
 
   const coloredSeries = $derived(
     series.map((s, i) => {
-      const average = computeAverage(s.data);
+      const average = computeAverage(s);
       return {
         ...s,
         color: s.color ?? PALETTE[i % PALETTE.length],
@@ -67,7 +70,7 @@
 
   const chartProps = {
     xAxis: {
-      format: (v: Date) => v.toLocaleDateString('en-IN', { month: 'short' })
+      format: (value: Date) => xAxisFormatter(value)
     },
     yAxis: {
       format: (v: number) =>
@@ -88,7 +91,7 @@
 
 <div
   class={bare
-    ? 'area-chart relative flex h-full flex-col'
+    ? 'area-chart relative flex h-full min-h-56 flex-col lg:min-h-0'
     : 'area-chart lg:bg-background/50 bg-secondary relative rounded-xl border px-4 pt-2 pb-6 lg:p-6'}
 >
   <div class="mb-4 flex flex-wrap items-center gap-2">

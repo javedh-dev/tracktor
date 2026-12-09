@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Sheet from '$ui/sheet/index.js';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
+  import * as Sheet from '#ui/sheet/index.js';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import Skeleton from '#lib/components/ui/skeleton/skeleton.svelte';
 
   let FormComponent = $derived(sheetStore.formComponent);
   let formData = $derived(sheetStore.formData);

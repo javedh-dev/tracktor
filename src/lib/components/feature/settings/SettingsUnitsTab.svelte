@@ -3,7 +3,7 @@
   import Fuel from '@lucide/svelte/icons/fuel';
   import RulerDimensionLine from '@lucide/svelte/icons/ruler-dimension-line';
   import Rabbit from '@lucide/svelte/icons/rabbit';
-  import type { SettingsOption } from '$lib/types/settings';
+  import type { SettingsOption } from '#lib/types/settings';
   import SettingsSelectField from './SettingsSelectField.svelte';
 
   interface Props {
@@ -14,7 +14,7 @@
     uovOptions: SettingsOption[];
     gasUnitOptions: SettingsOption[];
     mileageUnitFormatOptions: SettingsOption[];
-    messages: typeof import('$lib/paraglide/messages');
+    messages: typeof import('#lib/paraglide/messages');
   }
 
   let {

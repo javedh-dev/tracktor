@@ -1,9 +1,9 @@
 <script lang="ts">
   import Plus from '@lucide/svelte/icons/plus';
   import X from '@lucide/svelte/icons/x';
-  import Input from '$appui/input.svelte';
-  import IconButton from '$appui/IconButton.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import Input from '#appui/input.svelte';
+  import IconButton from '#appui/IconButton.svelte';
+  import * as m from '#lib/paraglide/messages';
 
   interface CustomField {
     key: string;

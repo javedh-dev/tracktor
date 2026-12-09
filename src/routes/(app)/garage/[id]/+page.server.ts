@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { getVehicleSummary } from '$server/services/vehicleService';
-import { AppError } from '$server/exceptions/AppError';
+import { getVehicleSummary } from '#server/services/vehicleService';
+import { AppError } from '#server/exceptions/AppError';
 
 export const load: PageServerLoad = async ({ params }) => {
   try {

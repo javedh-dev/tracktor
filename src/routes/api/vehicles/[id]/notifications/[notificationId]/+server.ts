@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
-import * as notificationService from '$server/services/notificationService';
-import { jsonResponse, withRouteErrorHandling } from '$server/utils/route-handler';
+import * as notificationService from '#server/services/notificationService';
+import { jsonResponse, withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const PATCH: RequestHandler = async (event) => {
   return withRouteErrorHandling('Notification PATCH error:', async () => {

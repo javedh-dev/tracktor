@@ -55,7 +55,7 @@ Source of truth for keys: `src/lib/domain/config.ts` (`BOOLEAN_CONFIG_KEYS`) and
 ## Programmatic checks
 
 ```ts
-import { isFeatureEnabled, Features, getEnabledFeatures } from '$lib/helper/feature.helper';
+import { isFeatureEnabled, Features, getEnabledFeatures } from '#lib/helper/feature.helper';
 
 if (isFeatureEnabled(Features.FUEL_LOG)) { ... }
 const enabled = getEnabledFeatures();

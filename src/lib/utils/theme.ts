@@ -1,4 +1,4 @@
-import type { ThemeName, ThemeConfig, DarkVariant } from '$lib/types/theme';
+import type { ThemeName, ThemeConfig, DarkVariant } from '#lib/types/theme';
 
 const THEME_STORAGE_KEY = 'tracktor-theme';
 const DARK_VARIANT_STORAGE_KEY = 'tracktor-dark-variant';

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { getVehicleTypeIcon, vehicleAccent } from '$lib/domain/vehicle';
-  import { cn } from '$lib/utils';
+  import { getVehicleTypeIcon, vehicleAccent } from '#lib/domain/vehicle';
+  import { cn } from '#lib/utils';
 
   let {
     vehicleType,

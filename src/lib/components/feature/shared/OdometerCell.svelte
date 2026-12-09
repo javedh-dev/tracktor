@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatTableDistance } from '$helper/table-cell.helper';
+  import { formatTableDistance } from '#helper/table-cell.helper';
   let { value }: { value: unknown } = $props();
 </script>
 

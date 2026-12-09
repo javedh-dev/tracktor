@@ -2,9 +2,9 @@
   import CirclePlus from '@lucide/svelte/icons/circle-plus';
   import Import from '@lucide/svelte/icons/import';
   import FileDown from '@lucide/svelte/icons/file-down';
-  import Button from '$ui/button/button.svelte';
+  import Button from '#ui/button/button.svelte';
   import LabelWithIcon from './LabelWithIcon.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   const {
     title,

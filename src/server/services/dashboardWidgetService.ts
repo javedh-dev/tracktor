@@ -3,7 +3,7 @@ import {
   DEFAULT_WIDGET_LAYOUT,
   widgetLayoutSchema,
   type WidgetLayoutItem
-} from '$lib/domain/dashboard';
+} from '#lib/domain/dashboard';
 
 const LAYOUT_CONFIG_KEY = 'dashboardLayout';
 

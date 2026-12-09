@@ -2,12 +2,12 @@
   import CheckIcon from '@lucide/svelte/icons/check';
   import ChevronsUpDownIcon from '@lucide/svelte/icons/chevrons-up-down';
   import { tick, type Component } from 'svelte';
-  import * as Command from '$ui/command/index.js';
-  import * as Popover from '$ui/popover/index.js';
-  import { Button } from '$ui/button/index.js';
-  import { cn } from '$lib/utils.js';
-  import VehicleTypeBadge from '$feature/vehicle/VehicleTypeBadge.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import * as Command from '#ui/command/index.js';
+  import * as Popover from '#ui/popover/index.js';
+  import { Button } from '#ui/button/index.js';
+  import { cn } from '#lib/utils.js';
+  import VehicleTypeBadge from '#feature/vehicle/VehicleTypeBadge.svelte';
+  import * as m from '#lib/paraglide/messages';
 
   let {
     options,
@@ -63,9 +63,9 @@
           {:else}
             <Icon class="h-5 w-5 opacity-50" />
           {/if}
-          <span class=""
-            >{selectedValue || value || m.common_select_placeholder({ name: displayName })}</span
-          >
+          <span class="">
+            {selectedValue || value || m.common_select_placeholder({ name: displayName })}
+          </span>
         </div>
 
         <ChevronsUpDownIcon class="ml-2 size-4 shrink-0 opacity-50" />

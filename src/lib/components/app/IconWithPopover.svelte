@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn } from '$lib/utils';
+  import { cn } from '#lib/utils';
   import type { Component } from 'svelte';
   import * as Popover from '../ui/popover';
 
