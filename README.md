@@ -1,5 +1,5 @@
 > ⚠️ **WARNING:**
-> Tracktor is under active development. There may be frequent breaking changes, though we are taking precautions but it is **not stable for production use**.
+> Tracktor is under active development.
 > _Please keep regular backups of your data!_
 
 <div align="center" style="margin-bottom: 20px;">
