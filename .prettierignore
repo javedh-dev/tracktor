@@ -13,7 +13,6 @@ i18n/project.inlang/.meta.json
 i18n/project.inlang/README.md
 
 # Vendored agent skills and local tool config — not ours to reformat
-.agents/
 .claude/
 
 # Paraglide compiler cache
