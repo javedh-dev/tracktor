@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { handlePreload } from '$server/middlewares/preload';
+import { handlePreload } from '#server/middlewares/preload';
 
 it('disables optional JS preloads while retaining fonts and CSS (#245, #229)', async () => {
   const response = new Response('page');
