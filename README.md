@@ -14,12 +14,15 @@
 [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/javedh-dev/tracktor/ci.yml?logo=githubactions&logoColor=white&label=Build)](https://github.com/javedh-dev/tracktor/actions/workflows/ci.yml)
 [![GitHub Tag](https://img.shields.io/github/v/tag/javedh-dev/tracktor?logo=docker&logoColor=white&label=Tag)](https://github.com/javedh-dev/tracktor/releases/latest)
 [![GitHub Sponsor](https://img.shields.io/github/sponsors/javedh-dev?label=Sponsor&logo=githubsponsors)](https://github.com/sponsors/javedh-dev)
+[![Managed Hosting](https://img.shields.io/badge/Managed%20hosting-Werkstatt-blue?logo=icloud&logoColor=white)](https://tracktor.werkstatt.site/?ref=tracktor)
 
 </div>
 
 If you own more than one vehicle, you know the drill: fuel receipts in a drawer, insurance PDFs buried in email, a maintenance date you meant to write down somewhere. Tracktor is a self-hosted app that keeps all of that in one place — fuel logs, service history, insurance and pollution certs, reminders before they lapse, and a dashboard that actually shows you what's going on across your fleet.
 
 Run it on a Raspberry Pi, a home server, or a $5 VPS. Your data stays yours.
+
+> 🚀 **Don't want to self-host?** [Run Tracktor on managed hosting with Werkstatt](https://tracktor.werkstatt.site/?ref=tracktor), with no server of your own to maintain. A share of the revenue supports Tracktor.
 
 <p align="center">
     <image alt="Dashboard" src="./docs/images/tracktor-demo.gif" width="90%" style="border-radius: 10px" />
@@ -35,7 +38,7 @@ Run it on a Raspberry Pi, a home server, or a $5 VPS. Your data stays yours.
 - **Expenses & reports** — See what your vehicles actually cost you.
 - **Dashboard** — A fleet-wide overview with widgets you can rearrange to your liking.
 - **Auth & feature toggles** — Username/password login with sessions, and the ability to turn off features you don't need.
-- **11 languages** — English, Hindi, Spanish, French, German, Italian, Arabic, Romanian, Hungarian, Finnish, Russian, Czech, Polish and Azerbaijani.
+- **16 languages** — English, Hindi, Spanish, French, German, Italian, Arabic, Romanian, Hungarian, Finnish, Russian, Czech, Polish, Azerbaijani, Danish and Portuguese (PT).
 
 ## Tech stack
 
