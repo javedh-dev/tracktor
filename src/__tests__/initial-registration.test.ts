@@ -1,16 +1,16 @@
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { createClient } from '@libsql/client';
 import { drizzle } from 'drizzle-orm/libsql';
-import * as schema from '$server/db/schema';
+import * as schema from '#server/db/schema';
 import { readFile } from 'node:fs/promises';
 
 const state = vi.hoisted(() => ({ db: undefined as any }));
-vi.mock('$server/db/index', () => ({
+vi.mock('#server/db/index', () => ({
   get db() {
     return state.db;
   }
 }));
-import { createUser, getUsersCount } from '$server/services/authService';
+import { createUser, getUsersCount } from '#server/services/authService';
 
 let client: ReturnType<typeof createClient>;
 beforeEach(async () => {
