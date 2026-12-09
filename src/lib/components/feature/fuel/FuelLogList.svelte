@@ -220,7 +220,7 @@
         renderComponent(LabelWithIcon, {
           icon: CircleGauge,
           iconClass: 'h-4 w-4 ',
-          label: col_odometer(),
+          label: m.col_distance_driven(),
           style: 'justify-center'
         }),
       cell: ({ row }) => renderComponent(OdometerCell, { value: row.getValue('distanceDriven') })
