@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { formatFuelTotals } from '$lib/helper/unit.helper';
-import type { FormatConfig } from '$lib/helper/date.helper';
+import { formatFuelTotals } from '#lib/helper/unit.helper';
+import type { FormatConfig } from '#lib/helper/date.helper';
 
 const config: FormatConfig = {
   dateFormat: 'yyyy-MM-dd',
