@@ -31,8 +31,10 @@ import { assertOidcAdminAvailable, validateOidcConfiguration } from '#server/ser
 import { createUser, loginUser, updateUserProfile } from '#server/services/authService';
 import { updateManagedUser, resetLocalPassword } from '#server/services/userService';
 import { getAllVehicles } from '#server/services/vehicleService';
-import { validateSessionToken } from '#server/utils/session';
+import { createSession, generateSessionToken, validateSessionToken } from '#server/utils/session';
 import { load as appLayout } from '../../routes/(app)/+layout.server';
+import { GET as oidcLogin } from '../../routes/api/auth/oidc/login/+server';
+import { POST as oidcLink } from '../../routes/api/auth/oidc/link/+server';
 import { finishOidcRequest } from '#server/utils/oidc-routes';
 
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -179,6 +181,19 @@ async function signIn(claims: Record<string, unknown> = {}) {
 }
 
 describe('OIDC using real discovery, signatures, and PKCE token exchange', () => {
+  it('redirects sign-in and account linking to the discovered provider', async () => {
+    const cookies = { get: vi.fn(), set: vi.fn() };
+    const event = { cookies, locals: { user: admin } } as any;
+    const location = expect.stringContaining(`${testEnv.OIDC_ISSUER}/authorize?`);
+
+    await expect(oidcLogin(event)).rejects.toMatchObject({ status: 302, location });
+
+    const sessionToken = generateSessionToken();
+    await createSession(sessionToken, admin.id);
+    cookies.get.mockReturnValue(sessionToken);
+    await expect(oidcLink(event)).rejects.toMatchObject({ status: 303, location });
+  });
+
   it('provisions a Driver with no vehicle access and reuses that identity', async () => {
     const first = await signIn();
     expect(first.user).toMatchObject({

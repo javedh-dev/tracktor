@@ -21,7 +21,7 @@ export async function beginOidcRequest(event: RequestEvent, link: boolean): Prom
     sameSite: 'lax',
     maxAge: 600
   });
-  throw redirect(link ? 303 : 302, result.url);
+  throw redirect(link ? 303 : 302, result.url, { external: [new URL(result.url).origin] });
 }
 
 export async function finishOidcRequest(event: RequestEvent): Promise<never> {
