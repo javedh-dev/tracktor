@@ -1,4 +1,4 @@
-import type { SettingsConfig } from '$lib/helper/settings-form.helper';
+import type { SettingsConfig } from '#lib/helper/settings-form.helper';
 
 export interface Config {
   key: string;

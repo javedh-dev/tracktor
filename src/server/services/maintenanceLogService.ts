@@ -3,7 +3,7 @@ import { db } from '../db/index';
 import { eq, getTableColumns } from 'drizzle-orm';
 import { createOwnedEntityService } from '../utils/entity-service-factory';
 import type { z } from 'zod';
-import { maintenanceSchema } from '$lib/domain/maintenance';
+import { maintenanceSchema } from '#lib/domain/maintenance';
 
 type MaintenanceLogPayload = Omit<z.infer<typeof maintenanceSchema>, 'id' | 'vehicleId'>;
 type MaintenanceLogUpdatePayload = Partial<MaintenanceLogPayload>;

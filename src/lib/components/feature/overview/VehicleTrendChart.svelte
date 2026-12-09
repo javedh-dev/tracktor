@@ -1,17 +1,17 @@
 <script lang="ts">
-  import * as Chart from '$ui/chart/index.js';
+  import * as Chart from '#ui/chart/index.js';
   import { scaleUtc } from 'd3-scale';
   import { curveCatmullRom } from 'd3-shape';
   import { cubicOut } from 'svelte/easing';
   import { Area, AreaChart, LinearGradient, type AreaChartProps } from 'layerchart';
   import type { Snippet } from 'svelte';
-  import type { VehicleTrendSeries } from '$stores/chart.svelte';
-  import ChartPoints from '$appui/ChartPoints.svelte';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import LegendInfoGroup from '$appui/LegendInfoGroup.svelte';
+  import type { VehicleTrendSeries } from '#stores/chart.svelte';
+  import ChartPoints from '#appui/ChartPoints.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import LegendInfoGroup from '#appui/LegendInfoGroup.svelte';
   import CircleSlash2 from '@lucide/svelte/icons/circle-slash-2';
-  import Skeleton from '$ui/skeleton/skeleton.svelte';
-  import { overview_chart_no_data } from '$lib/paraglide/messages';
+  import Skeleton from '#ui/skeleton/skeleton.svelte';
+  import { overview_chart_no_data } from '#lib/paraglide/messages';
 
   let {
     series,

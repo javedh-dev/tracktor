@@ -1,8 +1,8 @@
 import { error, isHttpError, isRedirect, json, type RequestEvent } from '@sveltejs/kit';
-import type { ApiResponse } from '$lib/response';
+import type { ApiResponse } from '#lib/response';
 import { z, ZodError } from 'zod';
-import { AppError } from '$server/exceptions/AppError';
-import logger from '$server/config/logger';
+import { AppError } from '#server/exceptions/AppError';
+import logger from '#server/config/logger';
 
 export function jsonResponse<T>(
   data: T,

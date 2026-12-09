@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Button from '$ui/button/button.svelte';
+  import Button from '#ui/button/button.svelte';
   import X from '@lucide/svelte/icons/x';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
   import type { Snippet } from 'svelte';
 
   let { onClose, children }: { onClose: () => void; children: Snippet } = $props();

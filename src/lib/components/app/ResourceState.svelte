@@ -1,5 +1,5 @@
 <script lang="ts">
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
   import CircleAlert from '@lucide/svelte/icons/circle-alert';
   import CircleSlash2 from '@lucide/svelte/icons/circle-slash-2';
 

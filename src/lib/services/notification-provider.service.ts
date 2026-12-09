@@ -2,8 +2,8 @@ import type {
   CreateNotificationProvider,
   UpdateNotificationProvider,
   NotificationProviderWithParsedConfig
-} from '$lib/domain/notification-provider';
-import { apiClient } from '$lib/helper/api.helper';
+} from '#lib/domain/notification-provider';
+import { apiClient } from '#lib/helper/api.helper';
 
 export const getProviders = async (): Promise<NotificationProviderWithParsedConfig[]> => {
   try {

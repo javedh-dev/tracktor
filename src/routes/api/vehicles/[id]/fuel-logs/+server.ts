@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
-import * as fuelLogService from '$server/services/fuelLogService';
-import { fuelSchema } from '$lib/domain/fuel';
-import { jsonResponse, parseBody, withRouteErrorHandling } from '$server/utils/route-handler';
+import * as fuelLogService from '#server/services/fuelLogService';
+import { fuelSchema } from '#lib/domain/fuel';
+import { jsonResponse, parseBody, withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const POST: RequestHandler = async (event) => {
   return withRouteErrorHandling('Fuel logs POST error:', async () => {

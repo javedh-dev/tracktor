@@ -1,7 +1,7 @@
 /* eslint-disable no-redeclare */
-import { themes } from '$lib/config/themes';
+import { themes } from '#lib/config/themes';
 import { data as currencies } from 'currency-codes';
-import { getCurrencySymbol } from '$lib/helper/format.helper';
+import { getCurrencySymbol } from '#lib/helper/format.helper';
 import { z } from 'zod/v4';
 
 const settingsConfigSchema = z.object({
@@ -64,7 +64,7 @@ export function createSettingsConfigSchema(
 }
 
 export function createSettingsOptions(
-  m: typeof import('$lib/paraglide/messages'),
+  m: typeof import('#lib/paraglide/messages'),
   locales: readonly string[]
 ) {
   const localeLabels: Record<string, string> = {

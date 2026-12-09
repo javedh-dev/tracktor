@@ -1,4 +1,4 @@
-import { apiClient } from '$lib/helper/api.helper';
+import { apiClient } from '#lib/helper/api.helper';
 import {
   DEFAULT_WIDGET_LAYOUT,
   GRID_COLUMNS,
@@ -8,8 +8,8 @@ import {
   type WidgetLayoutItem,
   type WidgetRowSpan,
   type WidgetType
-} from '$lib/domain/dashboard';
-import { compactLayout } from '$lib/components/dashboard/grid-layout';
+} from '#lib/domain/dashboard';
+import { compactLayout } from '#lib/components/dashboard/grid-layout';
 
 const SAVE_DEBOUNCE_MS = 600;
 

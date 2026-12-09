@@ -1,6 +1,6 @@
-import type { Notification } from '$lib/domain/notification';
-import type { Response } from '$lib/domain/shared';
-import { apiClient } from '$lib/helper/api.helper';
+import type { Notification } from '#lib/domain/notification';
+import type { Response } from '#lib/domain/shared';
+import { apiClient } from '#lib/helper/api.helper';
 
 export const getNotifications = async (vehicleId: string): Promise<Response<Notification[]>> => {
   const res: Response<Notification[]> = { status: 'OK' };

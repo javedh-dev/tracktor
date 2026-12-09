@@ -4,8 +4,8 @@ import {
   assertSafeUploadFilename,
   getContentTypeForFilename,
   resolveUploadFilePath
-} from '$server/utils/file-route';
-import { withRouteErrorHandling } from '$server/utils/route-handler';
+} from '#server/utils/file-route';
+import { withRouteErrorHandling } from '#server/utils/route-handler';
 import { readFile } from 'fs/promises';
 
 export const GET: RequestHandler = async (event) => {

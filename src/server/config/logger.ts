@@ -1,6 +1,6 @@
 import { appendFile } from 'fs/promises';
 import path from 'path';
-import { env } from '$lib/config/env.server';
+import { env } from '#lib/config/env.server';
 
 const LEVELS = ['error', 'warn', 'info', 'debug'] as const;
 type Level = (typeof LEVELS)[number];

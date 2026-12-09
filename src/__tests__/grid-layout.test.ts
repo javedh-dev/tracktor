@@ -4,9 +4,9 @@ import {
   moveElement,
   resizeElement,
   type GridItem
-} from '$lib/components/dashboard/grid-layout';
-import { WIDGET_REGISTRY } from '$lib/components/dashboard/widget-registry';
-import { DEFAULT_WIDGET_LAYOUT, widgetMinSize } from '$lib/domain/dashboard';
+} from '#lib/components/dashboard/grid-layout';
+import { WIDGET_REGISTRY } from '#lib/components/dashboard/widget-registry';
+import { DEFAULT_WIDGET_LAYOUT, widgetMinSize } from '#lib/domain/dashboard';
 
 function item(id: string, colStart: number, rowStart: number, colSpan = 6, rowSpan = 4): GridItem {
   return { id, colStart, rowStart, colSpan, rowSpan };

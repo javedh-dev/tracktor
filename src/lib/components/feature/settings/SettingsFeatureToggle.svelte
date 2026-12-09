@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Form from '$ui/form/index.js';
-  import { Switch } from '$ui/switch';
+  import * as Form from '#ui/form/index.js';
+  import { Switch } from '#ui/switch';
 
   interface Props {
     form: any;

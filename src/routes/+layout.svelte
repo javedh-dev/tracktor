@@ -1,16 +1,16 @@
 <script lang="ts">
   import type { LayoutProps } from './$types';
-  import { locales, localizeHref } from '$lib/paraglide/runtime';
+  import { locales, localizeHref } from '#lib/paraglide/runtime';
   import { ModeWatcher } from 'mode-watcher';
   import '../styles/app.css';
-  import { Toaster } from '$ui/sonner';
+  import { Toaster } from '#ui/sonner';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { toast } from 'svelte-sonner';
-  import { configStore } from '$lib/stores/config.svelte';
-  import { themeStore } from '$lib/stores/theme.svelte';
-  import { app_name } from '$lib/paraglide/messages';
-  import { app_new_update_available } from '$lib/paraglide/messages';
+  import { configStore } from '#lib/stores/config.svelte';
+  import { themeStore } from '#lib/stores/theme.svelte';
+  import { app_name } from '#lib/paraglide/messages';
+  import { app_new_update_available } from '#lib/paraglide/messages';
 
   let { children }: LayoutProps = $props();
   let customCss = $state('');

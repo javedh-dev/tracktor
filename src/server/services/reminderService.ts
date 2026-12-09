@@ -1,7 +1,7 @@
 import { AppError, Status } from '../exceptions/AppError';
 import * as schema from '../db/schema/index';
 import { db } from '../db/index';
-import type { Reminder } from '$lib/domain/reminder';
+import type { Reminder } from '#lib/domain/reminder';
 import { performDelete, validateVehicleExists } from '../utils/serviceUtils';
 import { eq, getTableColumns } from 'drizzle-orm';
 import { syncVehicleNotifications } from './notificationService';

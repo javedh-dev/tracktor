@@ -3,7 +3,7 @@ import {
   computeAverageMileage,
   computeTotalDistance,
   type FuelLogInput
-} from '$lib/domain/fuel/mileage';
+} from '#lib/domain/fuel/mileage';
 import type {
   ActivityEntry,
   DashboardSummary,
@@ -11,7 +11,7 @@ import type {
   StatusBucket,
   UpcomingReminder,
   VehicleSummary
-} from '$lib/domain/dashboard';
+} from '#lib/domain/dashboard';
 
 const EXPIRING_SOON_DAYS = 30;
 const FUEL_TREND_MAX_POINTS = 10;

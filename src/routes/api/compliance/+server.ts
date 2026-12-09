@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
-import * as complianceService from '$server/services/complianceService';
-import { jsonResponse, withRouteErrorHandling } from '$server/utils/route-handler';
+import * as complianceService from '#server/services/complianceService';
+import { jsonResponse, withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const GET: RequestHandler = async ({ url }) => {
   return withRouteErrorHandling('Compliance GET error:', async () => {

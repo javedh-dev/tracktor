@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
 import { error } from '@sveltejs/kit';
-import { getAppConfigByKey } from '$server/services/configService';
-import { jsonResponse, withRouteErrorHandling } from '$server/utils/route-handler';
+import { getAppConfigByKey } from '#server/services/configService';
+import { jsonResponse, withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const GET: RequestHandler = async (event) => {
   return withRouteErrorHandling('Config key GET error:', async () => {

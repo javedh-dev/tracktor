@@ -1,4 +1,4 @@
-import configs from '$stores/config.svelte';
+import configs from '#stores/config.svelte';
 import type { FormatConfig } from './date.helper';
 import {
   formatDate as formatDatePure,

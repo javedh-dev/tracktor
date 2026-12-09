@@ -7,16 +7,16 @@
   import Paintbrush from '@lucide/svelte/icons/paintbrush';
   import Shield from '@lucide/svelte/icons/shield';
   import BadgeCheck from '@lucide/svelte/icons/badge-check';
-  import StatusPill from '$dashboard/StatusPill.svelte';
-  import { formatDate } from '$lib/helper/format.helper';
+  import StatusPill from '#dashboard/StatusPill.svelte';
+  import { formatDate } from '#lib/helper/format.helper';
   import {
     getFuelTypeLabel,
     getVehicleTypeIcon,
     getVehicleTypeLabel,
     vintageVehicleColor
-  } from '$lib/domain/vehicle';
-  import type { VehicleHubSummary } from '$lib/domain/vehicle';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/domain/vehicle';
+  import type { VehicleHubSummary } from '#lib/domain/vehicle';
+  import * as m from '#lib/paraglide/messages';
 
   interface Props {
     vehicle: VehicleHubSummary;

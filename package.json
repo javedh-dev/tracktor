@@ -3,6 +3,18 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*",
+    "#ui/*": "./src/lib/components/ui/*",
+    "#appui/*": "./src/lib/components/app/*",
+    "#layout/*": "./src/lib/components/layout/*",
+    "#feature/*": "./src/lib/components/feature/*",
+    "#stores/*": "./src/lib/stores/*",
+    "#services/*": "./src/lib/services/*",
+    "#helper/*": "./src/lib/helper/*",
+    "#dashboard/*": "./src/lib/components/dashboard/*",
+    "#server/*": "./src/server/*"
+  },
   "scripts": {
     "dev": "vite dev --host",
     "local": "vite dev",

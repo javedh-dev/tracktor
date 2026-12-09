@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import VehicleTypeBadge from '$feature/vehicle/VehicleTypeBadge.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import VehicleTypeBadge from '#feature/vehicle/VehicleTypeBadge.svelte';
 
   interface Props {
     vehicleId?: string | null;

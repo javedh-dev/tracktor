@@ -1,22 +1,22 @@
 <script lang="ts">
-  import * as Chart from '$ui/chart/index.js';
+  import * as Chart from '#ui/chart/index.js';
   import { scaleUtc } from 'd3-scale';
   import { curveCatmullRom } from 'd3-shape';
   import { Area, AreaChart, LinearGradient, type AreaChartProps } from 'layerchart';
-  import type { MonthlyExpensePoint } from '$lib/domain/dashboard';
-  import ChartPoints from '$appui/ChartPoints.svelte';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import LegendInfoGroup from '$appui/LegendInfoGroup.svelte';
+  import type { MonthlyExpensePoint } from '#lib/domain/dashboard';
+  import ChartPoints from '#appui/ChartPoints.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import LegendInfoGroup from '#appui/LegendInfoGroup.svelte';
   import CircleSlash2 from '@lucide/svelte/icons/circle-slash-2';
-  import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
+  import Skeleton from '#lib/components/ui/skeleton/skeleton.svelte';
   import {
     reports_no_expense_data,
     reports_type_fuel,
     reports_type_maintenance,
     reports_type_compliance
-  } from '$lib/paraglide/messages';
-  import { formatCurrency, formatDate } from '$lib/helper/format.helper';
-  import { getLocale } from '$lib/paraglide/runtime.js';
+  } from '#lib/paraglide/messages';
+  import { formatCurrency, formatDate } from '#lib/helper/format.helper';
+  import { getLocale } from '#lib/paraglide/runtime.js';
 
   let {
     data,

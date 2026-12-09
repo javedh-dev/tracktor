@@ -1,17 +1,17 @@
 <script lang="ts">
-  import StatCard from '$dashboard/StatCard.svelte';
-  import DonutChart from '$dashboard/DonutChart.svelte';
-  import StackedAreaChart from '$dashboard/StackedAreaChart.svelte';
-  import FleetChartPlaceholder from '$feature/overview/FleetChartPlaceholder.svelte';
-  import FeaturePageShell from '$feature/shared/FeaturePageShell.svelte';
-  import DetailedReportTable from '$feature/reports/DetailedReportTable.svelte';
+  import StatCard from '#dashboard/StatCard.svelte';
+  import DonutChart from '#dashboard/DonutChart.svelte';
+  import StackedAreaChart from '#dashboard/StackedAreaChart.svelte';
+  import FleetChartPlaceholder from '#feature/overview/FleetChartPlaceholder.svelte';
+  import FeaturePageShell from '#feature/shared/FeaturePageShell.svelte';
+  import DetailedReportTable from '#feature/reports/DetailedReportTable.svelte';
   import Fuel from '@lucide/svelte/icons/fuel';
   import Wrench from '@lucide/svelte/icons/wrench';
   import Shield from '@lucide/svelte/icons/shield';
-  import { dashboardStore } from '$stores/dashboard.svelte';
-  import { formatCurrency } from '$lib/helper/format.helper';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
-  import type { VehicleScope } from '$lib/scope/vehicle-scope.svelte';
+  import { dashboardStore } from '#stores/dashboard.svelte';
+  import { formatCurrency } from '#lib/helper/format.helper';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
+  import type { VehicleScope } from '#lib/scope/vehicle-scope.svelte';
   import { onMount } from 'svelte';
   import {
     reports_page_title,
@@ -24,7 +24,7 @@
     reports_chart_breakdown_title,
     reports_chart_trend_title,
     reports_chart_trend_unavailable
-  } from '$lib/paraglide/messages';
+  } from '#lib/paraglide/messages';
 
   onMount(() => {
     dashboardStore.fetchSummary();

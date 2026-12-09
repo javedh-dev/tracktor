@@ -1,14 +1,14 @@
 <script lang="ts">
-  import Badge from '$ui/badge/badge.svelte';
-  import Button from '$ui/button/button.svelte';
-  import Input from '$appui/input.svelte';
-  import * as DropdownMenu from '$ui/dropdown-menu';
+  import Badge from '#ui/badge/badge.svelte';
+  import Button from '#ui/button/button.svelte';
+  import Input from '#appui/input.svelte';
+  import * as DropdownMenu from '#ui/dropdown-menu';
   import { endOfDay } from 'date-fns';
-  import { getColumnDisplayName } from '$helper/table.helper';
-  import { formatTableDate, formatTableCurrency, formatTableText } from '$helper/table-cell.helper';
-  import { parseDate } from '$helper/format.helper';
-  import { downloadCsv } from '$helper/csv-export.helper';
-  import { ACCENT } from '$helper/accent-color.helper';
+  import { getColumnDisplayName } from '#helper/table.helper';
+  import { formatTableDate, formatTableCurrency, formatTableText } from '#helper/table-cell.helper';
+  import { parseDate } from '#helper/format.helper';
+  import { downloadCsv } from '#helper/csv-export.helper';
+  import { ACCENT } from '#helper/accent-color.helper';
   import Calendar1 from '@lucide/svelte/icons/calendar-1';
   import BadgeCheck from '@lucide/svelte/icons/badge-check';
   import Timer from '@lucide/svelte/icons/timer';
@@ -24,22 +24,22 @@
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import SearchIcon from '@lucide/svelte/icons/search';
   import type { ColumnDef, Table } from '@tanstack/table-core';
-  import { renderComponent, renderSnippet } from '$ui/data-table';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import StoreResourceState from '$appui/StoreResourceState.svelte';
-  import TableSkeleton from '$appui/TableSkeleton.svelte';
-  import AppTable from '$layout/AppTable.svelte';
-  import TableDetailPanel from '$layout/TableDetailPanel.svelte';
-  import DetailFieldList from '$layout/DetailFieldList.svelte';
-  import StatusPill from '$dashboard/StatusPill.svelte';
-  import AttachmentCell from '$lib/components/feature/shared/AttachmentCell.svelte';
-  import VehicleCell from '$lib/components/feature/shared/VehicleCell.svelte';
-  import AttachmentPreview from '$lib/components/app/AttachmentPreview.svelte';
+  import { renderComponent, renderSnippet } from '#ui/data-table';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import StoreResourceState from '#appui/StoreResourceState.svelte';
+  import TableSkeleton from '#appui/TableSkeleton.svelte';
+  import AppTable from '#layout/AppTable.svelte';
+  import TableDetailPanel from '#layout/TableDetailPanel.svelte';
+  import DetailFieldList from '#layout/DetailFieldList.svelte';
+  import StatusPill from '#dashboard/StatusPill.svelte';
+  import AttachmentCell from '#lib/components/feature/shared/AttachmentCell.svelte';
+  import VehicleCell from '#lib/components/feature/shared/VehicleCell.svelte';
+  import AttachmentPreview from '#lib/components/app/AttachmentPreview.svelte';
   import ComplianceContextMenu from './ComplianceContextMenu.svelte';
-  import { complianceStore } from '$stores/compliance.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  import { complianceStore } from '#stores/compliance.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
   import { page } from '$app/state';
-  import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
+  import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
   import {
     getComplianceNextDue,
     getComplianceStatus,
@@ -50,8 +50,8 @@
     getComplianceRecurrenceTypeLabel,
     type Compliance,
     type ComplianceStatus
-  } from '$lib/domain/compliance';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/domain/compliance';
+  import * as m from '#lib/paraglide/messages';
 
   const TYPE_STYLES: Record<string, { bg: string; text: string }> = {
     insurance: { bg: ACCENT.denim.soft, text: ACCENT.denim.text },

@@ -5,7 +5,7 @@
     form: any;
     formData: any;
     processing: boolean;
-    messages: typeof import('$lib/paraglide/messages');
+    messages: typeof import('#lib/paraglide/messages');
   }
 
   let { form, formData, processing, messages: m }: Props = $props();

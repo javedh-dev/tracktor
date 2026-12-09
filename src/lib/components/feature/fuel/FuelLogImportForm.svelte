@@ -3,8 +3,8 @@
   import ImportStepUpload from './ImportStepUpload.svelte';
   import ImportStepMapping from './ImportStepMapping.svelte';
   import ImportStepPreview from './ImportStepPreview.svelte';
-  import Badge from '$ui/badge/badge.svelte';
-  import { Separator } from '$ui/separator';
+  import Badge from '#ui/badge/badge.svelte';
+  import { Separator } from '#ui/separator';
   import Check from '@lucide/svelte/icons/check';
 
   const state = new FuelLogImportState();

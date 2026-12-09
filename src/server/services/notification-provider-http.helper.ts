@@ -1,7 +1,7 @@
 import type {
   GotifyProviderConfig,
   WebhookProviderConfig
-} from '$lib/domain/notification-provider';
+} from '#lib/domain/notification-provider';
 
 /* global RequestInit */
 

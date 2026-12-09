@@ -11,8 +11,8 @@ import {
   optionalApiDateString,
   optionalDateStringForFormat
 } from './shared';
-import { parseWithFormat } from '$lib/helper/date.helper';
-import { getNextDueDate } from '$lib/helper/recurrence.helper';
+import { parseWithFormat } from '#lib/helper/date.helper';
+import { getNextDueDate } from '#lib/helper/recurrence.helper';
 
 /**
  * Generic categories covering compliance schemes worldwide: emissions testing (India PUCC, US

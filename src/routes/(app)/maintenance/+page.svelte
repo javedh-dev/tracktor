@@ -1,23 +1,23 @@
 <script lang="ts">
-  import StatCard from '$dashboard/StatCard.svelte';
+  import StatCard from '#dashboard/StatCard.svelte';
   import CalendarDays from '@lucide/svelte/icons/calendar-days';
   import Gauge from '@lucide/svelte/icons/gauge';
   import HeartPulse from '@lucide/svelte/icons/heart-pulse';
   import Wrench from '@lucide/svelte/icons/wrench';
   import DollarSign from '@lucide/svelte/icons/dollar-sign';
   import AlertTriangle from '@lucide/svelte/icons/alert-triangle';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
   import { page } from '$app/state';
-  import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
-  import { maintenanceStore } from '$stores/maintenance.svelte';
-  import { reminderStore } from '$stores/reminder.svelte';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
-  import MaintenenceLogTab from '$feature/maintenance/MaintenenceLogTab.svelte';
-  import MaintenanceTimeline from '$feature/maintenance/MaintenanceTimeline.svelte';
-  import { Features } from '$lib/helper/feature.helper';
-  import FeaturePageShell from '$feature/shared/FeaturePageShell.svelte';
-  import * as Tabs from '$ui/tabs';
-  import { formatCurrency, formatDate } from '$lib/helper/format.helper';
+  import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
+  import { maintenanceStore } from '#stores/maintenance.svelte';
+  import { reminderStore } from '#stores/reminder.svelte';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
+  import MaintenenceLogTab from '#feature/maintenance/MaintenenceLogTab.svelte';
+  import MaintenanceTimeline from '#feature/maintenance/MaintenanceTimeline.svelte';
+  import { Features } from '#lib/helper/feature.helper';
+  import FeaturePageShell from '#feature/shared/FeaturePageShell.svelte';
+  import * as Tabs from '#ui/tabs';
+  import { formatCurrency, formatDate } from '#lib/helper/format.helper';
   import {
     feature_maintenance_disabled_title,
     feature_maintenance_disabled_hint,
@@ -31,7 +31,7 @@
     maintenance_stat_due_soon,
     maintenance_tab_overview,
     maintenance_tab_history
-  } from '$lib/paraglide/messages';
+  } from '#lib/paraglide/messages';
 
   let lastScopeKey: string | undefined;
 

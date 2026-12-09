@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { getUsersCount, validateSession } from '$server/services/authService';
-import { env } from '$lib/config/env.server';
+import { getUsersCount, validateSession } from '#server/services/authService';
+import { env } from '#lib/config/env.server';
 
 export const load: PageServerLoad = async ({ cookies }) => {
   const isAuthDisabled = env.DISABLE_AUTH;

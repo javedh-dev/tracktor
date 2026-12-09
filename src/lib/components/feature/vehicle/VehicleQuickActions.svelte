@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import FeatureGate from '$lib/components/feature/FeatureGate.svelte';
-  import IconButton from '$appui/IconButton.svelte';
+  import FeatureGate from '#lib/components/feature/FeatureGate.svelte';
+  import IconButton from '#appui/IconButton.svelte';
 
   interface QuickAction {
     id: string;

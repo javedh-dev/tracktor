@@ -1,8 +1,8 @@
 import nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
 
-import type { EmailProviderConfig } from '$lib/domain/notification-provider';
-import logger from '$server/config/logger';
+import type { EmailProviderConfig } from '#lib/domain/notification-provider';
+import logger from '#server/config/logger';
 
 import { AppError, Status } from '../exceptions/AppError';
 import { getEnabledProvidersByType } from './notificationProviderService';

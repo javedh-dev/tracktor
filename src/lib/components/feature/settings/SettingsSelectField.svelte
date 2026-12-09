@@ -1,9 +1,9 @@
 <script lang="ts">
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import * as Select from '$ui/select/index.js';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import * as Select from '#ui/select/index.js';
   import type { Component } from 'svelte';
-  import type { SettingsOption } from '$lib/types/settings';
+  import type { SettingsOption } from '#lib/types/settings';
 
   interface Props {
     form: any;

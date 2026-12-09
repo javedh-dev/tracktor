@@ -1,10 +1,10 @@
 <script lang="ts">
   import SunIcon from '@lucide/svelte/icons/sun';
   import MoonIcon from '@lucide/svelte/icons/moon';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   import { toggleMode } from 'mode-watcher';
-  import { Button } from '$ui/button';
+  import { Button } from '#ui/button';
 </script>
 
 <Button id="theme-toggle-btn" onclick={toggleMode} variant="ghost" size="icon">

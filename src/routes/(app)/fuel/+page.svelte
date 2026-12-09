@@ -1,18 +1,18 @@
 <script lang="ts">
-  import StatCard from '$dashboard/StatCard.svelte';
+  import StatCard from '#dashboard/StatCard.svelte';
   import Fuel from '@lucide/svelte/icons/fuel';
   import DollarSign from '@lucide/svelte/icons/dollar-sign';
   import Route from '@lucide/svelte/icons/route';
   import Gauge from '@lucide/svelte/icons/gauge';
-  import { fuelLogStore } from '$stores/fuel-log.svelte';
-  import { chartStore } from '$stores/chart.svelte';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
-  import { formatCurrency, formatDate, formatMileage } from '$lib/helper/format.helper';
-  import VehicleTrendChart from '$feature/overview/VehicleTrendChart.svelte';
-  import { getLocale } from '$lib/paraglide/runtime.js';
-  import FuelLogTab from '$feature/fuel/FuelLogTab.svelte';
-  import { Features } from '$lib/helper/feature.helper';
-  import FeaturePageShell from '$feature/shared/FeaturePageShell.svelte';
+  import { fuelLogStore } from '#stores/fuel-log.svelte';
+  import { chartStore } from '#stores/chart.svelte';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
+  import { formatCurrency, formatDate, formatMileage } from '#lib/helper/format.helper';
+  import VehicleTrendChart from '#feature/overview/VehicleTrendChart.svelte';
+  import { getLocale } from '#lib/paraglide/runtime.js';
+  import FuelLogTab from '#feature/fuel/FuelLogTab.svelte';
+  import { Features } from '#lib/helper/feature.helper';
+  import FeaturePageShell from '#feature/shared/FeaturePageShell.svelte';
   import {
     feature_fuel_disabled_title,
     feature_fuel_disabled_hint,
@@ -24,7 +24,7 @@
     fuel_stat_entries,
     widget_fuel_consumption_trend,
     widget_mileage_overview
-  } from '$lib/paraglide/messages';
+  } from '#lib/paraglide/messages';
 
   const fuelLogs = $derived(fuelLogStore.fuelLogs ?? []);
   const totalFuelUsed = $derived(fuelLogs.reduce((sum, l) => sum + (l.fuelAmount || 0), 0));

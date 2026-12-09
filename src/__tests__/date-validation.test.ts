@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { apiDateString, dateStringForFormat } from '$lib/domain/shared';
-import { maintenanceFormSchema } from '$lib/domain/maintenance';
-import { complianceFormSchema } from '$lib/domain/compliance';
-import { formatDate, type FormatConfig } from '$lib/helper/date.helper';
+import { apiDateString, dateStringForFormat } from '#lib/domain/shared';
+import { maintenanceFormSchema } from '#lib/domain/maintenance';
+import { complianceFormSchema } from '#lib/domain/compliance';
+import { formatDate, type FormatConfig } from '#lib/helper/date.helper';
 
 const formatConfig: FormatConfig = {
   dateFormat: 'd. MMMM yyyy',

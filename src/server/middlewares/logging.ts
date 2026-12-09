@@ -1,7 +1,7 @@
-import { logger } from '$server/config';
+import { logger } from '#server/config';
 import type { RequestEvent } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
-import { env } from '$lib/config/env.server';
+import { env } from '#lib/config/env.server';
 
 function getClientAddress(event: RequestEvent): string {
   const forwardedFor = event.request.headers.get('x-forwarded-for');

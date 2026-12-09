@@ -1,12 +1,12 @@
 <script lang="ts">
-  import VehicleTrendChart from '$feature/overview/VehicleTrendChart.svelte';
-  import VehicleFilterDropdown from '$dashboard/VehicleFilterDropdown.svelte';
-  import { chartStore } from '$stores/chart.svelte';
-  import { fuelLogStore } from '$stores/fuel-log.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import { formatDate, formatMileage } from '$lib/helper/format.helper';
-  import { widget_mileage_overview } from '$lib/paraglide/messages';
-  import { getLocale } from '$lib/paraglide/runtime.js';
+  import VehicleTrendChart from '#feature/overview/VehicleTrendChart.svelte';
+  import VehicleFilterDropdown from '#dashboard/VehicleFilterDropdown.svelte';
+  import { chartStore } from '#stores/chart.svelte';
+  import { fuelLogStore } from '#stores/fuel-log.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import { formatDate, formatMileage } from '#lib/helper/format.helper';
+  import { widget_mileage_overview } from '#lib/paraglide/messages';
+  import { getLocale } from '#lib/paraglide/runtime.js';
 
   // The dashboard doesn't pre-populate fuelLogStore (unlike the fuel page's
   // FuelLogList) — fetch it fleet-wide here; in-flight requests are shared,

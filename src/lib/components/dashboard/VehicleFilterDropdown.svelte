@@ -1,13 +1,13 @@
 <script lang="ts">
-  import * as DropdownMenu from '$ui/dropdown-menu/index.js';
-  import { Button } from '$ui/button/index.js';
+  import * as DropdownMenu from '#ui/dropdown-menu/index.js';
+  import { Button } from '#ui/button/index.js';
   import Car from '@lucide/svelte/icons/car';
   import ChevronDown from '@lucide/svelte/icons/chevron-down';
   import Check from '@lucide/svelte/icons/check';
-  import type { Vehicle } from '$lib/domain/vehicle';
-  import VehicleTypeBadge from '$feature/vehicle/VehicleTypeBadge.svelte';
-  import { cn } from '$lib/utils';
-  import { vehicle_scope_all } from '$lib/paraglide/messages';
+  import type { Vehicle } from '#lib/domain/vehicle';
+  import VehicleTypeBadge from '#feature/vehicle/VehicleTypeBadge.svelte';
+  import { cn } from '#lib/utils';
+  import { vehicle_scope_all } from '#lib/paraglide/messages';
 
   let {
     vehicles,

@@ -1,16 +1,16 @@
 <script lang="ts">
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import Input from '$appui/input.svelte';
-  import SubmitButton from '$appui/SubmitButton.svelte';
-  import { authStore } from '$stores/auth.svelte';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import Input from '#appui/input.svelte';
+  import SubmitButton from '#appui/SubmitButton.svelte';
+  import { authStore } from '#stores/auth.svelte';
   import { superForm, defaults } from 'sveltekit-superforms';
   import { zod4 } from 'sveltekit-superforms/adapters';
   import { z } from 'zod/v4';
   import User from '@lucide/svelte/icons/user';
   import Lock from '@lucide/svelte/icons/lock';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import * as m from '#lib/paraglide/messages';
 
   let processing = $state(false);
 

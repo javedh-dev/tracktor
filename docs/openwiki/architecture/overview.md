@@ -98,7 +98,7 @@ This is a recent change: the previous client-only `src/routes/dashboard/+layout.
 
 - New features usually need: a DB schema file, a domain file, a server service, an API route, a client service/store, and feature-gate wiring.
 - New notification providers implement the interface used by `src/server/services/notificationDispatchService.ts` and are configured through `src/lib/domain/notification-provider.ts`.
-- New i18n keys go in `messages/*.json` and are consumed through `$lib/paraglide/messages`.
+- New i18n keys go in `messages/*.json` and are consumed through `#lib/paraglide/messages`.
 
 ## Source references
 

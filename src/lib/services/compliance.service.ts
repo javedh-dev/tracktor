@@ -1,4 +1,4 @@
-import type { Compliance } from '$lib/domain/compliance';
+import type { Compliance } from '#lib/domain/compliance';
 import { createEntityService } from './entity-service';
 
 const { saveWithAttachment, delete: remove } = createEntityService<Compliance>({

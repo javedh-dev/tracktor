@@ -1,15 +1,15 @@
 <script lang="ts">
-  import CrudActionsMenu from '$appui/CrudActionsMenu.svelte';
+  import CrudActionsMenu from '#appui/CrudActionsMenu.svelte';
   import {
     deleteReminder as deleteReminderService,
     saveReminder
-  } from '$lib/services/reminder.service';
-  import type { Reminder } from '$lib/domain/reminder';
+  } from '#lib/services/reminder.service';
+  import type { Reminder } from '#lib/domain/reminder';
   import { toast } from 'svelte-sonner';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
   import ReminderForm from './ReminderForm.svelte';
-  import { reminderStore } from '$lib/stores/reminder.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import { reminderStore } from '#lib/stores/reminder.svelte';
+  import * as m from '#lib/paraglide/messages';
 
   let { reminder, onaction }: { reminder: Reminder; onaction: () => void } = $props();
 

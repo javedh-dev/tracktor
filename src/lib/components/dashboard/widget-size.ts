@@ -1,4 +1,4 @@
-import { GRID_COLUMNS, GRID_MAX_ROW_SPAN } from '$lib/domain/dashboard';
+import { GRID_COLUMNS, GRID_MAX_ROW_SPAN } from '#lib/domain/dashboard';
 
 /** Base pixel height of one row unit; a widget's rowSpan is this many units tall (before gaps). */
 export const ROW_UNIT_PX = 28;

@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { withBase } from '$lib/utils';
-  import * as Form from '$ui/form/index.js';
-  import * as Select from '$ui/select/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import Input from '$appui/input.svelte';
-  import { Textarea } from '$ui/textarea';
-  import { formatDate, parseDate } from '$lib/helper/format.helper';
-  import { saveComplianceWithAttachment } from '$lib/services/compliance.service';
-  import { complianceStore } from '$stores/compliance.svelte';
-  import { createSheetForm } from '$lib/composables/sheet-form.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import { withBase } from '#lib/utils';
+  import * as Form from '#ui/form/index.js';
+  import * as Select from '#ui/select/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import Input from '#appui/input.svelte';
+  import { Textarea } from '#ui/textarea';
+  import { formatDate, parseDate } from '#lib/helper/format.helper';
+  import { saveComplianceWithAttachment } from '#lib/services/compliance.service';
+  import { complianceStore } from '#stores/compliance.svelte';
+  import { createSheetForm } from '#lib/composables/sheet-form.svelte';
+  import * as m from '#lib/paraglide/messages';
   import {
     complianceFormSchema,
     COMPLIANCE_TYPES,
@@ -19,22 +19,22 @@
     getComplianceTypeIcon,
     getComplianceDocumentNumberLabel,
     getComplianceIssuerLabel
-  } from '$lib/domain/compliance';
-  import configs from '$stores/config.svelte';
-  import { FileDropZone, AutocompleteInput } from '$lib/components/app';
-  import { getComplianceIssuerSuggestions } from '$lib/services/autocomplete.service';
+  } from '#lib/domain/compliance';
+  import configs from '#stores/config.svelte';
+  import { FileDropZone, AutocompleteInput } from '#lib/components/app';
+  import { getComplianceIssuerSuggestions } from '#lib/services/autocomplete.service';
   import Banknote from '@lucide/svelte/icons/banknote';
   import Calendar1 from '@lucide/svelte/icons/calendar-1';
   import IdCard from '@lucide/svelte/icons/id-card';
   import Building2 from '@lucide/svelte/icons/building-2';
-  import SubmitButton from '$appui/SubmitButton.svelte';
-  import RecurrenceFields from '$lib/components/feature/shared/RecurrenceFields.svelte';
-  import VehicleSelectField from '$feature/shared/VehicleSelectField.svelte';
+  import SubmitButton from '#appui/SubmitButton.svelte';
+  import RecurrenceFields from '#lib/components/feature/shared/RecurrenceFields.svelte';
+  import VehicleSelectField from '#feature/shared/VehicleSelectField.svelte';
   import { toast } from 'svelte-sonner';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
   import { page } from '$app/state';
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
 
   let { data } = $props();
 

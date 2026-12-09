@@ -1,9 +1,9 @@
 <script lang="ts">
-  import StatusPill from '$dashboard/StatusPill.svelte';
+  import StatusPill from '#dashboard/StatusPill.svelte';
   import Bell from '@lucide/svelte/icons/bell';
-  import type { DashboardSummary } from '$lib/domain/dashboard';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
-  import { widget_no_upcoming_reminders } from '$lib/paraglide/messages';
+  import type { DashboardSummary } from '#lib/domain/dashboard';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
+  import { widget_no_upcoming_reminders } from '#lib/paraglide/messages';
 
   let { summary, loading }: { summary: DashboardSummary | null; loading: boolean } = $props();
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
+  import Skeleton from '#lib/components/ui/skeleton/skeleton.svelte';
 
   interface Props {
     count?: number;

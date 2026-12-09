@@ -5,17 +5,17 @@
 -->
 
 <script lang="ts">
-  import { cn } from '$lib/utils';
-  import { displaySize, MEGABYTE } from '$lib/components/ui/file-drop-zone';
+  import { cn } from '#lib/utils';
+  import { displaySize, MEGABYTE } from '#lib/components/ui/file-drop-zone';
   import { useId } from 'bits-ui';
   import { toast } from 'svelte-sonner';
   import Upload from '@lucide/svelte/icons/upload';
   import X from '@lucide/svelte/icons/x';
   import FileText from '@lucide/svelte/icons/file-text';
   import Image from '@lucide/svelte/icons/image';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
-  import AttachmentLink from '$lib/components/app/AttachmentLink.svelte';
+  import AttachmentLink from '#lib/components/app/AttachmentLink.svelte';
 
   interface Props {
     id?: string;

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import VehicleListItem from '$feature/vehicle/VehicleListItem.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  import VehicleListItem from '#feature/vehicle/VehicleListItem.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
   import { goto } from '$app/navigation';
-  import { widget_no_vehicles_yet } from '$lib/paraglide/messages';
+  import { widget_no_vehicles_yet } from '#lib/paraglide/messages';
 </script>
 
 {#if vehicleStore.vehicles && vehicleStore.vehicles.length > 0}

@@ -7,7 +7,7 @@ import {
   createDecipheriv
 } from 'crypto';
 import { promisify } from 'util';
-import { env } from '$lib/config/env.server';
+import { env } from '#lib/config/env.server';
 
 const scryptAsync = promisify(scrypt);
 

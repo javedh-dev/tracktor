@@ -1,6 +1,6 @@
 <script lang="ts">
-  import StatCard from '$dashboard/StatCard.svelte';
-  import * as Select from '$ui/select/index.js';
+  import StatCard from '#dashboard/StatCard.svelte';
+  import * as Select from '#ui/select/index.js';
   import Shield from '@lucide/svelte/icons/shield';
   import ListFilter from '@lucide/svelte/icons/list-filter';
   import Car from '@lucide/svelte/icons/car';
@@ -8,28 +8,28 @@
   import AlertTriangle from '@lucide/svelte/icons/alert-triangle';
   import Timer from '@lucide/svelte/icons/timer';
   import CirclePlus from '@lucide/svelte/icons/circle-plus';
-  import { Features } from '$lib/helper/feature.helper';
-  import FeaturePageShell from '$feature/shared/FeaturePageShell.svelte';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import { complianceStore } from '$stores/compliance.svelte';
-  import ComplianceForm from '$feature/compliance/ComplianceForm.svelte';
-  import ComplianceList from '$feature/compliance/ComplianceList.svelte';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import Button from '$ui/button/button.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  import { Features } from '#lib/helper/feature.helper';
+  import FeaturePageShell from '#feature/shared/FeaturePageShell.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import { complianceStore } from '#stores/compliance.svelte';
+  import ComplianceForm from '#feature/compliance/ComplianceForm.svelte';
+  import ComplianceList from '#feature/compliance/ComplianceList.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import Button from '#ui/button/button.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
   import { page } from '$app/state';
-  import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
+  import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
   import {
     COMPLIANCE_TYPES,
     getComplianceStatus,
     getComplianceTypeLabel
-  } from '$lib/domain/compliance';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/domain/compliance';
+  import * as m from '#lib/paraglide/messages';
   import {
     feature_compliance_disabled_title,
     feature_compliance_disabled_hint
-  } from '$lib/paraglide/messages';
+  } from '#lib/paraglide/messages';
 
   let typeFilter = $state<string>('all');
   let statusFilter = $state<string>('all');

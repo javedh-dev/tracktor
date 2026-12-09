@@ -19,18 +19,6 @@ export default defineConfig(() => {
         },
         csrf: {
           trustedOrigins: ['*']
-        },
-        alias: {
-          $lib: './src/lib',
-          $ui: './src/lib/components/ui',
-          $appui: './src/lib/components/app',
-          $layout: './src/lib/components/layout',
-          $feature: './src/lib/components/feature',
-          $stores: './src/lib/stores',
-          $services: './src/lib/services',
-          $helper: './src/lib/helper',
-          $dashboard: './src/lib/components/dashboard',
-          $server: './src/server'
         }
       }),
       paraglideVitePlugin({

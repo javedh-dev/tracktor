@@ -2,10 +2,10 @@
   import FileText from '@lucide/svelte/icons/file-text';
   import FileImage from '@lucide/svelte/icons/file-image';
   import ExternalLink from '@lucide/svelte/icons/external-link';
-  import FilePreviewModal from '$lib/components/app/FilePreviewModal.svelte';
+  import FilePreviewModal from '#lib/components/app/FilePreviewModal.svelte';
   import type { Snippet } from 'svelte';
 
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   let { fileName, children }: { fileName: string; children?: Snippet } = $props();
 

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import Input from '$appui/input.svelte';
-  import SearchableSelect from '$appui/SearchableSelect.svelte';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import Input from '#appui/input.svelte';
+  import SearchableSelect from '#appui/SearchableSelect.svelte';
   import SettingsSelectField from './SettingsSelectField.svelte';
-  import type { SettingsOption } from '$lib/types/settings';
+  import type { SettingsOption } from '#lib/types/settings';
   import Calendar from '@lucide/svelte/icons/calendar';
   import Currency from '@lucide/svelte/icons/currency';
   import Earth from '@lucide/svelte/icons/earth';
@@ -18,7 +18,7 @@
     currencyOptions: Array<SettingsOption>;
     getTimezoneOptions: () => Array<SettingsOption>;
     isValidFormat: (value: string) => { valid: boolean; ex?: string };
-    messages: typeof import('$lib/paraglide/messages');
+    messages: typeof import('#lib/paraglide/messages');
   }
 
   let {

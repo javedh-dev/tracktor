@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Badge } from '$ui/badge';
-  import Button from '$ui/button/button.svelte';
-  import * as Card from '$ui/card';
+  import { Badge } from '#ui/badge';
+  import Button from '#ui/button/button.svelte';
+  import * as Card from '#ui/card';
   import Edit from '@lucide/svelte/icons/pencil';
   import Loader2 from '@lucide/svelte/icons/loader-2';
   import Send from '@lucide/svelte/icons/send';
@@ -9,9 +9,9 @@
   import type {
     NotificationProviderConfig,
     NotificationProviderWithParsedConfig
-  } from '$lib/domain/notification-provider';
-  import Switch from '$lib/components/ui/switch/switch.svelte';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/domain/notification-provider';
+  import Switch from '#lib/components/ui/switch/switch.svelte';
+  import * as m from '#lib/paraglide/messages';
 
   type ProviderChannel = 'reminder' | 'alert' | 'information';
   type ProviderWithChannels = NotificationProviderWithParsedConfig & {

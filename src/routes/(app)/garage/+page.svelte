@@ -1,11 +1,11 @@
 <script lang="ts">
-  import PageHeader from '$dashboard/PageHeader.svelte';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import VehicleForm from '$feature/vehicle/VehicleForm.svelte';
-  import VehicleCard from '$feature/vehicle/VehicleCard.svelte';
-  import CardGridSkeleton from '$appui/CardGridSkeleton.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import PageHeader from '#dashboard/PageHeader.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import VehicleForm from '#feature/vehicle/VehicleForm.svelte';
+  import VehicleCard from '#feature/vehicle/VehicleCard.svelte';
+  import CardGridSkeleton from '#appui/CardGridSkeleton.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
   import { goto } from '$app/navigation';
   import CirclePlus from '@lucide/svelte/icons/circle-plus';
   import {
@@ -13,7 +13,7 @@
     vehicle_list_empty,
     vehicles_title,
     vehicles_description
-  } from '$lib/paraglide/messages';
+  } from '#lib/paraglide/messages';
 </script>
 
 <div class="space-y-6">

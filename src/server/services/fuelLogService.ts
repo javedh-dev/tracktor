@@ -2,8 +2,8 @@ import * as schema from '../db/schema/index';
 import { db } from '../db/index';
 import { z } from 'zod';
 import { eq, getTableColumns } from 'drizzle-orm';
-import { fuelSchema } from '$lib/domain/fuel';
-import { computeMileagePerWindow, type FuelLogInput } from '$lib/domain/fuel/mileage';
+import { fuelSchema } from '#lib/domain/fuel';
+import { computeMileagePerWindow, type FuelLogInput } from '#lib/domain/fuel/mileage';
 import { getConfigsByKeys } from './configService';
 import { createOwnedEntityService } from '../utils/entity-service-factory';
 

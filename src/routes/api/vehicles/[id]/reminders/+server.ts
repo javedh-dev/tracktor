@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
-import * as reminderService from '$server/services/reminderService';
-import { reminderSchema } from '$lib/domain/reminder';
-import { jsonResponse, parseBody, withRouteErrorHandling } from '$server/utils/route-handler';
+import * as reminderService from '#server/services/reminderService';
+import { reminderSchema } from '#lib/domain/reminder';
+import { jsonResponse, parseBody, withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const POST: RequestHandler = async (event) => {
   return withRouteErrorHandling('Reminders POST error:', async () => {

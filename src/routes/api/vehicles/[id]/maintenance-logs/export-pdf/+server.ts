@@ -1,9 +1,9 @@
 import type { RequestHandler } from './$types';
 import { error } from '@sveltejs/kit';
-import * as maintenanceLogService from '$server/services/maintenanceLogService';
-import * as vehicleService from '$server/services/vehicleService';
-import { generateMaintenanceLogsPdf } from '$server/services/maintenanceLogPdfService';
-import { withRouteErrorHandling } from '$server/utils/route-handler';
+import * as maintenanceLogService from '#server/services/maintenanceLogService';
+import * as vehicleService from '#server/services/vehicleService';
+import { generateMaintenanceLogsPdf } from '#server/services/maintenanceLogPdfService';
+import { withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const GET: RequestHandler = async (event) => {
   return withRouteErrorHandling('Maintenance logs PDF export error:', async () => {

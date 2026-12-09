@@ -3,11 +3,11 @@
   import Loader2 from '@lucide/svelte/icons/loader-2';
   import Mail from '@lucide/svelte/icons/mail';
   import Webhook from '@lucide/svelte/icons/webhook';
-  import Input from '$appui/input.svelte';
-  import Button from '$ui/button/button.svelte';
-  import * as Dialog from '$ui/dialog';
-  import { Label } from '$ui/label';
-  import * as Select from '$ui/select';
+  import Input from '#appui/input.svelte';
+  import Button from '#ui/button/button.svelte';
+  import * as Dialog from '#ui/dialog';
+  import { Label } from '#ui/label';
+  import * as Select from '#ui/select';
   import type {
     CreateNotificationProvider,
     EmailProviderConfig,
@@ -16,8 +16,8 @@
     NotificationProviderWithParsedConfig,
     UpdateNotificationProvider,
     WebhookProviderConfig
-  } from '$lib/domain/notification-provider';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/domain/notification-provider';
+  import * as m from '#lib/paraglide/messages';
   import { toast } from 'svelte-sonner';
   import EmailProviderForm from './EmailProviderForm.svelte';
   import GotifyProviderForm from './GotifyProviderForm.svelte';

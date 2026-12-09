@@ -1,11 +1,11 @@
 <script lang="ts">
-  import CrudActionsMenu from '$appui/CrudActionsMenu.svelte';
-  import { deleteFuelLog } from '$lib/services/fuel.service';
-  import type { FuelLog } from '$lib/domain/fuel';
+  import CrudActionsMenu from '#appui/CrudActionsMenu.svelte';
+  import { deleteFuelLog } from '#lib/services/fuel.service';
+  import type { FuelLog } from '#lib/domain/fuel';
   import { toast } from 'svelte-sonner';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
   import FuelLogForm from './FuelLogForm.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   let { fuelLog, onaction }: { fuelLog: FuelLog; onaction: () => void } = $props();
 

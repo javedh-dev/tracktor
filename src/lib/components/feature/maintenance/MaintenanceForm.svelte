@@ -1,29 +1,29 @@
 <script lang="ts">
-  import { withBase } from '$lib/utils';
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import Input from '$appui/input.svelte';
-  import { Textarea } from '$ui/textarea';
-  import { formatDate, parseDate } from '$lib/helper/format.helper';
-  import { maintenanceFormSchema } from '$lib/domain/maintenance';
-  import configs from '$stores/config.svelte';
+  import { withBase } from '#lib/utils';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import Input from '#appui/input.svelte';
+  import { Textarea } from '#ui/textarea';
+  import { formatDate, parseDate } from '#lib/helper/format.helper';
+  import { maintenanceFormSchema } from '#lib/domain/maintenance';
+  import configs from '#stores/config.svelte';
   import Banknote from '@lucide/svelte/icons/banknote';
   import Hammer from '@lucide/svelte/icons/hammer';
   import CircleGauge from '@lucide/svelte/icons/circle-gauge';
   import Calendar1 from '@lucide/svelte/icons/calendar-1';
-  import SubmitButton from '$appui/SubmitButton.svelte';
+  import SubmitButton from '#appui/SubmitButton.svelte';
   import { toast } from 'svelte-sonner';
-  import { maintenanceStore } from '$stores/maintenance.svelte';
-  import { saveMaintenanceLogWithAttachment } from '$lib/services/maintenance.service';
-  import { createSheetForm } from '$lib/composables/sheet-form.svelte';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import { FileDropZone, AutocompleteInput } from '$lib/components/app';
-  import { getServiceCenterSuggestions } from '$lib/services/autocomplete.service';
+  import { maintenanceStore } from '#stores/maintenance.svelte';
+  import { saveMaintenanceLogWithAttachment } from '#lib/services/maintenance.service';
+  import { createSheetForm } from '#lib/composables/sheet-form.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import { FileDropZone, AutocompleteInput } from '#lib/components/app';
+  import { getServiceCenterSuggestions } from '#lib/services/autocomplete.service';
   import { page } from '$app/state';
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import { readVehicleScope } from '$lib/scope/vehicle-scope.svelte';
-  import VehicleSelectField from '$feature/shared/VehicleSelectField.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
+  import VehicleSelectField from '#feature/shared/VehicleSelectField.svelte';
+  import * as m from '#lib/paraglide/messages';
 
   let { data } = $props();
 

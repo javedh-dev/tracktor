@@ -1,12 +1,12 @@
 <script lang="ts">
   import Loader2 from '@lucide/svelte/icons/loader-2';
   import Send from '@lucide/svelte/icons/send';
-  import CronInput from '$feature/settings/CronInput.svelte';
-  import { env } from '$lib/config/env';
-  import Button from '$ui/button/button.svelte';
-  import { Switch } from '$ui/switch';
-  import { Label } from '$ui/label';
-  import * as m from '$lib/paraglide/messages';
+  import CronInput from '#feature/settings/CronInput.svelte';
+  import { env } from '#lib/config/env';
+  import Button from '#ui/button/button.svelte';
+  import { Switch } from '#ui/switch';
+  import { Label } from '#ui/label';
+  import * as m from '#lib/paraglide/messages';
 
   interface Props {
     processingEnabled: boolean;

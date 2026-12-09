@@ -2,11 +2,11 @@ import {
   NOTIFICATION_CHANNELS,
   NOTIFICATION_SOURCES,
   NOTIFICATION_TYPES
-} from '$lib/domain/notification';
+} from '#lib/domain/notification';
 import { and, asc, desc, eq, getTableColumns, inArray, isNull, sql } from 'drizzle-orm';
 
-import { db } from '$server/db';
-import * as schema from '$server/db/schema';
+import { db } from '#server/db';
+import * as schema from '#server/db/schema';
 import {
   formatExpiryMessage,
   formatReminderMessage,
@@ -16,7 +16,7 @@ import {
   sortNotificationsByDueDate,
   type GeneratedNotification
 } from './notification-service.helper';
-import { AppError, Status } from '$server/exceptions/AppError';
+import { AppError, Status } from '#server/exceptions/AppError';
 import { getAppConfigByKey } from './configService';
 
 type NotificationType = keyof typeof NOTIFICATION_TYPES;

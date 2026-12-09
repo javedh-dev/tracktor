@@ -1,4 +1,4 @@
-import { AppError, Status } from '$server/exceptions/AppError';
+import { AppError, Status } from '#server/exceptions/AppError';
 
 export function requireRecord<T>(
   record: T | null | undefined,

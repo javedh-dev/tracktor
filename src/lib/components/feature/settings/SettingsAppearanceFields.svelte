@@ -1,6 +1,6 @@
 <script lang="ts">
   import SettingsSelectField from './SettingsSelectField.svelte';
-  import type { SettingsOption } from '$lib/types/settings';
+  import type { SettingsOption } from '#lib/types/settings';
   import Palette from '@lucide/svelte/icons/palette';
   import MoonStar from '@lucide/svelte/icons/moon-star';
 
@@ -10,7 +10,7 @@
     processing: boolean;
     themeOptions: Array<SettingsOption>;
     darkVariantOptions: Array<SettingsOption>;
-    messages: typeof import('$lib/paraglide/messages');
+    messages: typeof import('#lib/paraglide/messages');
   }
 
   let {

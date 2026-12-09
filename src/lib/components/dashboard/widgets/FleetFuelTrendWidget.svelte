@@ -1,11 +1,11 @@
 <script lang="ts">
-  import AreaChart from '$feature/overview/AreaChart.svelte';
-  import VehicleFilterDropdown from '$dashboard/VehicleFilterDropdown.svelte';
-  import { calculateFuelAmountData } from '$stores/chart.svelte';
-  import { fuelLogStore } from '$stores/fuel-log.svelte';
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import { getLocale } from '$lib/paraglide/runtime.js';
-  import { formatDate } from '$lib/helper/format.helper';
+  import AreaChart from '#feature/overview/AreaChart.svelte';
+  import VehicleFilterDropdown from '#dashboard/VehicleFilterDropdown.svelte';
+  import { calculateFuelAmountData } from '#stores/chart.svelte';
+  import { fuelLogStore } from '#stores/fuel-log.svelte';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import { getLocale } from '#lib/paraglide/runtime.js';
+  import { formatDate } from '#lib/helper/format.helper';
 
   let { loading }: { loading: boolean } = $props();
 

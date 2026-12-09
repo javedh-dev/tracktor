@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Sidebar from '$ui/sidebar/index.js';
-  import * as Avatar from '$ui/avatar/index.js';
-  import * as DropdownMenu from '$ui/dropdown-menu/index.js';
+  import * as Sidebar from '#ui/sidebar/index.js';
+  import * as Avatar from '#ui/avatar/index.js';
+  import * as DropdownMenu from '#ui/dropdown-menu/index.js';
 
   import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
   import Fuel from '@lucide/svelte/icons/fuel';
@@ -20,15 +20,15 @@
   import MoonIcon from '@lucide/svelte/icons/moon';
   import { toggleMode } from 'mode-watcher';
 
-  import { configStore } from '$stores/config.svelte';
-  import { authStore } from '$stores/auth.svelte';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import { configStore } from '#stores/config.svelte';
+  import { authStore } from '#stores/auth.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages';
-  import { env } from '$lib/config/env';
-  import ProfileForm from '$feature/auth/profile-form.svelte';
-  import DataExportImport from '$feature/data-export-import/DataExportImport.svelte';
+  import * as m from '#lib/paraglide/messages';
+  import { env } from '#lib/config/env';
+  import ProfileForm from '#feature/auth/profile-form.svelte';
+  import DataExportImport from '#feature/data-export-import/DataExportImport.svelte';
   import Warehouse from '@lucide/svelte/icons/warehouse';
 
   interface Props {

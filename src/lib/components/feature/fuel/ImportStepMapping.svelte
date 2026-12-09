@@ -1,13 +1,13 @@
 <script lang="ts">
   import type { FuelLogImportState } from './fuel-log-import.svelte';
   import { columns } from './fuel-log-import.svelte';
-  import Button from '$ui/button/button.svelte';
-  import * as Select from '$ui/select/index.js';
-  import { Separator } from '$ui/separator';
+  import Button from '#ui/button/button.svelte';
+  import * as Select from '#ui/select/index.js';
+  import { Separator } from '#ui/separator';
   import ChevronLeft from '@lucide/svelte/icons/chevron-left';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
   import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   let { state }: { state: FuelLogImportState } = $props();
 </script>

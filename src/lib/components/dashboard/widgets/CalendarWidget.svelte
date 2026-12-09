@@ -1,15 +1,15 @@
 <script lang="ts">
   import { Calendar as CalendarPrimitive } from 'bits-ui';
-  import * as CalendarUI from '$ui/calendar';
+  import * as CalendarUI from '#ui/calendar';
   import { today, getLocalTimeZone, type DateValue } from '@internationalized/date';
-  import { getLocale } from '$lib/paraglide/runtime.js';
-  import type { DashboardSummary } from '$lib/domain/dashboard';
-  import { formatDateForCalendar } from '$lib/helper/format.helper';
+  import { getLocale } from '#lib/paraglide/runtime.js';
+  import type { DashboardSummary } from '#lib/domain/dashboard';
+  import { formatDateForCalendar } from '#lib/helper/format.helper';
   import Fuel from '@lucide/svelte/icons/fuel';
   import Wrench from '@lucide/svelte/icons/wrench';
   import Bell from '@lucide/svelte/icons/bell';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
-  import { widget_calendar_no_activity_or_reminders } from '$lib/paraglide/messages';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
+  import { widget_calendar_no_activity_or_reminders } from '#lib/paraglide/messages';
 
   let { summary, loading }: { summary: DashboardSummary | null; loading: boolean } = $props();
 

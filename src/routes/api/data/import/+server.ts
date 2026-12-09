@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { importDataSet, resolveImportData } from '$server/services/data-transfer.service';
-import { withRouteErrorHandling } from '$server/utils/route-handler';
+import { importDataSet, resolveImportData } from '#server/services/data-transfer.service';
+import { withRouteErrorHandling } from '#server/utils/route-handler';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

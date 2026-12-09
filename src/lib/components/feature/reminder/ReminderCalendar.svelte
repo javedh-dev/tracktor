@@ -1,10 +1,10 @@
 <script lang="ts">
   import { Calendar as CalendarPrimitive } from 'bits-ui';
-  import * as CalendarUI from '$ui/calendar';
+  import * as CalendarUI from '#ui/calendar';
   import { today, getLocalTimeZone, type DateValue } from '@internationalized/date';
-  import { getLocale } from '$lib/paraglide/runtime.js';
-  import type { Reminder } from '$lib/domain/reminder';
-  import * as m from '$lib/paraglide/messages';
+  import { getLocale } from '#lib/paraglide/runtime.js';
+  import type { Reminder } from '#lib/domain/reminder';
+  import * as m from '#lib/paraglide/messages';
 
   let {
     reminders,

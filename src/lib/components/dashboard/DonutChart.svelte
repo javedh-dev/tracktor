@@ -1,8 +1,8 @@
 <script lang="ts">
-  import * as Chart from '$ui/chart/index.js';
+  import * as Chart from '#ui/chart/index.js';
   import { PieChart } from 'layerchart';
-  import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
-  import { donut_chart_no_data } from '$lib/paraglide/messages';
+  import Skeleton from '#lib/components/ui/skeleton/skeleton.svelte';
+  import { donut_chart_no_data } from '#lib/paraglide/messages';
 
   interface DonutDataPoint {
     name: string;

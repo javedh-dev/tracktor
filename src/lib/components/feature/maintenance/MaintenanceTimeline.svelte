@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { MaintenanceLog } from '$lib/domain/maintenance';
-  import type { Reminder } from '$lib/domain/reminder';
-  import { formatCurrency, formatDate, formatDistance } from '$lib/helper/format.helper';
-  import StatusPill from '$dashboard/StatusPill.svelte';
+  import type { MaintenanceLog } from '#lib/domain/maintenance';
+  import type { Reminder } from '#lib/domain/reminder';
+  import { formatCurrency, formatDate, formatDistance } from '#lib/helper/format.helper';
+  import StatusPill from '#dashboard/StatusPill.svelte';
   import CalendarClock from '@lucide/svelte/icons/calendar-clock';
-  import * as m from '$lib/paraglide/messages';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
+  import * as m from '#lib/paraglide/messages';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
 
   let {
     logs,

@@ -2,8 +2,8 @@
   import type { Component } from 'svelte';
   import Trash2 from '@lucide/svelte/icons/trash-2';
   import Button from '../ui/button/button.svelte';
-  import * as Dialog from '$ui/dialog';
-  import * as m from '$lib/paraglide/messages';
+  import * as Dialog from '#ui/dialog';
+  import * as m from '#lib/paraglide/messages';
 
   let {
     onConfirm,

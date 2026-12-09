@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import Button from '$ui/button/button.svelte';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
+  import Button from '#ui/button/button.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
 
   interface Props {
     heading: string;

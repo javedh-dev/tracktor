@@ -1,17 +1,17 @@
 <script lang="ts">
-  import * as DropdownMenu from '$ui/dropdown-menu/index.js';
-  import { Button } from '$ui/button/index.js';
+  import * as DropdownMenu from '#ui/dropdown-menu/index.js';
+  import { Button } from '#ui/button/index.js';
   import Car from '@lucide/svelte/icons/car';
   import ChevronsUpDown from '@lucide/svelte/icons/chevrons-up-down';
   import Check from '@lucide/svelte/icons/check';
   import Settings2 from '@lucide/svelte/icons/settings-2';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { cn } from '$lib/utils';
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import { readVehicleScope, setVehicleScope } from '$lib/scope/vehicle-scope.svelte';
-  import VehicleTypeBadge from '$feature/vehicle/VehicleTypeBadge.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import { cn } from '#lib/utils';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import { readVehicleScope, setVehicleScope } from '#lib/scope/vehicle-scope.svelte';
+  import VehicleTypeBadge from '#feature/vehicle/VehicleTypeBadge.svelte';
+  import * as m from '#lib/paraglide/messages';
 
   const vehicles = $derived(vehicleStore.vehicles ?? []);
   const scope = $derived(readVehicleScope(page.url, vehicleStore.vehicles));

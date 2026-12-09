@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
-import { getWidgetLayout, saveWidgetLayout } from '$server/services/dashboardWidgetService';
-import { jsonResponse, parseBody, withRouteErrorHandling } from '$server/utils/route-handler';
-import { widgetLayoutSchema } from '$lib/domain/dashboard';
+import { getWidgetLayout, saveWidgetLayout } from '#server/services/dashboardWidgetService';
+import { jsonResponse, parseBody, withRouteErrorHandling } from '#server/utils/route-handler';
+import { widgetLayoutSchema } from '#lib/domain/dashboard';
 
 export const GET: RequestHandler = async () => {
   return withRouteErrorHandling('Dashboard layout GET error:', async () => {

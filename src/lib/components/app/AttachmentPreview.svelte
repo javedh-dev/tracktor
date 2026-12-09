@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { withBase, cn } from '$lib/utils';
-  import Button from '$ui/button/button.svelte';
-  import Skeleton from '$ui/skeleton/skeleton.svelte';
+  import { withBase, cn } from '#lib/utils';
+  import Button from '#ui/button/button.svelte';
+  import Skeleton from '#ui/skeleton/skeleton.svelte';
   import Download from '@lucide/svelte/icons/download';
   import ExternalLink from '@lucide/svelte/icons/external-link';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   let { fileName }: { fileName: string } = $props();
 

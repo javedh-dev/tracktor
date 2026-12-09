@@ -1,13 +1,13 @@
 <script lang="ts">
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import { Textarea } from '$lib/components/ui/textarea';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import { Textarea } from '#lib/components/ui/textarea';
 
   interface Props {
     form: any;
     formData: any;
     processing: boolean;
-    messages: typeof import('$lib/paraglide/messages');
+    messages: typeof import('#lib/paraglide/messages');
   }
 
   let { form, formData, processing, messages: m }: Props = $props();

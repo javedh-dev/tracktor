@@ -1,9 +1,9 @@
 import { redirect } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';
-import { getAppConfigs } from '$server/services/configService';
-import { getAllVehicles } from '$server/services/vehicleService';
-import { validateSession } from '$server/services/authService';
-import { env } from '$lib/config/env.server';
+import { getAppConfigs } from '#server/services/configService';
+import { getAllVehicles } from '#server/services/vehicleService';
+import { validateSession } from '#server/services/authService';
+import { env } from '#lib/config/env.server';
 
 export const load: LayoutServerLoad = async ({ cookies }) => {
   const isAuthDisabled = env.DISABLE_AUTH;

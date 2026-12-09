@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { FileDropZone } from '$lib/components/app';
+  import { FileDropZone } from '#lib/components/app';
   import type { FuelLogImportState } from './fuel-log-import.svelte';
-  import Input from '$lib/components/app/input.svelte';
-  import Button from '$ui/button/button.svelte';
-  import Checkbox from '$ui/checkbox/checkbox.svelte';
-  import * as Select from '$ui/select/index.js';
-  import { Separator } from '$ui/separator';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import Input from '#lib/components/app/input.svelte';
+  import Button from '#ui/button/button.svelte';
+  import Checkbox from '#ui/checkbox/checkbox.svelte';
+  import * as Select from '#ui/select/index.js';
+  import { Separator } from '#ui/separator';
+  import { sheetStore } from '#stores/sheet.svelte';
   import AlertCircle from '@lucide/svelte/icons/alert-circle';
   import Loader2 from '@lucide/svelte/icons/loader-2';
-  import { isValidFormat } from '$lib/helper/format.helper';
-  import * as m from '$lib/paraglide/messages';
+  import { isValidFormat } from '#lib/helper/format.helper';
+  import * as m from '#lib/paraglide/messages';
 
   let { state }: { state: FuelLogImportState } = $props();
 </script>

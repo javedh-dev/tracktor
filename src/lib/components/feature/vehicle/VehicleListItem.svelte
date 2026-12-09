@@ -1,18 +1,18 @@
 <script lang="ts">
-  import * as DropdownMenu from '$ui/dropdown-menu/index.js';
+  import * as DropdownMenu from '#ui/dropdown-menu/index.js';
   import EllipsisVertical from '@lucide/svelte/icons/ellipsis-vertical';
   import Pencil from '@lucide/svelte/icons/pencil';
   import Trash2 from '@lucide/svelte/icons/trash-2';
   import Gauge from '@lucide/svelte/icons/gauge';
-  import { vehicleStore } from '$stores/vehicle.svelte';
-  import DeleteConfirmation from '$appui/DeleteConfirmation.svelte';
-  import { deleteVehicle } from '$lib/services/vehicle.service';
+  import { vehicleStore } from '#stores/vehicle.svelte';
+  import DeleteConfirmation from '#appui/DeleteConfirmation.svelte';
+  import { deleteVehicle } from '#lib/services/vehicle.service';
   import { toast } from 'svelte-sonner';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
   import VehicleForm from './VehicleForm.svelte';
   import VehicleTypeBadge from './VehicleTypeBadge.svelte';
-  import * as m from '$lib/paraglide/messages';
-  import type { Vehicle } from '$lib/domain/vehicle';
+  import * as m from '#lib/paraglide/messages';
+  import type { Vehicle } from '#lib/domain/vehicle';
 
   const {
     vehicle,

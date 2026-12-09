@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
-  import { cn } from '$lib/utils';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
-  import { no_data_yet } from '$lib/paraglide/messages';
+  import Skeleton from '#lib/components/ui/skeleton/skeleton.svelte';
+  import { cn } from '#lib/utils';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
+  import { no_data_yet } from '#lib/paraglide/messages';
 
   interface Entry {
     id: string;

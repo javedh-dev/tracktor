@@ -3,9 +3,9 @@ import type {
   NotificationChannel,
   NotificationProviderWithParsedConfig,
   WebhookProviderConfig
-} from '$lib/domain/notification-provider';
-import type { Notification } from '$lib/domain/notification';
-import logger from '$server/config/logger';
+} from '#lib/domain/notification-provider';
+import type { Notification } from '#lib/domain/notification';
+import logger from '#server/config/logger';
 
 import {
   generateHtmlDigest,

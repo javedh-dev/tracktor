@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button } from '$ui/button/index.js';
-  import type { ButtonProps } from '$ui/button/index.js';
+  import { Button } from '#ui/button/index.js';
+  import type { ButtonProps } from '#ui/button/index.js';
   import Loader2 from '@lucide/svelte/icons/loader-2';
 
   let {

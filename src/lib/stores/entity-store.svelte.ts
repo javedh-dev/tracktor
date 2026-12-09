@@ -1,5 +1,5 @@
-import { apiClient } from '$lib/helper/api.helper';
-import type { ApiResponse } from '$lib/response';
+import { apiClient } from '#lib/helper/api.helper';
+import type { ApiResponse } from '#lib/response';
 
 interface EntityStoreOptions<T> {
   buildPath: (vehicleId?: string) => string;

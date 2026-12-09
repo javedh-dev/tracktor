@@ -6,19 +6,19 @@ import {
   reminderTable,
   notificationTable,
   configTable
-} from '$server/db/schema/index';
-import { createOrUpdateUser } from '$server/services/authService';
-import { db } from '$server/db/index';
+} from '#server/db/schema/index';
+import { createOrUpdateUser } from '#server/services/authService';
+import { db } from '#server/db/index';
 import { faker } from '@faker-js/faker';
-import { env } from '$lib/config/env.server';
-import { logger } from '$server/config';
-import { COMPLIANCE_TYPES, COMPLIANCE_RECURRENCE_TYPES } from '$lib/domain/compliance';
+import { env } from '#lib/config/env.server';
+import { logger } from '#server/config';
+import { COMPLIANCE_TYPES, COMPLIANCE_RECURRENCE_TYPES } from '#lib/domain/compliance';
 import {
   REMINDER_TYPES,
   REMINDER_SCHEDULES,
   REMINDER_RECURRENCE_TYPES
-} from '$lib/domain/reminder';
-import type { Vehicle } from '$lib/domain/vehicle';
+} from '#lib/domain/reminder';
+import type { Vehicle } from '#lib/domain/vehicle';
 
 export const seedData = async () => {
   logger.debug('Seeding data ', {

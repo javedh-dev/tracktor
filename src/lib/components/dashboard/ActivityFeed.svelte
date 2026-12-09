@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { ActivityEntry } from '$lib/domain/dashboard';
+  import type { ActivityEntry } from '#lib/domain/dashboard';
   import Fuel from '@lucide/svelte/icons/fuel';
   import Wrench from '@lucide/svelte/icons/wrench';
-  import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
-  import { formatCurrency, formatDate } from '$lib/helper/format.helper';
-  import { ACCENT } from '$lib/helper/accent-color.helper';
-  import { vehicle_hub_activity_empty } from '$lib/paraglide/messages';
+  import Skeleton from '#lib/components/ui/skeleton/skeleton.svelte';
+  import { formatCurrency, formatDate } from '#lib/helper/format.helper';
+  import { ACCENT } from '#lib/helper/accent-color.helper';
+  import { vehicle_hub_activity_empty } from '#lib/paraglide/messages';
 
   let {
     entries,

@@ -1,6 +1,6 @@
 import cron, { type ScheduledTask } from 'node-cron';
 
-import logger from '$server/config/logger';
+import logger from '#server/config/logger';
 
 import { getAppConfigByKey } from './configService';
 import { dispatchScheduledNotifications } from './notificationDispatchService';

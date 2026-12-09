@@ -1,8 +1,8 @@
-import { env } from '$lib/config/env.server';
+import { env } from '#lib/config/env.server';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { errorResponse } from './cors';
-import { AppError, Status } from '$server/exceptions/AppError';
-import { validateSession, getUsersCount } from '$server/services/authService';
+import { AppError, Status } from '#server/exceptions/AppError';
+import { validateSession, getUsersCount } from '#server/services/authService';
 
 const BYPASS_PATHS = ['/api/auth', '/api/health', '/api/config/branding'];
 

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Input from '$appui/input.svelte';
-  import * as Select from '$ui/select';
+  import Input from '#appui/input.svelte';
+  import * as Select from '#ui/select';
   import Clock from '@lucide/svelte/icons/clock';
   import Check from '@lucide/svelte/icons/check';
   import X from '@lucide/svelte/icons/x';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   interface Props {
     value: string;

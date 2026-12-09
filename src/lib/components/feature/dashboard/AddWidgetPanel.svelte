@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { WIDGET_REGISTRY } from '$dashboard/widget-registry';
-  import { dashboardLayoutStore } from '$stores/dashboard-layout.svelte';
-  import { sheetStore } from '$stores/sheet.svelte';
+  import { WIDGET_REGISTRY } from '#dashboard/widget-registry';
+  import { dashboardLayoutStore } from '#stores/dashboard-layout.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
   import CirclePlus from '@lucide/svelte/icons/circle-plus';
-  import type { WidgetType } from '$lib/domain/dashboard';
-  import { all_widgets_used } from '$lib/paraglide/messages';
+  import type { WidgetType } from '#lib/domain/dashboard';
+  import { all_widgets_used } from '#lib/paraglide/messages';
 
   const availableWidgets = $derived(
     dashboardLayoutStore.availableWidgetTypes.map((type) => WIDGET_REGISTRY[type])

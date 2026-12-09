@@ -1,5 +1,5 @@
 import { HttpClient } from './http.helper';
-import { withBase } from '$lib/utils';
+import { withBase } from '#lib/utils';
 
 export const apiClient = new HttpClient({
   baseURL: withBase('/api'),

@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
-import * as vehicleService from '$server/services/vehicleService';
-import { vehicleSchema } from '$lib/domain/vehicle';
-import { jsonResponse, parseBody, withRouteErrorHandling } from '$server/utils/route-handler';
+import * as vehicleService from '#server/services/vehicleService';
+import { vehicleSchema } from '#lib/domain/vehicle';
+import { jsonResponse, parseBody, withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const GET: RequestHandler = async (event) => {
   return withRouteErrorHandling('Vehicles GET error:', async () => {

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import * as Form from '$ui/form/index.js';
-  import FormLabel from '$appui/FormLabel.svelte';
-  import Input from '$appui/input.svelte';
-  import * as Select from '$ui/select/index.js';
+  import * as Form from '#ui/form/index.js';
+  import FormLabel from '#appui/FormLabel.svelte';
+  import Input from '#appui/input.svelte';
+  import * as Select from '#ui/select/index.js';
   import Repeat from '@lucide/svelte/icons/repeat';
   import Calendar1 from '@lucide/svelte/icons/calendar-1';
   import type { SuperForm } from 'sveltekit-superforms';

@@ -1,14 +1,14 @@
 import * as schema from '../db/schema/index';
 import { db } from '../db/index';
 import { eq, sql } from 'drizzle-orm';
-import type { Vehicle, VehicleActivityEntry } from '$lib/domain/vehicle';
+import type { Vehicle, VehicleActivityEntry } from '#lib/domain/vehicle';
 import { performDelete } from '../utils/serviceUtils';
 import { requireRecord } from './service-response.helper';
 import {
   computeAverageMileage,
   computeLatestOdometer,
   type FuelLogInput
-} from '$lib/domain/fuel/mileage';
+} from '#lib/domain/fuel/mileage';
 
 type VehicleMutationPayload = Omit<Vehicle, 'id'>;
 

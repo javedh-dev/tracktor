@@ -1,6 +1,6 @@
-import { db } from '$server/db';
+import { db } from '#server/db';
 import { and, eq } from 'drizzle-orm';
-import { AppError, Status } from '$server/exceptions/AppError';
+import { AppError, Status } from '#server/exceptions/AppError';
 import { performDelete, validateVehicleExists } from './serviceUtils';
 
 interface EntityServiceOptions<TAdd, TUpdate> {

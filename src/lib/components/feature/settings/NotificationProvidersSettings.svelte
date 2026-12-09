@@ -8,12 +8,12 @@
     CreateNotificationProvider,
     NotificationProviderWithParsedConfig,
     UpdateNotificationProvider
-  } from '$lib/domain/notification-provider';
-  import * as providerService from '$lib/services/notification-provider.service';
-  import * as m from '$lib/paraglide/messages';
-  import Button from '$ui/button/button.svelte';
+  } from '#lib/domain/notification-provider';
+  import * as providerService from '#lib/services/notification-provider.service';
+  import * as m from '#lib/paraglide/messages';
+  import Button from '#ui/button/button.svelte';
   import SettingFormSection from './SettingFormSection.svelte';
-  import DeleteConfirmation from '$appui/DeleteConfirmation.svelte';
+  import DeleteConfirmation from '#appui/DeleteConfirmation.svelte';
 
   import NotificationDeliveryPanel from './NotificationDeliveryPanel.svelte';
   import NotificationProviderDialog from './NotificationProviderDialog.svelte';

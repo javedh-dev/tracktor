@@ -3,11 +3,11 @@
 </script>
 
 <script lang="ts">
-  import VehicleLeaderboard from '$dashboard/VehicleLeaderboard.svelte';
-  import VehicleFilterDropdown from '$dashboard/VehicleFilterDropdown.svelte';
-  import type { DashboardSummary } from '$lib/domain/dashboard';
-  import { formatCurrency, formatMileage } from '$lib/helper/format.helper';
-  import { vehicleStore } from '$stores/vehicle.svelte';
+  import VehicleLeaderboard from '#dashboard/VehicleLeaderboard.svelte';
+  import VehicleFilterDropdown from '#dashboard/VehicleFilterDropdown.svelte';
+  import type { DashboardSummary } from '#lib/domain/dashboard';
+  import { formatCurrency, formatMileage } from '#lib/helper/format.helper';
+  import { vehicleStore } from '#stores/vehicle.svelte';
 
   let {
     summary,

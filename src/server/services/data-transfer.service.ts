@@ -1,7 +1,7 @@
-import { db } from '$server/db';
-import * as schema from '$server/db/schema';
-import { decrypt, encrypt } from '$server/services/crypto.service';
-import { AppError, Status } from '$server/exceptions/AppError';
+import { db } from '#server/db';
+import * as schema from '#server/db/schema';
+import { decrypt, encrypt } from '#server/services/crypto.service';
+import { AppError, Status } from '#server/exceptions/AppError';
 
 type DataImportPayload = {
   encrypted?: boolean;

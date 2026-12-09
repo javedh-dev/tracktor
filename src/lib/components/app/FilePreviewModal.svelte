@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { withBase } from '$lib/utils';
-  import * as Dialog from '$lib/components/ui/dialog';
-  import Button from '$lib/components/ui/button/button.svelte';
+  import { withBase } from '#lib/utils';
+  import * as Dialog from '#lib/components/ui/dialog';
+  import Button from '#lib/components/ui/button/button.svelte';
   import Download from '@lucide/svelte/icons/download';
   import ExternalLink from '@lucide/svelte/icons/external-link';
   import X from '@lucide/svelte/icons/x';
-  import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
-  import { cn } from '$lib/utils';
+  import Skeleton from '#lib/components/ui/skeleton/skeleton.svelte';
+  import { cn } from '#lib/utils';
   import { scale } from 'svelte/transition';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
 
   let {
     open = $bindable(false),

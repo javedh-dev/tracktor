@@ -1,7 +1,7 @@
 <script lang="ts">
-  import StackedAreaChart from '$dashboard/StackedAreaChart.svelte';
-  import type { DashboardSummary } from '$lib/domain/dashboard';
-  import { getLocale } from '$lib/paraglide/runtime.js';
+  import StackedAreaChart from '#dashboard/StackedAreaChart.svelte';
+  import type { DashboardSummary } from '#lib/domain/dashboard';
+  import { getLocale } from '#lib/paraglide/runtime.js';
 
   let { summary, loading }: { summary: DashboardSummary | null; loading: boolean } = $props();
 </script>

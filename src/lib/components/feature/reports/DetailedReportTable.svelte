@@ -1,13 +1,13 @@
 <script lang="ts">
-  import * as Tabs from '$ui/tabs';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
+  import * as Tabs from '#ui/tabs';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
   import Fuel from '@lucide/svelte/icons/fuel';
   import Wrench from '@lucide/svelte/icons/wrench';
   import Shield from '@lucide/svelte/icons/shield';
-  import FuelLogList from '$feature/fuel/FuelLogList.svelte';
-  import MaintenanceLogList from '$feature/maintenance/MaintenanceLogList.svelte';
-  import ComplianceList from '$feature/compliance/ComplianceList.svelte';
-  import * as m from '$lib/paraglide/messages';
+  import FuelLogList from '#feature/fuel/FuelLogList.svelte';
+  import MaintenanceLogList from '#feature/maintenance/MaintenanceLogList.svelte';
+  import ComplianceList from '#feature/compliance/ComplianceList.svelte';
+  import * as m from '#lib/paraglide/messages';
 </script>
 
 <Tabs.Root value="fuel">

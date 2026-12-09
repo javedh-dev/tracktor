@@ -1,11 +1,11 @@
 <script lang="ts">
   import type { HTMLInputAttributes, HTMLInputTypeAttribute } from 'svelte/elements';
-  import { cn, type WithElementRef } from '$lib/utils.js';
+  import { cn, type WithElementRef } from '#lib/utils.js';
   import type { Component } from 'svelte';
-  import * as Popover from '$ui/popover';
-  import { Calendar } from '$lib/components/ui/calendar/index.js';
-  import { formatDateForCalendar } from '$lib/helper/format.helper';
-  import * as m from '$lib/paraglide/messages';
+  import * as Popover from '#ui/popover';
+  import { Calendar } from '#lib/components/ui/calendar/index.js';
+  import { formatDateForCalendar } from '#lib/helper/format.helper';
+  import * as m from '#lib/paraglide/messages';
 
   type InputType = Exclude<HTMLInputTypeAttribute, 'file'> | 'calendar';
 

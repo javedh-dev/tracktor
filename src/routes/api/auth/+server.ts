@@ -1,8 +1,8 @@
 import type { RequestHandler } from './$types';
 import { error } from '@sveltejs/kit';
-import * as authService from '$server/services/authService';
-import { env } from '$lib/config/env.server';
-import { jsonResponse, withRouteErrorHandling } from '$server/utils/route-handler';
+import * as authService from '#server/services/authService';
+import { env } from '#lib/config/env.server';
+import { jsonResponse, withRouteErrorHandling } from '#server/utils/route-handler';
 
 // POST /api/auth - Login with username/password
 export const POST: RequestHandler = async (event) => {
@@ -67,7 +67,7 @@ export const DELETE: RequestHandler = async (event) => {
 
     if (sessionToken) {
       // Get session ID from token for logout
-      const { validateSessionToken } = await import('$server/utils/session');
+      const { validateSessionToken } = await import('#server/utils/session');
       const { session } = await validateSessionToken(sessionToken);
 
       if (session) {

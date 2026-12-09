@@ -1,6 +1,6 @@
 import type { Component } from 'svelte';
-import type { WidgetColSpan, WidgetRowSpan, WidgetType } from '$lib/domain/dashboard';
-import { ACCENT } from '$lib/helper/accent-color.helper';
+import type { WidgetColSpan, WidgetRowSpan, WidgetType } from '#lib/domain/dashboard';
+import { ACCENT } from '#lib/helper/accent-color.helper';
 import FleetStatWidget from './widgets/FleetStatWidget.svelte';
 import ExpenseBreakdownWidget from './widgets/ExpenseBreakdownWidget.svelte';
 import MonthlyExpenseTrendWidget from './widgets/MonthlyExpenseTrendWidget.svelte';
@@ -19,7 +19,7 @@ import Route from '@lucide/svelte/icons/route';
 import Fuel from '@lucide/svelte/icons/fuel';
 import DollarSign from '@lucide/svelte/icons/dollar-sign';
 import CircleGauge from '@lucide/svelte/icons/circle-gauge';
-import * as w from '$lib/paraglide/messages';
+import * as w from '#lib/paraglide/messages';
 
 interface WidgetDefinition {
   type: WidgetType;

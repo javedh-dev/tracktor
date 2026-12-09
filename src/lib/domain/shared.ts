@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { parseWithFormat } from '$lib/helper/date.helper';
+import { parseWithFormat } from '#lib/helper/date.helper';
 import { format, isValid, parseISO } from 'date-fns';
 
 /**
@@ -33,7 +33,7 @@ export type DataPoint = {
   y: number | null;
 };
 
-/** Result envelope returned by the client-side `$lib/services/*` layer. */
+/** Result envelope returned by the client-side `#lib/services/*` layer. */
 export type Response<DataType> = {
   status: 'OK' | 'ERROR';
   data?: DataType;

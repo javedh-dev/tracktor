@@ -1,25 +1,25 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import PageHeader from '$dashboard/PageHeader.svelte';
-  import DashboardGrid from '$dashboard/DashboardGrid.svelte';
-  import WidgetCard from '$dashboard/WidgetCard.svelte';
-  import CtaBanner from '$dashboard/CtaBanner.svelte';
-  import { WIDGET_REGISTRY } from '$dashboard/widget-registry';
+  import PageHeader from '#dashboard/PageHeader.svelte';
+  import DashboardGrid from '#dashboard/DashboardGrid.svelte';
+  import WidgetCard from '#dashboard/WidgetCard.svelte';
+  import CtaBanner from '#dashboard/CtaBanner.svelte';
+  import { WIDGET_REGISTRY } from '#dashboard/widget-registry';
   import CirclePlus from '@lucide/svelte/icons/circle-plus';
   import LayoutGrid from '@lucide/svelte/icons/layout-grid';
   import ChartBar from '@lucide/svelte/icons/chart-bar';
   import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
-  import { dashboardStore } from '$stores/dashboard.svelte';
-  import { dashboardLayoutStore } from '$stores/dashboard-layout.svelte';
-  import { authStore } from '$stores/auth.svelte';
-  import { sheetStore } from '$stores/sheet.svelte';
-  import VehicleForm from '$feature/vehicle/VehicleForm.svelte';
-  import AddWidgetPanel from '$feature/dashboard/AddWidgetPanel.svelte';
-  import LabelWithIcon from '$appui/LabelWithIcon.svelte';
-  import Button from '$ui/button/button.svelte';
-  import DeleteConfirmation from '$appui/DeleteConfirmation.svelte';
+  import { dashboardStore } from '#stores/dashboard.svelte';
+  import { dashboardLayoutStore } from '#stores/dashboard-layout.svelte';
+  import { authStore } from '#stores/auth.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
+  import VehicleForm from '#feature/vehicle/VehicleForm.svelte';
+  import AddWidgetPanel from '#feature/dashboard/AddWidgetPanel.svelte';
+  import LabelWithIcon from '#appui/LabelWithIcon.svelte';
+  import Button from '#ui/button/button.svelte';
+  import DeleteConfirmation from '#appui/DeleteConfirmation.svelte';
   import { goto } from '$app/navigation';
-  import * as m from '$lib/paraglide/messages';
+  import * as m from '#lib/paraglide/messages';
   import {
     dashboard_add_widget,
     dashboard_title,
@@ -33,7 +33,7 @@
     dashboard_cta_heading,
     dashboard_cta_description,
     dashboard_cta_button_label
-  } from '$lib/paraglide/messages';
+  } from '#lib/paraglide/messages';
 
   let resetDialogOpen = $state(false);
 

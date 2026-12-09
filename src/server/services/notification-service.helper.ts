@@ -2,7 +2,7 @@ import {
   NOTIFICATION_CHANNELS,
   NOTIFICATION_SOURCES,
   NOTIFICATION_TYPES
-} from '$lib/domain/notification';
+} from '#lib/domain/notification';
 
 type NotificationType = keyof typeof NOTIFICATION_TYPES;
 type NotificationSource = keyof typeof NOTIFICATION_SOURCES;

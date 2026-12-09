@@ -4,7 +4,7 @@ import { eq, getTableColumns } from 'drizzle-orm';
 import { createOwnedEntityService } from '../utils/entity-service-factory';
 import { clearFixedEndDate } from './domain-payload.helper';
 import type { z } from 'zod';
-import { complianceSchema } from '$lib/domain/compliance';
+import { complianceSchema } from '#lib/domain/compliance';
 
 type CompliancePayload = Omit<z.infer<typeof complianceSchema>, 'id' | 'vehicleId'>;
 type ComplianceUpdatePayload = Partial<CompliancePayload>;

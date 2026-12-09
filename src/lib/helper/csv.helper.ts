@@ -64,9 +64,9 @@ export const importFuelLogsFromCsv = async (
   vehicleId: string,
   dateFormat: string
 ): Promise<{ imported: number; failed: number; errors: string[] }> => {
-  const { parseWithFormat } = await import('$lib/helper/format.helper');
-  const { saveFuelLog } = await import('$lib/services/fuel.service');
-  const { parseDate } = await import('$lib/helper/format.helper');
+  const { parseWithFormat } = await import('#lib/helper/format.helper');
+  const { saveFuelLog } = await import('#lib/services/fuel.service');
+  const { parseDate } = await import('#lib/helper/format.helper');
 
   const result = { imported: 0, failed: 0, errors: [] as string[] };
 
