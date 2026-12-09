@@ -17,5 +17,6 @@ export const variables = defineEnvVars({
   LOG_LEVEL: { schema: optional },
   LOG_REQUESTS: { schema: optional },
   NODE_ENV: { schema: optional },
+  RUNTIME: { schema: optional },
   UPLOADS_DIR: { schema: optional }
 });
