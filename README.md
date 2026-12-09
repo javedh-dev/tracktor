@@ -67,6 +67,12 @@ Then open `http://<your_ip_address>:3333`.
 
 For local development, Proxmox LXC setup, reverse proxies, and every configuration option, see the [installation guide](./docs/installation.md).
 
+## Managed hosting
+
+**Don't want to self-host?** Run Tracktor on managed hosting (a share of the revenue supports Tracktor):
+
+[![Deploy on Werkstatt](https://werkstatt.site/button.svg)](https://tracktor.werkstatt.site/?ref=tracktor)
+
 ## Documentation
 
 - [Installation Guide](./docs/installation.md) — Docker, local dev, Proxmox LXC

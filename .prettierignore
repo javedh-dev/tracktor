@@ -17,3 +17,6 @@ i18n/project.inlang/README.md
 
 # Paraglide compiler cache
 i18n/project.inlang/cache/
+
+# Kept byte-for-byte (release notes footer)
+.github/RELEASE_FOOTER.md

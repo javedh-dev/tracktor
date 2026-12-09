@@ -1,0 +1,38 @@
+name: Release footer
+
+# Appends .github/RELEASE_FOOTER.md to the end of a release's notes.
+# Touches only the release body: no tags, versions or images.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to add the footer to (e.g. 2.2.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  footer:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/RELEASE_FOOTER.md
+          sparse-checkout-cone-mode: false
+
+      - name: Append footer
+        run: |
+          body="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)"
+          # Idempotent: skip if the footer is already there
+          if printf '%s' "$body" | grep -qF 'werkstatt.site/button.svg'; then
+            echo "Footer already present"
+            exit 0
+          fi
+          { printf '%s\n\n' "$body"; cat .github/RELEASE_FOOTER.md; } > notes.md
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
