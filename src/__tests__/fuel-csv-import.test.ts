@@ -1,11 +1,11 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import { parseWithFormat } from '$lib/helper/date.helper';
-import { fuelSchema } from '$lib/domain/fuel';
+import { parseWithFormat } from '#lib/helper/date.helper';
+import { fuelSchema } from '#lib/domain/fuel';
 
 const save = vi.hoisted(() => vi.fn());
-vi.mock('$lib/helper/format.helper', () => ({ parseWithFormat }));
-vi.mock('$lib/services/fuel.service', () => ({ saveFuelLog: save }));
-import { parseCsvPreview, importFuelLogsFromCsv } from '$lib/helper/csv.helper';
+vi.mock('#lib/helper/format.helper', () => ({ parseWithFormat }));
+vi.mock('#lib/services/fuel.service', () => ({ saveFuelLog: save }));
+import { parseCsvPreview, importFuelLogsFromCsv } from '#lib/helper/csv.helper';
 
 beforeEach(() => {
   save.mockReset();
