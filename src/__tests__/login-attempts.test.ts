@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { LoginAttempts } from '$server/services/login-attempts';
+import { LoginAttempts } from '#server/services/login-attempts';
 
 it('reserves attempts before authentication, throttles and expires (#261)', () => {
   let now = 1000;

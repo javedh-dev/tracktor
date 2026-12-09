@@ -1,11 +1,11 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 
 const login = vi.hoisted(() => vi.fn());
-vi.mock('$server/services/authService', () => ({ loginUser: login }));
-vi.mock('$lib/config/env.server', () => ({ env: { HTTP_MODE: 'http' } }));
-vi.mock('$server/config/logger', () => ({ default: { error: vi.fn() } }));
+vi.mock('#server/services/authService', () => ({ loginUser: login }));
+vi.mock('#lib/config/env.server', () => ({ env: { HTTP_MODE: 'http' } }));
+vi.mock('#server/config/logger', () => ({ default: { error: vi.fn() } }));
 import { POST } from '../routes/api/auth/+server';
-import { AppError, Status } from '$server/exceptions/AppError';
+import { AppError, Status } from '#server/exceptions/AppError';
 
 beforeEach(() => {
   login.mockReset();
