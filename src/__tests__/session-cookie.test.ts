@@ -1,12 +1,12 @@
 import { expect, it, vi } from 'vitest';
-import { sessionCookieOptions } from '$server/utils/session-cookie';
+import { sessionCookieOptions } from '#server/utils/session-cookie';
 
-vi.mock('$server/services/authService', () => ({
+vi.mock('#server/services/authService', () => ({
   loginUser: vi.fn(async () => ({ sessionToken: 'test-token', user: { id: 'user' } })),
   logoutUser: vi.fn()
 }));
-vi.mock('$lib/config/env.server', () => ({ env: { HTTP_MODE: 'http' } }));
-vi.mock('$server/config/logger', () => ({ default: { error: vi.fn() } }));
+vi.mock('#lib/config/env.server', () => ({ env: { HTTP_MODE: 'http' } }));
+vi.mock('#server/config/logger', () => ({ default: { error: vi.fn() } }));
 import { POST, DELETE } from '../routes/api/auth/+server';
 
 it.each([
