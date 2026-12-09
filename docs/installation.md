@@ -171,7 +171,7 @@ For Proxmox LXC container setup, use [Community-Scripts](https://community-scrip
 
 ### Prerequisites
 
-- Node.js 26.13.0 (the version used by the Docker image and CI)
+- Node.js 24 or higher
 - pnpm package manager
 
 ### Steps

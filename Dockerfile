@@ -1,4 +1,4 @@
-ARG NODE_VERSION=26.13.0
+ARG NODE_VERSION=24
 
 # Stage 1: Build the application
 FROM node:${NODE_VERSION}-alpine AS builder
