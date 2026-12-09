@@ -1,4 +1,4 @@
-import type { DateValue } from '@internationalized/date';
+import { CalendarDate, type DateValue } from '@internationalized/date';
 import { format, parse } from 'date-fns';
 import { formatInTimeZone, fromZonedTime } from 'date-fns-tz';
 import { ar, cs, de, enUS, es, fi, fr, hi, hu, it, pt, ro, ru } from 'date-fns/locale';
@@ -72,6 +72,22 @@ export const formatDateForCalendar = (date: DateValue, config: FormatConfig): st
   return format(dateObj, normalizeDateFormat(config.dateFormat), {
     locale: getDateFnsLocale(config.locale)
   });
+};
+
+export const parseDateForCalendar = (
+  date: string | undefined,
+  config: FormatConfig
+): CalendarDate | undefined => {
+  if (!date) return undefined;
+
+  const parsedDate = parse(date, config.dateFormat, new Date());
+  if (Number.isNaN(parsedDate.getTime())) return undefined;
+
+  return new CalendarDate(
+    parsedDate.getFullYear(),
+    parsedDate.getMonth() + 1,
+    parsedDate.getDate()
+  );
 };
 
 export const parseDate = (date: string, config: FormatConfig) => {
