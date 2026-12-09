@@ -29,6 +29,7 @@ it('applies the same policy on the actual login and logout routes', async () => 
   await POST({
     url,
     cookies,
+    getClientAddress: () => '127.0.0.1',
     request: new Request(url, {
       method: 'POST',
       body: JSON.stringify({ username: 'owner', password: 'password' })
