@@ -1,4 +1,5 @@
 import { db } from '../db/index';
+import { getMileageConverter } from './configService';
 import {
   computeAverageMileage,
   computeTotalDistance,
@@ -78,7 +79,10 @@ function statusFromExpiry(
   return 'valid';
 }
 
-function buildVehicleSummaries(raw: RawData): VehicleSummary[] {
+function buildVehicleSummaries(
+  raw: RawData,
+  toDisplayMileage: Awaited<ReturnType<typeof getMileageConverter>>
+): VehicleSummary[] {
   const today = new Date();
   const soonCutoff = new Date(today.getTime() + EXPIRING_SOON_DAYS * 24 * 60 * 60 * 1000);
 
@@ -125,7 +129,7 @@ function buildVehicleSummaries(raw: RawData): VehicleSummary[] {
   return raw.vehicles.map((vehicle) => {
     const vehicleFuelLogs: FuelLogInput[] = fuelLogsByVehicle.get(vehicle.id) || [];
     const totalDistance = computeTotalDistance(vehicleFuelLogs);
-    const avgMileage = computeAverageMileage(vehicleFuelLogs);
+    const avgMileage = toDisplayMileage(computeAverageMileage(vehicleFuelLogs), vehicle.fuelType);
 
     const totalFuelCost = fuelCostByVehicle.get(vehicle.id) || 0;
     const totalMaintenanceCost = maintenanceCostByVehicle.get(vehicle.id) || 0;
@@ -360,7 +364,7 @@ function buildActivitySection(raw: RawData): ActivityEntry[] {
 
 export async function getDashboardSummary(): Promise<DashboardSummary> {
   const raw = await fetchRawData();
-  const vehicles = buildVehicleSummaries(raw);
+  const vehicles = buildVehicleSummaries(raw, await getMileageConverter());
   const totalFuelUsed = raw.fuelLogs.reduce((sum, l) => sum + (l.fuelAmount || 0), 0);
 
   return {

@@ -66,13 +66,29 @@ function findMileageWindows(fuelLogs: FuelLogInput[]): Map<number, MileageResult
   return results;
 }
 
+// Distance-weighted: total distance / total fuel. A mean of per-window ratios would
+// change with the unit, because the mean of reciprocals is not the reciprocal of the mean.
 export function computeAverageMileage(fuelLogs: FuelLogInput[]): number | null {
   const windows = [...findMileageWindows(fuelLogs).values()];
   if (windows.length === 0) return null;
 
-  const ratios = windows.map((w) => w.distance / w.totalFuel);
-  const avg = ratios.reduce((sum, r) => sum + r, 0) / ratios.length;
-  return parseFloat(avg.toFixed(2));
+  const distance = windows.reduce((sum, w) => sum + w.distance, 0);
+  const fuel = windows.reduce((sum, w) => sum + w.totalFuel, 0);
+  return parseFloat((distance / fuel).toFixed(2));
+}
+
+/** Converts distance-per-fuel (the stored basis) to the configured display format. */
+export function convertMileage(
+  distancePerFuel: number,
+  format: string | undefined,
+  distanceUnit: string | undefined,
+  volumeUnit: string | undefined
+): number {
+  if (format === 'fuel-per-distance') return (1 / distancePerFuel) * 100;
+  if (format === 'uk-mpg' && distanceUnit === 'mile' && volumeUnit === 'liter') {
+    return distancePerFuel * 4.546;
+  }
+  return distancePerFuel;
 }
 
 export function computeTotalDistance(fuelLogs: FuelLogInput[]): number {

@@ -3,7 +3,11 @@ import { db } from '../db/index';
 import { z } from 'zod';
 import { eq, getTableColumns } from 'drizzle-orm';
 import { fuelSchema } from '#lib/domain/fuel';
-import { computeMileagePerWindow, type FuelLogInput } from '#lib/domain/fuel/mileage';
+import {
+  computeMileagePerWindow,
+  convertMileage,
+  type FuelLogInput
+} from '#lib/domain/fuel/mileage';
 import { getConfigsByKeys } from './configService';
 import { createOwnedEntityService } from '../utils/entity-service-factory';
 
@@ -54,16 +58,12 @@ function withMileageMetrics<T extends FuelLogRow & FuelLogVehicleFields>(
     let mileage: number | null = null;
 
     if (rawMileage !== null) {
-      const distanceUnit = configMap.unitOfDistance;
-      const volumeUnit = configMap.unitOfVolume;
-
-      if (mileageFormat === 'fuel-per-distance') {
-        mileage = (1 / rawMileage) * 100;
-      } else if (mileageFormat === 'uk-mpg' && distanceUnit === 'mile' && volumeUnit === 'liter') {
-        mileage = rawMileage * 4.546;
-      } else {
-        mileage = rawMileage;
-      }
+      mileage = convertMileage(
+        rawMileage,
+        mileageFormat,
+        configMap.unitOfDistance,
+        configMap.unitOfVolume
+      );
       mileage = parseFloat(mileage.toFixed(2));
     }
 
