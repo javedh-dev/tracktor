@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { dateStringForFormat } from '$lib/domain/shared';
-import { parseWithFormat, formatDate, parseDate, type FormatConfig } from '$lib/helper/date.helper';
+import { dateStringForFormat } from '#lib/domain/shared';
+import { parseWithFormat, formatDate, parseDate, type FormatConfig } from '#lib/helper/date.helper';
 
 const config: FormatConfig = {
   dateFormat: 'dd.MM.Y',
