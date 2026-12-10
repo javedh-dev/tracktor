@@ -68,25 +68,3 @@ export async function requireAttachableFile(
   if (typeof filename !== 'string') throw new AppError('Invalid attachment', Status.BAD_REQUEST);
   await requireReadableFile(access, filename);
 }
-
-/** Never return provider secrets or unclassified configuration to drivers. */
-export const DRIVER_CONFIG_KEYS = [
-  'dateFormat',
-  'weekStartDay',
-  'locale',
-  'timezone',
-  'currency',
-  'unitOfDistance',
-  'unitOfVolume',
-  'unitOfLpg',
-  'unitOfCng',
-  'mileageUnitFormat',
-  'theme',
-  'darkVariant',
-  'customCss',
-  'featureFuelLog',
-  'featureMaintenance',
-  'featureCompliance',
-  'featureReminders',
-  'featureOverview'
-];

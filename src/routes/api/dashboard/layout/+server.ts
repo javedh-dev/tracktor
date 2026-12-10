@@ -6,6 +6,7 @@ import { widgetLayoutSchema } from '#lib/domain/dashboard';
 
 export const GET: RequestHandler = async (event) => {
   return withRouteErrorHandling('Dashboard layout GET error:', async () => {
+    requestAccess(event);
     const layout = await getWidgetLayout();
     return jsonResponse(layout);
   });

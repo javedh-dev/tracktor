@@ -44,6 +44,7 @@ import { buildExportData, importDataSet } from '#server/services/data-transfer.s
 import { handleCors } from '#server/middlewares/cors';
 import { handleAuth } from '#server/middlewares/auth';
 import { GET as fuelDetail } from '../../routes/api/vehicles/[id]/fuel-logs/[logId]/+server';
+import { GET as remindersRoute } from '../../routes/api/reminders/+server';
 import { POST as importRoute } from '../../routes/api/data/import/+server';
 import { load as vehicleLoader } from '../../routes/(app)/garage/[id]/+page.server';
 import { validateSessionToken } from '#server/utils/session';
@@ -225,6 +226,45 @@ describe('fleet permissions using SQLite', () => {
 });
 
 describe('resource isolation across services and transport', () => {
+  it('scopes the reminders API and keeps vehicle details, type, status, and due-date order', async () => {
+    await db.insert(schema.reminderTable).values({
+      id: 'completed-assigned',
+      vehicleId: 'assigned',
+      type: 'maintenance',
+      dueDate: '2026-11-01',
+      remindSchedule: 'on_due_date',
+      isCompleted: true
+    });
+
+    const list = (query = '', user: AccessContext = driver) =>
+      remindersRoute({
+        locals: { user },
+        url: new URL(`http://localhost/api/reminders${query}`)
+      } as Parameters<typeof remindersRoute>[0]);
+
+    expect(await (await list()).json()).toMatchObject({
+      success: true,
+      data: [
+        { id: 'completed-assigned', vehicleMake: 'Visible', vehicleModel: 'Tractor' },
+        { id: 'reminder-assigned', vehicleMake: 'Visible', vehicleModel: 'Tractor' }
+      ]
+    });
+    expect(
+      await (await list('?vehicleId=assigned&status=completed&type=all')).json()
+    ).toMatchObject({
+      data: [{ id: 'completed-assigned', vehicleMake: 'Visible' }]
+    });
+    expect(await (await list('?status=upcoming&type=other')).json()).toMatchObject({
+      data: [{ id: 'reminder-assigned' }]
+    });
+    expect(await (await list('?status=completed&type=other')).json()).toMatchObject({ data: [] });
+    await expect(list('?vehicleId=hidden')).rejects.toMatchObject({ status: 404 });
+    await expect(list('?vehicleId=missing')).rejects.toMatchObject({ status: 404 });
+    expect(await (await list('?vehicleId=hidden', admin)).json()).toMatchObject({
+      data: [{ id: 'reminder-hidden', vehicleMake: 'Secret' }]
+    });
+  });
+
   it('filters every fleet list, summary, and autocomplete before returning data', async () => {
     expect((await getAllVehicles(driver)).map((row) => row.id)).toEqual(['assigned']);
     for (const read of [

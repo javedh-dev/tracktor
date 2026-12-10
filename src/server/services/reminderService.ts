@@ -185,16 +185,6 @@ export const updateReminder = async (
 };
 
 export const deleteReminder = async (access: AccessContext, vehicleId: string, id: string) => {
-  const existingReminder = await db.query.reminderTable.findFirst({
-    where: (reminder, { eq }) =>
-      and(
-        eq(reminder.id, id),
-        eq(reminder.vehicleId, vehicleId),
-        vehicleScope(reminder.vehicleId, access)
-      )
-  });
-
-  if (!existingReminder) throw new AppError('Reminder not found', Status.NOT_FOUND);
   const [result] = await db
     .delete(schema.reminderTable)
     .where(
@@ -207,9 +197,7 @@ export const deleteReminder = async (access: AccessContext, vehicleId: string, i
     .returning({ id: schema.reminderTable.id });
   if (!result) throw new AppError('Reminder not found', Status.NOT_FOUND);
 
-  if (existingReminder?.vehicleId) {
-    await syncVehicleNotifications(access, existingReminder.vehicleId);
-  }
+  await syncVehicleNotifications(access, vehicleId);
 
   return result;
 };

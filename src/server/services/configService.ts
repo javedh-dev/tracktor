@@ -1,5 +1,4 @@
 import { requireAdmin, type AccessContext } from './access';
-import { DRIVER_CONFIG_KEYS } from './fileService';
 import { AppError } from '../exceptions/AppError';
 import { Status } from '../exceptions/AppError';
 import * as schema from '../db/schema/index';
@@ -82,6 +81,28 @@ export const updateAppConfig = async (
     return results;
   });
 };
+
+/** Never return provider secrets or unclassified configuration to drivers. */
+const DRIVER_CONFIG_KEYS = [
+  'dateFormat',
+  'weekStartDay',
+  'locale',
+  'timezone',
+  'currency',
+  'unitOfDistance',
+  'unitOfVolume',
+  'unitOfLpg',
+  'unitOfCng',
+  'mileageUnitFormat',
+  'theme',
+  'darkVariant',
+  'customCss',
+  'featureFuelLog',
+  'featureMaintenance',
+  'featureCompliance',
+  'featureReminders',
+  'featureOverview'
+];
 
 export async function getClientConfigs(access: AccessContext) {
   return access.role === 'admin' ? getAppConfigs() : getConfigsByKeys(DRIVER_CONFIG_KEYS);

@@ -5,7 +5,7 @@ import { AppError, Status } from '#server/exceptions/AppError';
 import { validateSession } from '#server/services/authService';
 import { SYSTEM_ACCESS } from '#server/services/access';
 
-const PUBLIC_ENDPOINTS = new Set([
+export const PUBLIC_ENDPOINTS: ReadonlySet<string> = new Set([
   'GET /api/auth',
   'POST /api/auth',
   'DELETE /api/auth',

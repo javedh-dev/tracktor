@@ -73,21 +73,7 @@ export function createOwnedEntityService<TAdd, TUpdate = Partial<TAdd>>(
     },
 
     remove: async (access: AccessContext, vehicleId: string, id: string) => {
-      const rows = await db
-        .select()
-        .from(table)
-        .where(
-          and(
-            eq(table.vehicleId, vehicleId),
-            eq(table.id, id),
-            vehicleScope(table.vehicleId, access)
-          )
-        )
-        .limit(1);
-      if (!rows[0]) {
-        throw new AppError(`No ${entityName} found for id: ${id}`, Status.NOT_FOUND);
-      }
-      const deleted = await db
+      const [deleted] = await db
         .delete(table)
         .where(
           and(
@@ -97,8 +83,8 @@ export function createOwnedEntityService<TAdd, TUpdate = Partial<TAdd>>(
           )
         )
         .returning({ id: table.id });
-      if (!deleted.length) throw new AppError(`${entityName} not found`, Status.NOT_FOUND);
-      return deleted[0];
+      if (!deleted) throw new AppError(`No ${entityName} found for id: ${id}`, Status.NOT_FOUND);
+      return deleted;
     }
   };
 }
