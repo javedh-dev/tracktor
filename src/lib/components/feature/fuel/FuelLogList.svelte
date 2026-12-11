@@ -387,7 +387,7 @@
       {#snippet skeleton()}
         <TableSkeleton containerId="fuel-log-list-skeleton" />
       {/snippet}
-      <AppTable data={logs} {columns} getRowId={(l) => l.id} bind:selectedId>
+      <AppTable tableId="fuel" data={logs} {columns} getRowId={(l) => l.id} bind:selectedId>
         {#snippet toolbar(table: Table<FuelLog>)}
           <div class="mb-4 flex flex-row flex-wrap items-center justify-between gap-2">
             <Input
