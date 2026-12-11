@@ -99,6 +99,7 @@
     "mode-watcher": "^1.1.0",
     "node-cron": "^4.6.0",
     "nodemailer": "^10.6.4",
+    "openid-client": "^6.8.9",
     "pdfkit": "^0.21.0",
     "svelte-dnd-action": "^0.9.81",
     "zod": "^4.6.7"
