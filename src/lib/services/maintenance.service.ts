@@ -1,8 +1,8 @@
-import type { MaintenanceLog } from '#lib/domain/maintenance';
+import type { MaintenanceLogInput } from '#lib/domain/maintenance';
 import { createEntityService } from './entity-service';
 import { apiClient } from '#lib/helper/api.helper';
 
-const { saveWithAttachment, delete: remove } = createEntityService<MaintenanceLog>({
+const { saveWithAttachment, delete: remove } = createEntityService<MaintenanceLogInput>({
   basePath: 'maintenance-logs'
 });
 

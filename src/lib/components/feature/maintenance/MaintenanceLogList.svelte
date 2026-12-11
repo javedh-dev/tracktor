@@ -95,6 +95,9 @@
                 }
               ]
             : []),
+          ...(selectedLog.taskName
+            ? [{ label: m.maintenance_task_label(), value: selectedLog.taskName, icon: Wrench }]
+            : []),
           { label: m.col_date(), value: formatTableDate(selectedLog.date), icon: Calendar1 },
           {
             label: m.col_odometer(),

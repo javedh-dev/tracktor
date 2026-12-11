@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
 import * as maintenanceLogService from '#server/services/maintenanceLogService';
-import { maintenanceSchema } from '#lib/domain/maintenance';
+import { maintenanceWriteSchema } from '#lib/domain/maintenance';
 import { jsonResponse, parseBody, withRouteErrorHandling } from '#server/utils/route-handler';
 
 export const GET: RequestHandler = async (event) => {
@@ -14,7 +14,7 @@ export const GET: RequestHandler = async (event) => {
 export const PUT: RequestHandler = async (event) => {
   return withRouteErrorHandling('Maintenance log PUT error:', async () => {
     const { id: vehicleId, logId } = event.params;
-    const parsed = await parseBody(event, maintenanceSchema.partial(), { vehicleId });
+    const parsed = await parseBody(event, maintenanceWriteSchema.partial(), { vehicleId });
     const { id: _, vehicleId: __, ...body } = parsed;
     const result = await maintenanceLogService.updateMaintenanceLog(vehicleId, logId, body);
     return jsonResponse(result);

@@ -16,7 +16,7 @@ export const notificationTable = table(
     notificationKey: t.text(),
     message: t.text().notNull(),
     source: t.text().notNull(),
-    dueDate: t.text().notNull(),
+    dueDate: t.text(),
     isRead: t.integer({ mode: 'boolean' }).notNull().default(false),
     clearedAt: t.text(),
     ...timestamps
