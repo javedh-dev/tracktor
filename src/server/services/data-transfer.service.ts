@@ -11,6 +11,8 @@ type DataImportPayload = {
 type ImportableDataSet = {
   vehicles?: (typeof schema.vehicleTable.$inferInsert)[];
   fuelLogs?: (typeof schema.fuelLogTable.$inferInsert)[];
+  maintenanceTasks?: (typeof schema.maintenanceTaskTable.$inferInsert)[];
+  maintenanceSchedules?: (typeof schema.maintenanceScheduleTable.$inferInsert)[];
   maintenanceLogs?: (typeof schema.maintenanceLogTable.$inferInsert)[];
   complianceDocuments?: (typeof schema.complianceDocumentTable.$inferInsert)[];
   reminders?: (typeof schema.reminderTable.$inferInsert)[];
@@ -20,20 +22,24 @@ type ImportableDataSet = {
 };
 
 export async function buildExportData(shouldEncrypt: unknown, password?: string) {
+  const data = await db.transaction(async (tx) => ({
+    vehicles: await tx.select().from(schema.vehicleTable),
+    fuelLogs: await tx.select().from(schema.fuelLogTable),
+    maintenanceTasks: await tx.select().from(schema.maintenanceTaskTable),
+    maintenanceSchedules: await tx.select().from(schema.maintenanceScheduleTable),
+    maintenanceLogs: await tx.select().from(schema.maintenanceLogTable),
+    complianceDocuments: await tx.select().from(schema.complianceDocumentTable),
+    reminders: await tx.select().from(schema.reminderTable),
+    notifications: await tx.select().from(schema.notificationTable),
+    notificationProviders: await tx.select().from(schema.notificationProviderTable),
+    configs: await tx.select().from(schema.configTable)
+  }));
+
   const exportData = {
     version: '1.0',
     timestamp: new Date().toISOString(),
     encrypted: shouldEncrypt,
-    data: {
-      vehicles: await db.select().from(schema.vehicleTable),
-      fuelLogs: await db.select().from(schema.fuelLogTable),
-      maintenanceLogs: await db.select().from(schema.maintenanceLogTable),
-      complianceDocuments: await db.select().from(schema.complianceDocumentTable),
-      reminders: await db.select().from(schema.reminderTable),
-      notifications: await db.select().from(schema.notificationTable),
-      notificationProviders: await db.select().from(schema.notificationProviderTable),
-      configs: await db.select().from(schema.configTable)
-    }
+    data
   };
 
   type ExportData = typeof exportData;
@@ -94,7 +100,9 @@ export async function importDataSet(dataToImport: ImportableDataSet): Promise<vo
     await tx.delete(schema.notificationTable);
     await tx.delete(schema.reminderTable);
     await tx.delete(schema.complianceDocumentTable);
+    await tx.delete(schema.maintenanceScheduleTable);
     await tx.delete(schema.maintenanceLogTable);
+    await tx.delete(schema.maintenanceTaskTable);
     await tx.delete(schema.fuelLogTable);
     await tx.delete(schema.vehicleTable);
     await tx.delete(schema.notificationProviderTable);
@@ -107,8 +115,16 @@ export async function importDataSet(dataToImport: ImportableDataSet): Promise<vo
       await tx.insert(schema.fuelLogTable).values(dataToImport.fuelLogs);
     }
 
+    if (dataToImport.maintenanceTasks?.length) {
+      await tx.insert(schema.maintenanceTaskTable).values(dataToImport.maintenanceTasks);
+    }
+
     if (dataToImport.maintenanceLogs?.length) {
       await tx.insert(schema.maintenanceLogTable).values(dataToImport.maintenanceLogs);
+    }
+
+    if (dataToImport.maintenanceSchedules?.length) {
+      await tx.insert(schema.maintenanceScheduleTable).values(dataToImport.maintenanceSchedules);
     }
 
     if (dataToImport.complianceDocuments?.length) {
