@@ -47,6 +47,9 @@ importers:
       csv-parse:
         specifier: ^7.0.3
         version: 7.0.3
+      heic-to:
+        specifier: ^1.6.7
+        version: 1.6.7
       mode-watcher:
         specifier: ^1.1.0
         version: 1.1.0(svelte@5.60.2(@typescript-eslint/types@8.75.0))
@@ -2008,6 +2011,9 @@ packages:
   hashery@1.5.1:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
     engines: {node: '>=20'}
+
+  heic-to@1.6.7:
+    resolution: {integrity: sha512-GCPYNl86u6eZ7mr2aa+uQB+PrQOVKSBYfH8esovr8kh2c6EYQSDYIJ6uhXSmM2hPC8PdBVJ/Trn0jnfM9H9gvg==}
 
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
@@ -4486,6 +4492,8 @@ snapshots:
   hashery@1.5.1:
     dependencies:
       hookified: 1.15.1
+
+  heic-to@1.6.7: {}
 
   hookified@1.15.1: {}
 
