@@ -72,9 +72,9 @@ For local development, Proxmox LXC setup, reverse proxies, and every configurati
 
 ## Managed hosting
 
-**Don't want to self-host?** Run Tracktor on managed hosting (a share of the revenue supports Tracktor):
+**Don't want to self-host?** Run Tracktor on Werkstatt and customize it with AI (a share of the revenue supports Tracktor):
 
-[![Deploy on Werkstatt](https://werkstatt.site/button.svg)](https://tracktor.werkstatt.site/?ref=tracktor)
+[![Make it yours on Werkstatt](https://werkstatt.site/assets/make-it-yours.svg)](https://tracktor.werkstatt.site/?ref=tracktor&utm_source=github&utm_medium=readme)
 
 ## Documentation
 
