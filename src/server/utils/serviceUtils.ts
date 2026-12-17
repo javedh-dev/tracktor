@@ -3,21 +3,6 @@ import { db } from '../db/index';
 import { eq } from 'drizzle-orm';
 
 /**
- * Validates that a vehicle exists by ID
- * @param vehicleId - The vehicle ID to validate
- * @throws AppError if vehicle is not found
- */
-export const validateVehicleExists = async (vehicleId: string): Promise<void> => {
-  const vehicle = await db.query.vehicleTable.findFirst({
-    where: (vehicles, { eq }) => eq(vehicles.id, vehicleId)
-  });
-
-  if (!vehicle) {
-    throw new AppError(`No vehicle found for id : ${vehicleId}`, Status.NOT_FOUND);
-  }
-};
-
-/**
  * Generic delete operation with standard error handling
  * @param table - The database table to delete from
  * @param id - The ID of the record to delete
