@@ -1,5 +1,16 @@
 <script lang="ts">
   import { withBase } from '#lib/utils';
+  import * as Field from '#ui/field';
+  import { Input as TextInput } from '#ui/input';
+  import * as Select from '#ui/select';
+  import { fetchMaintenanceCatalogue } from '#lib/services/maintenance-task.service';
+  import {
+    maintenanceRecurrenceSchema,
+    maintenanceTaskSchema,
+    type MaintenanceCatalogue,
+    type MaintenanceRecurrence
+  } from '#lib/domain/maintenance-task';
+  import MaintenanceRecurrenceFields from './MaintenanceRecurrenceFields.svelte';
   import * as Form from '#ui/form/index.js';
   import FormLabel from '#appui/FormLabel.svelte';
   import Input from '#appui/input.svelte';
@@ -29,6 +40,14 @@
 
   let serviceCenterSuggestions = $state<string[]>([]);
   let loadingSuggestions = $state(false);
+  let catalogue = $state<MaintenanceCatalogue>();
+  let catalogueError = $state(false);
+  let taskChoice = $state('none');
+  let taskName = $state('');
+  let taskDescription = $state('');
+  let recurrence = $state<Partial<MaintenanceRecurrence>>({ mode: 'none' });
+  let recurrenceError = $state(false);
+  let taskNameError = $state(false);
 
   const existingAttachmentUrl = $derived(
     data?.attachment ? withBase(`/api/files/${data.attachment}`) : undefined
@@ -38,9 +57,35 @@
     schema: maintenanceFormSchema(configs.dateFormat),
     onUpdated: async ({ form: f }) => {
       if (f.valid) {
+        const inlineTask =
+          taskChoice === 'new'
+            ? maintenanceTaskSchema.safeParse({ name: taskName, description: taskDescription })
+            : undefined;
+        taskNameError = inlineTask?.success === false;
+        if (taskNameError) return;
+
+        const hasTask = Boolean(catalogue && taskChoice !== 'none');
+        const settings =
+          hasTask && !recurrenceLocked
+            ? maintenanceRecurrenceSchema.safeParse(recurrence)
+            : undefined;
+        recurrenceError = settings?.success === false;
+        if (recurrenceError) return;
+
         sf.processing = true;
         saveMaintenanceLogWithAttachment(
-          { ...f.data, date: parseDate(f.data.date) },
+          {
+            ...f.data,
+            date: parseDate(f.data.date),
+            maintenanceTaskId:
+              catalogue && taskChoice !== 'none' && taskChoice !== 'new'
+                ? taskChoice
+                : catalogue
+                  ? null
+                  : undefined,
+            newTask: inlineTask?.data,
+            recurrence: settings?.data
+          },
           sf.attachment,
           sf.removeExistingAttachment
         ).then((res) => {
@@ -62,6 +107,28 @@
   const { form, enhance } = sf;
   const formData: any = sf.formData;
 
+  const formVehicleId = $derived($formData.vehicleId as string);
+  const activeSchedule = $derived(
+    catalogue?.schedules.find(
+      (schedule) => schedule.vehicleId === formVehicleId && schedule.taskId === taskChoice
+    )
+  );
+  const recurrenceLocked = $derived(
+    Boolean(
+      data?.id && activeSchedule?.completionLogId && activeSchedule.completionLogId !== data.id
+    )
+  );
+
+  const taskOptions = $derived(catalogue?.tasks ?? []);
+
+  $effect(() => {
+    // Reset the draft when the task or vehicle changes, even for an unassigned task.
+    if (taskChoice && formVehicleId) {
+      recurrence = { ...(activeSchedule?.recurrence ?? { mode: 'none' }) };
+      recurrenceError = false;
+    }
+  });
+
   const scope = $derived(readVehicleScope(page.url, vehicleStore.vehicles));
   const suppliedVehicleId = $derived(data?.vehicleId || (scope.isFleet ? '' : scope.vehicleId));
 
@@ -70,7 +137,14 @@
     if (data?.id) {
       formData.set({ ...data, date: formatDate(data.date), attachment: null });
     }
+    taskChoice = data?.maintenanceTaskId ?? 'none';
     if (suppliedVehicleId) sf.setVehicleId(suppliedVehicleId);
+  });
+
+  $effect(() => {
+    fetchMaintenanceCatalogue()
+      .then((result) => (catalogue = result))
+      .catch(() => (catalogueError = true));
   });
 
   $effect(() => {
@@ -86,6 +160,65 @@
   <fieldset class="flex flex-col gap-4" disabled={sf.processing}>
     {#if !suppliedVehicleId}
       <VehicleSelectField {form} {formData} vehicles={vehicleStore.vehicles ?? []} />
+    {/if}
+    {#if formVehicleId && catalogue}
+      <Field.FieldGroup>
+        <Field.Field>
+          <Field.FieldLabel for="maintenance-task-choice">
+            {m.maintenance_task_label()}
+          </Field.FieldLabel>
+          <Select.Root type="single" bind:value={taskChoice}>
+            <Select.Trigger id="maintenance-task-choice" class="w-full">
+              {taskChoice === 'new'
+                ? m.maintenance_task_add()
+                : (taskOptions.find((task) => task.id === taskChoice)?.name ??
+                  m.maintenance_task_none())}
+            </Select.Trigger>
+            <Select.Content>
+              <Select.Group>
+                <Select.Item value="none" label={m.maintenance_task_none()} />
+                {#each taskOptions as task (task.id)}
+                  <Select.Item value={task.id} label={task.name} />
+                {/each}
+                <Select.Item value="new" label={m.maintenance_task_add()} />
+              </Select.Group>
+            </Select.Content>
+          </Select.Root>
+        </Field.Field>
+        {#if taskChoice === 'new'}
+          <Field.Field data-invalid={taskNameError}>
+            <Field.FieldLabel for="maintenance-inline-task-name">
+              {m.maintenance_task_name()}
+            </Field.FieldLabel>
+            <TextInput
+              id="maintenance-inline-task-name"
+              maxlength={100}
+              bind:value={taskName}
+              aria-invalid={taskNameError}
+            />
+            {#if taskNameError}<Field.Error>{m.maintenance_task_invalid_name()}</Field.Error>{/if}
+          </Field.Field>
+          <Field.Field>
+            <Field.FieldLabel for="maintenance-inline-task-description">
+              {m.maintenance_task_description()}
+            </Field.FieldLabel>
+            <Textarea
+              id="maintenance-inline-task-description"
+              maxlength={500}
+              bind:value={taskDescription}
+            />
+          </Field.Field>
+        {/if}
+        {#if taskChoice !== 'none'}
+          <MaintenanceRecurrenceFields
+            bind:recurrence
+            disabled={recurrenceLocked}
+            invalid={recurrenceError}
+          />
+        {/if}
+      </Field.FieldGroup>
+    {:else if catalogueError}
+      <p class="text-muted-foreground text-sm" role="status">{m.maintenance_tasks_load_error()}</p>
     {/if}
     <Form.Field {form} name="attachment" class="w-full">
       <Form.Control>

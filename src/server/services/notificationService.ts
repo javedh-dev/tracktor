@@ -8,6 +8,7 @@ import { and, asc, desc, eq, getTableColumns, inArray, isNull, sql } from 'drizz
 import { db } from '#server/db';
 import * as schema from '#server/db/schema';
 import {
+  formatDate,
   formatExpiryMessage,
   formatReminderMessage,
   getDaysUntil,
@@ -17,14 +18,17 @@ import {
   type GeneratedNotification
 } from './notification-service.helper';
 import { AppError, Status } from '#server/exceptions/AppError';
-import { getAppConfigByKey } from './configService';
+import { getMaintenanceSchedules, type MaintenanceTransaction } from './maintenanceTaskService';
 
 type NotificationType = keyof typeof NOTIFICATION_TYPES;
 type NotificationSource = keyof typeof NOTIFICATION_SOURCES;
 type NotificationChannel = keyof typeof NOTIFICATION_CHANNELS;
 
-async function buildReminderNotifications(vehicleId: string): Promise<GeneratedNotification[]> {
-  const reminders = await db.query.reminderTable.findMany({
+async function buildReminderNotifications(
+  tx: MaintenanceTransaction,
+  vehicleId: string
+): Promise<GeneratedNotification[]> {
+  const reminders = await tx.query.reminderTable.findMany({
     where: (reminder, { and, eq }) =>
       and(eq(reminder.vehicleId, vehicleId), eq(reminder.isCompleted, false))
   });
@@ -46,8 +50,11 @@ async function buildReminderNotifications(vehicleId: string): Promise<GeneratedN
     });
 }
 
-async function buildComplianceNotifications(vehicleId: string): Promise<GeneratedNotification[]> {
-  const documents = await db.query.complianceDocumentTable.findMany({
+async function buildComplianceNotifications(
+  tx: MaintenanceTransaction,
+  vehicleId: string
+): Promise<GeneratedNotification[]> {
+  const documents = await tx.query.complianceDocumentTable.findMany({
     where: (doc, { eq }) => eq(doc.vehicleId, vehicleId)
   });
 
@@ -77,25 +84,64 @@ async function buildComplianceNotifications(vehicleId: string): Promise<Generate
     });
 }
 
-async function buildAvailableNotifications(vehicleId: string): Promise<GeneratedNotification[]> {
-  let complianceEnabled = true;
-  try {
-    const complianceConfig = await getAppConfigByKey('featureCompliance');
-    if (complianceConfig?.value) complianceEnabled = complianceConfig.value !== 'false';
-  } catch {
-    // key not in DB yet — default to enabled
-  }
+async function buildMaintenanceNotifications(
+  tx: MaintenanceTransaction,
+  vehicleId: string
+): Promise<GeneratedNotification[]> {
+  const schedules = await getMaintenanceSchedules(vehicleId, tx);
 
-  const [reminders, complianceDocuments] = await Promise.all([
-    buildReminderNotifications(vehicleId),
-    complianceEnabled ? buildComplianceNotifications(vehicleId) : Promise.resolve([])
-  ]);
+  return schedules
+    .filter((schedule) => schedule.shouldNotify)
+    .map((schedule) => {
+      const thresholds = [];
+      if (schedule.nextDate) thresholds.push(formatDate(schedule.nextDate, schedule.timezone));
+      if (schedule.nextOdometer !== null) {
+        thresholds.push(
+          new Intl.NumberFormat('en-US', {
+            style: 'unit',
+            unit: schedule.unitOfDistance === 'mile' ? 'mile' : 'kilometer'
+          }).format(schedule.nextOdometer)
+        );
+      }
 
-  return sortNotificationsByDueDate([...reminders, ...complianceDocuments]);
+      return {
+        vehicleId,
+        type: 'reminder',
+        channel: NOTIFICATION_TYPE_META.reminder.channel,
+        message: `Maintenance reminder: ${schedule.name} (Due: ${thresholds.join(' or ')})`,
+        source: 'system',
+        dueDate: schedule.nextOdometer === null ? schedule.nextDate : null,
+        notificationKey: `maintenance-task:${vehicleId}:${schedule.taskId}:${schedule.completionLogId}`
+      };
+    });
 }
 
-async function removeStaleNotifications(vehicleId: string, activeKeys: Set<string>): Promise<void> {
-  const existingNotifications = await db.query.notificationTable.findMany({
+async function buildAvailableNotifications(
+  tx: MaintenanceTransaction,
+  vehicleId: string
+): Promise<GeneratedNotification[]> {
+  const options = await tx
+    .select()
+    .from(schema.configTable)
+    .where(inArray(schema.configTable.key, ['featureCompliance', 'featureMaintenance']));
+  const enabled = (key: string) => options.find((option) => option.key === key)?.value !== 'false';
+
+  const reminders = await buildReminderNotifications(tx, vehicleId);
+  const compliance = enabled('featureCompliance')
+    ? await buildComplianceNotifications(tx, vehicleId)
+    : [];
+  const maintenance = enabled('featureMaintenance')
+    ? await buildMaintenanceNotifications(tx, vehicleId)
+    : [];
+  return sortNotificationsByDueDate([...reminders, ...compliance, ...maintenance]);
+}
+
+async function removeStaleNotifications(
+  tx: MaintenanceTransaction,
+  vehicleId: string,
+  activeKeys: Set<string>
+): Promise<void> {
+  const existingNotifications = await tx.query.notificationTable.findMany({
     where: (notification, { and, eq }) =>
       and(eq(notification.vehicleId, vehicleId), eq(notification.source, 'system'))
   });
@@ -111,41 +157,43 @@ async function removeStaleNotifications(vehicleId: string, activeKeys: Set<strin
     return;
   }
 
-  await db.delete(schema.notificationTable).where(inArray(schema.notificationTable.id, staleIds));
+  await tx.delete(schema.notificationTable).where(inArray(schema.notificationTable.id, staleIds));
 }
 
 export async function syncVehicleNotifications(vehicleId: string): Promise<void> {
-  const notifications = await buildAvailableNotifications(vehicleId);
-  const activeKeys = new Set(notifications.map((n) => n.notificationKey));
+  await db.transaction(async (tx) => {
+    const notifications = await buildAvailableNotifications(tx, vehicleId);
+    const activeKeys = new Set(notifications.map((n) => n.notificationKey));
 
-  if (notifications.length > 0) {
-    await db
-      .insert(schema.notificationTable)
-      .values(
-        notifications.map((n) => ({
-          vehicleId: n.vehicleId,
-          type: n.type,
-          channel: n.channel,
-          message: n.message,
-          source: n.source,
-          dueDate: n.dueDate,
-          notificationKey: n.notificationKey,
-          isRead: false,
-          clearedAt: null
-        }))
-      )
-      .onConflictDoUpdate({
-        target: schema.notificationTable.notificationKey,
-        set: {
-          type: sql.raw('excluded.type'),
-          channel: sql.raw('excluded.channel'),
-          message: sql.raw('excluded.message'),
-          dueDate: sql.raw('excluded.due_date')
-        }
-      });
-  }
+    if (notifications.length > 0) {
+      await tx
+        .insert(schema.notificationTable)
+        .values(
+          notifications.map((n) => ({
+            vehicleId: n.vehicleId,
+            type: n.type,
+            channel: n.channel,
+            message: n.message,
+            source: n.source,
+            dueDate: n.dueDate,
+            notificationKey: n.notificationKey,
+            isRead: false,
+            clearedAt: null
+          }))
+        )
+        .onConflictDoUpdate({
+          target: schema.notificationTable.notificationKey,
+          set: {
+            type: sql.raw('excluded.type'),
+            channel: sql.raw('excluded.channel'),
+            message: sql.raw('excluded.message'),
+            dueDate: sql.raw('excluded.due_date')
+          }
+        });
+    }
 
-  await removeStaleNotifications(vehicleId, activeKeys);
+    await removeStaleNotifications(tx, vehicleId, activeKeys);
+  });
 }
 
 export async function syncAllNotifications(): Promise<void> {

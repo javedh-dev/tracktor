@@ -1,6 +1,8 @@
 import { usersTable, sessionsTable } from './auth';
 import { configTable } from './config';
 import { fuelLogTable } from './fuel-log';
+import { maintenanceTaskTable } from './maintenance-task';
+import { maintenanceScheduleTable } from './maintenance-schedule';
 import { maintenanceLogTable } from './maintenance-logs';
 import { vehicleTable } from './vehicle';
 import { complianceDocumentTable } from './compliance';
@@ -14,6 +16,8 @@ export {
   configTable,
   fuelLogTable,
   maintenanceLogTable,
+  maintenanceTaskTable,
+  maintenanceScheduleTable,
   complianceDocumentTable,
   vehicleTable,
   reminderTable,
