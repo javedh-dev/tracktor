@@ -1,3 +1,5 @@
+import { requireLocalAuth } from './oidcClient';
+import { credentialsSchema, usernameSchema, passwordSchema } from '#lib/domain/auth';
 import bcrypt from 'bcrypt';
 import { AppError } from '../exceptions/AppError';
 import { Status } from '../exceptions/AppError';
@@ -20,31 +22,25 @@ async function hashPassword(password: string): Promise<string> {
 }
 
 export const createUser = async (username: string, password: string) => {
+  requireLocalAuth();
   if ((await getUsersCount()).hasUsers) {
     throw new AppError('Registration is closed after initial setup', Status.FORBIDDEN);
   }
-  const existingUser = await db.query.usersTable.findFirst({
-    where: (users, { eq }) => eq(users.username, username)
-  });
-
-  if (existingUser) {
-    throw new AppError('Username already exists', Status.BAD_REQUEST);
-  }
-
-  const passwordHash = await hashPassword(password);
+  const data = credentialsSchema.parse({ username, password });
+  const passwordHash = await hashPassword(data.password);
   const userId = crypto.randomUUID();
 
   // A single statement also closes the race between concurrent first-user requests.
   const result = await db.run(sql`
-    INSERT INTO ${schema.usersTable} (id, username, password_hash)
-    SELECT ${userId}, ${username}, ${passwordHash}
+    INSERT INTO ${schema.usersTable} (id, username, password_hash, role)
+    SELECT ${userId}, ${data.username}, ${passwordHash}, 'admin'
     WHERE NOT EXISTS (SELECT 1 FROM ${schema.usersTable})
   `);
   if (result.rowsAffected !== 1) {
     throw new AppError('Registration is closed after initial setup', Status.FORBIDDEN);
   }
 
-  return { userId, username };
+  return { userId, username: data.username };
 };
 
 export const createOrUpdateUser = async (username: string, password: string): Promise<void> => {
@@ -60,7 +56,8 @@ export const createOrUpdateUser = async (username: string, password: string): Pr
     await db.insert(schema.usersTable).values({
       id: userId,
       username: username,
-      passwordHash
+      passwordHash,
+      role: 'admin'
     });
   } else {
     await db
@@ -71,6 +68,7 @@ export const createOrUpdateUser = async (username: string, password: string): Pr
 };
 
 export const loginUser = async (username: string, password: string) => {
+  requireLocalAuth();
   const user = requireRecord(
     await db.query.usersTable.findFirst({
       where: (users, { eq }) => eq(users.username, username)
@@ -79,7 +77,7 @@ export const loginUser = async (username: string, password: string) => {
     Status.UNAUTHORIZED
   );
 
-  const match = await bcrypt.compare(password, user.passwordHash);
+  const match = user.isActive && (await bcrypt.compare(password, user.passwordHash));
   if (!match) {
     throw new AppError('Invalid username or password', Status.UNAUTHORIZED);
   }
@@ -91,7 +89,10 @@ export const loginUser = async (username: string, password: string) => {
     sessionToken,
     user: {
       id: user.id,
-      username: user.username
+      username: user.username,
+      role: user.role,
+      isActive: user.isActive,
+      hasLocalPassword: !!user.passwordHash
     }
   };
 };
@@ -137,11 +138,17 @@ export const updateUserProfile = async (
       throw new AppError('Username already exists', Status.BAD_REQUEST);
     }
 
-    updates.username = data.username;
+    updates.username = usernameSchema.parse(data.username);
   }
 
   // Handle password update
   if (data.newPassword) {
+    requireLocalAuth();
+    if (!user.passwordHash)
+      throw new AppError(
+        'This account has no local password. Use SSO or contact an administrator.',
+        Status.FORBIDDEN
+      );
     if (!data.currentPassword) {
       throw new AppError('Current password is required to change password', Status.BAD_REQUEST);
     }
@@ -151,7 +158,7 @@ export const updateUserProfile = async (
       throw new AppError('Current password is incorrect', Status.UNAUTHORIZED);
     }
 
-    updates.passwordHash = await hashPassword(data.newPassword);
+    updates.passwordHash = await hashPassword(passwordSchema.parse(data.newPassword));
   }
 
   if (Object.keys(updates).length === 0) {
@@ -160,5 +167,7 @@ export const updateUserProfile = async (
 
   await db.update(schema.usersTable).set(updates).where(eq(schema.usersTable.id, userId));
 
+  if (updates.passwordHash)
+    await db.delete(schema.sessionsTable).where(eq(schema.sessionsTable.userId, userId));
   return { id: user.id, username: updates.username || user.username };
 };
