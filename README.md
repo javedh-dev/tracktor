@@ -10,11 +10,10 @@
 <div align="center">
 
 ![GitHub License](https://img.shields.io/github/license/javedh-dev/tracktor?label=License)
-[![Demo Instance](https://img.shields.io/website?url=https://tracktor.bytedge.in&label=Demo&logo=rocket&logoColor=white)](https://tracktor.bytedge.in)
 [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/javedh-dev/tracktor/ci.yml?logo=githubactions&logoColor=white&label=Build)](https://github.com/javedh-dev/tracktor/actions/workflows/ci.yml)
 [![GitHub Tag](https://img.shields.io/github/v/tag/javedh-dev/tracktor?logo=docker&logoColor=white&label=Tag)](https://github.com/javedh-dev/tracktor/releases/latest)
 [![GitHub Sponsor](https://img.shields.io/github/sponsors/javedh-dev?label=Sponsor&logo=githubsponsors)](https://github.com/sponsors/javedh-dev)
-[![Managed Hosting](https://img.shields.io/badge/Managed%20hosting-Werkstatt-blue?logo=icloud&logoColor=white)](https://tracktor.werkstatt.site/?ref=tracktor)
+[![Try at Werkstatt](https://img.shields.io/badge/Try%20at-Werkstatt-2f5bd3?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMCAzMCc%2BPHJlY3QgeD0nMTEnIHk9JzExJyB3aWR0aD0nOCcgaGVpZ2h0PSc4JyByeD0nMS41JyBmaWxsPScjZmZmJyB0cmFuc2Zvcm09J3JvdGF0ZSg0NSAxNSAxNSknLz48L3N2Zz4%3D)](https://tracktor.werkstatt.site/?ref=tracktor)
 
 </div>
 
