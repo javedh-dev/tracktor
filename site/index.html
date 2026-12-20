@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tracktor: self-hosted vehicle tracker</title>
+    <meta
+      name="description"
+      content="Fuel logs, service history, insurance and pollution certs, and reminders for every vehicle you own. Free, open source and self-hosted."
+    />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <style>
+      :root {
+        --bg: #fff;
+        --fg: #18181b;
+        --muted: #52525b;
+        --line: #e4e4e7;
+        --card: #fafafa;
+        --accent: #dc2626;
+        --on-accent: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #09090b;
+          --fg: #fafafa;
+          --muted: #a1a1aa;
+          --line: #27272a;
+          --card: #18181b;
+          --accent: #ef4444;
+          --on-accent: #09090b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      a {
+        color: var(--accent);
+      }
+      .hero {
+        text-align: center;
+        padding: 64px 0 32px;
+      }
+      .hero img.logo {
+        width: 72px;
+        height: 72px;
+      }
+      h1 {
+        font-size: clamp(2rem, 6vw, 3.25rem);
+        line-height: 1.15;
+        margin: 16px 0 12px;
+      }
+      .hero p {
+        max-width: 600px;
+        margin: 0 auto 24px;
+        color: var(--muted);
+        font-size: 1.125rem;
+      }
+      .btn {
+        display: inline-block;
+        margin: 4px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        color: var(--fg);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin: 32px 0;
+      }
+      .dark-only {
+        display: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        .light-only {
+          display: none;
+        }
+        .dark-only {
+          display: block;
+        }
+      }
+      h2 {
+        margin: 48px 0 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+        padding: 0;
+        list-style: none;
+      }
+      .grid li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .grid b {
+        display: block;
+      }
+      .grid span {
+        color: var(--muted);
+      }
+      pre {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+        overflow-x: auto;
+        font-size: 0.875rem;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 64px;
+        padding: 24px 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <img class="logo" src="logo.svg" alt="" />
+        <h1>Track your vehicles. Host it yourself.</h1>
+        <p>
+          Fuel logs, service history, insurance and pollution certificates, and reminders, for every
+          vehicle you own. Free, open source, and you run it on your own server.
+        </p>
+        <a class="btn primary" href="#install">Install</a>
+        <a class="btn" href="https://tracktor.bytedge.in">Live demo</a>
+        <a class="btn" href="https://github.com/javedh-dev/tracktor">Source code</a>
+        <a class="btn" href="https://github.com/sponsors/javedh-dev">Sponsor</a>
+      </section>
+
+      <img
+        class="shot light-only"
+        src="dashboard-light.png"
+        alt="Tracktor garage with two vehicles, above mileage and cost charts"
+      />
+      <img
+        class="shot dark-only"
+        src="dashboard-dark.png"
+        alt="Tracktor garage with two vehicles, above mileage and cost charts"
+      />
+
+      <h2>What it does</h2>
+      <ul class="grid">
+        <li>
+          <b>Garage</b><span>Multiple vehicles, each with its own fuel type and history.</span>
+        </li>
+        <li>
+          <b>Fuel tracking</b
+          ><span
+            >Log fill-ups and see mileage trends over time. Fuel logs can be imported from
+            CSV.</span
+          >
+        </li>
+        <li><b>Maintenance</b><span>Service history per vehicle.</span></li>
+        <li><b>Insurance and PUCC</b><span>Keep renewal dates for both certificates.</span></li>
+        <li>
+          <b>Reminders</b><span>Be notified before something expires or a service is due.</span>
+        </li>
+        <li><b>Expenses and reports</b><span>See what your vehicles cost you.</span></li>
+        <li><b>Dashboard</b><span>A fleet-wide overview with rearrangeable widgets.</span></li>
+        <li>
+          <b>17 languages</b><span>Including Hindi, Arabic and Catalan. Feature toggles hide what you don't use.</span>
+        </li>
+      </ul>
+
+      <h2 id="install">Install</h2>
+      <p>Run it on a Raspberry Pi, a home server or a small VPS with Docker Compose:</p>
+      <pre><code>services:
+  app:
+    image: ghcr.io/javedh-dev/tracktor:latest
+    restart: always
+    ports:
+      - '3333:3000'
+    volumes:
+      - tracktor-data:/data
+volumes:
+  tracktor-data:</code></pre>
+      <p>
+        Then run <code>docker compose up -d</code> and open
+        <code>http://&lt;your-ip&gt;:3333</code>. See the
+        <a href="https://github.com/javedh-dev/tracktor/blob/main/docs/installation.md"
+          >installation guide</a
+        >
+        for Proxmox LXC, reverse proxies and every option.
+      </p>
+      <p>
+        Don't want to run a server?
+        <a href="https://tracktor.werkstatt.site/?ref=tracktor">Managed hosting on Werkstatt</a> is
+        available, and a share of the revenue supports Tracktor.
+      </p>
+
+      <h2>Documentation</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/javedh-dev/tracktor/blob/main/docs/installation.md"
+            >Installation</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/javedh-dev/tracktor/blob/main/docs/environment.md"
+            >Environment variables</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/javedh-dev/tracktor/blob/main/docs/authentication.md"
+            >Authentication</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/javedh-dev/tracktor/blob/main/docs/feature-toggles.md"
+            >Feature toggles</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/javedh-dev/tracktor/blob/main/docs/contributing.md"
+            >Contributing</a
+          >
+        </li>
+      </ul>
+    </main>
+    <footer>
+      Released under the MIT License. <a href="https://github.com/javedh-dev/tracktor">GitHub</a>
+    </footer>
+  </body>
+</html>
