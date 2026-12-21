@@ -275,7 +275,7 @@
       {#snippet skeleton()}
         <TableSkeleton containerId="maintenance-log-list-skeleton" />
       {/snippet}
-      <AppTable data={logs} {columns} getRowId={(l) => l.id} bind:selectedId>
+      <AppTable tableId="maintenance" data={logs} {columns} getRowId={(l) => l.id} bind:selectedId>
         {#snippet toolbar(table: Table<MaintenanceLog>)}
           <div class="mb-4 flex flex-row flex-wrap items-center justify-between gap-2">
             <Input

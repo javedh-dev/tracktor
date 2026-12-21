@@ -328,7 +328,13 @@
       {#snippet skeleton()}
         <TableSkeleton containerId="compliance-list-skeleton" />
       {/snippet}
-      <AppTable data={documents} {columns} getRowId={(d) => d.id} bind:selectedId>
+      <AppTable
+        tableId="compliance"
+        data={documents}
+        {columns}
+        getRowId={(d) => d.id}
+        bind:selectedId
+      >
         {#snippet toolbar(table: Table<Compliance>)}
           <div class="mb-4 flex flex-row flex-wrap items-center justify-between gap-2">
             <Input
