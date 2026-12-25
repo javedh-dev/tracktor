@@ -36,11 +36,7 @@ export const POST: RequestHandler = async (event) => {
     // Set session cookie
     if (result.sessionToken) {
       // 30 days; HTTPS is inferred from the trusted adapter URL or explicitly configured.
-      event.cookies.set(
-        'session',
-        result.sessionToken,
-        sessionCookieOptions(event.url, env.HTTP_MODE)
-      );
+      event.cookies.set('session', result.sessionToken, sessionCookieOptions(env.HTTP_MODE));
     }
 
     return jsonResponse(result);
@@ -93,7 +89,7 @@ export const DELETE: RequestHandler = async (event) => {
 
     // Clear session cookie with proper options
     // Expire immediately using the same cookie scope and security attributes as login.
-    event.cookies.set('session', '', sessionCookieOptions(event.url, env.HTTP_MODE, true));
+    event.cookies.set('session', '', sessionCookieOptions(env.HTTP_MODE, true));
 
     return jsonResponse(undefined, 'Logout successful');
   });
