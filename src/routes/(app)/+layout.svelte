@@ -34,7 +34,10 @@
 <Sidebar.SidebarProvider bind:open={sidebarOpen}>
   <AppSidebar appVersion={data.appVersion} />
   <Sidebar.SidebarInset>
-    <div id="app-topbar" class="bg-background flex flex-wrap items-center gap-2 border-y px-4 py-2">
+    <div
+      id="app-topbar"
+      class="bg-background sticky top-0 z-10 flex flex-wrap items-center gap-2 border-y px-4 py-2"
+    >
       <Sidebar.SidebarTrigger />
       {#if demoMode}
         <div
