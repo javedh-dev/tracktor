@@ -7,6 +7,8 @@ const DEFAULT_UPLOADS_DIR = './uploads';
 
 const CONTENT_TYPE_BY_EXTENSION: Record<string, string> = {
   '.gif': 'image/gif',
+  '.heic': 'image/heic',
+  '.heif': 'image/heif',
   '.jpeg': 'image/jpeg',
   '.jpg': 'image/jpeg',
   '.pdf': 'application/pdf',
