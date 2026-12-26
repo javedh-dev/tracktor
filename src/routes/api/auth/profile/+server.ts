@@ -1,11 +1,13 @@
 import type { RequestHandler } from './$types';
 import { error } from '@sveltejs/kit';
 import * as authService from '#server/services/authService';
+import { requestAccess } from '#server/services/access';
 import { jsonResponse, withRouteErrorHandling } from '#server/utils/route-handler';
 
 // PUT /api/auth/profile - Update current user's profile (username/password)
 export const PUT: RequestHandler = async (event) => {
   return withRouteErrorHandling('Profile PUT error:', async () => {
+    requestAccess(event);
     // Get current user from session
     const sessionToken = event.cookies.get('session');
     if (!sessionToken) {
@@ -39,6 +41,7 @@ export const PUT: RequestHandler = async (event) => {
       newPassword: body.newPassword
     });
 
+    if (body.newPassword) event.cookies.delete('session', { path: '/' });
     return jsonResponse(result);
   });
 };
