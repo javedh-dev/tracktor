@@ -33,3 +33,6 @@ project.inlang/cache/
 opencode.json
 .app/
 docs/planning
+
+# Copied in by the Site workflow
+site/tracktor-demo.gif
