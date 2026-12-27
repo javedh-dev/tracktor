@@ -10,11 +10,10 @@
 <div align="center">
 
 ![GitHub License](https://img.shields.io/github/license/javedh-dev/tracktor?label=License)
-[![Demo Instance](https://img.shields.io/website?url=https://tracktor.bytedge.in&label=Demo&logo=rocket&logoColor=white)](https://tracktor.bytedge.in)
 [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/javedh-dev/tracktor/ci.yml?logo=githubactions&logoColor=white&label=Build)](https://github.com/javedh-dev/tracktor/actions/workflows/ci.yml)
 [![GitHub Tag](https://img.shields.io/github/v/tag/javedh-dev/tracktor?logo=docker&logoColor=white&label=Tag)](https://github.com/javedh-dev/tracktor/releases/latest)
 [![GitHub Sponsor](https://img.shields.io/github/sponsors/javedh-dev?label=Sponsor&logo=githubsponsors)](https://github.com/sponsors/javedh-dev)
-[![Managed Hosting](https://img.shields.io/badge/Managed%20hosting-Werkstatt-blue?logo=icloud&logoColor=white)](https://tracktor.werkstatt.site/?ref=tracktor)
+[![Try at Werkstatt](https://img.shields.io/badge/Try%20at-Werkstatt-2f5bd3?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMCAzMCc%2BPHJlY3QgeD0nMTEnIHk9JzExJyB3aWR0aD0nOCcgaGVpZ2h0PSc4JyByeD0nMS41JyBmaWxsPScjZmZmJyB0cmFuc2Zvcm09J3JvdGF0ZSg0NSAxNSAxNSknLz48L3N2Zz4%3D)](https://tracktor.werkstatt.site/?ref=tracktor&utm_source=github&utm_medium=readme)
 
 </div>
 
@@ -22,7 +21,7 @@ If you own more than one vehicle, you know the drill: fuel receipts in a drawer,
 
 Run it on a Raspberry Pi, a home server, or a $5 VPS. Your data stays yours.
 
-> 🚀 **Don't want to self-host?** [Run Tracktor on managed hosting with Werkstatt](https://tracktor.werkstatt.site/?ref=tracktor), with no server of your own to maintain. A share of the revenue supports Tracktor.
+> 🚀 **Don't want to self-host?** [Run Tracktor on managed hosting with Werkstatt](https://tracktor.werkstatt.site/?ref=tracktor&utm_source=github&utm_medium=readme), with no server of your own to maintain. A share of the revenue supports Tracktor.
 
 <p align="center">
     <image alt="Dashboard" src="./docs/images/tracktor-demo.gif" width="90%" style="border-radius: 10px" />
@@ -72,9 +71,9 @@ For local development, Proxmox LXC setup, reverse proxies, and every configurati
 
 ## Managed hosting
 
-**Don't want to self-host?** Run Tracktor on managed hosting (a share of the revenue supports Tracktor):
+**Don't want to self-host?** Run Tracktor on Werkstatt and customize it with AI (a share of the revenue supports Tracktor):
 
-[![Deploy on Werkstatt](https://werkstatt.site/button.svg)](https://tracktor.werkstatt.site/?ref=tracktor)
+[![Make it yours on Werkstatt](https://werkstatt.site/assets/make-it-yours.svg)](https://tracktor.werkstatt.site/?ref=tracktor&utm_source=github&utm_medium=readme)
 
 ## Documentation
 
