@@ -12,7 +12,7 @@
     type Table as TanstackTable,
     type VisibilityState
   } from '@tanstack/table-core';
-  import type { Snippet } from 'svelte';
+  import { onMount, type Snippet } from 'svelte';
   import { applyUpdater, getColumnDisplayName, getVisiblePageItems } from '#helper/table.helper';
   import { createSvelteTable, FlexRender } from '#ui/data-table/index.js';
   import * as Table from '#ui/table/index.js';
@@ -30,9 +30,11 @@
   import Input from '#appui/input.svelte';
   import * as m from '#lib/paraglide/messages';
 
-  const PAGE_SIZE_OPTIONS = [5, 10, 15, 25, 50, 100];
+  const PAGE_SIZE_OPTIONS = ['5', '10', '15', '25', '50', '100'];
 
   type DataTableProps<TData, TValue> = {
+    /** Stable identifier used to remember the page size for this table. */
+    tableId: string;
     columns: ColumnDef<TData, TValue>[];
     data: TData[];
     /** Replaces the default search+columns row with a caller-supplied toolbar. */
@@ -44,6 +46,7 @@
   };
   let pageSize = $state('10');
   let {
+    tableId,
     columns,
     data,
     toolbar,
@@ -58,6 +61,30 @@
   let columnFilters = $state<ColumnFiltersState>([]);
   let rowSelection = $state<RowSelectionState>({});
   let columnVisibility = $state<VisibilityState>({});
+
+  const pageSizeStorageKey = $derived(`tracktor:table-page-size:${tableId}`);
+
+  onMount(() => {
+    try {
+      const savedPageSize = localStorage.getItem(pageSizeStorageKey);
+      if (savedPageSize !== null && PAGE_SIZE_OPTIONS.includes(savedPageSize)) {
+        pageSize = savedPageSize;
+      }
+    } catch {
+      // Storage may be blocked by the browser.
+    }
+  });
+
+  function changePageSize(value: string) {
+    if (!PAGE_SIZE_OPTIONS.includes(value)) return;
+    pageSize = value;
+
+    try {
+      localStorage.setItem(pageSizeStorageKey, value);
+    } catch {
+      // Keep the current selection even if storage is unavailable.
+    }
+  }
 
   const table = createSvelteTable({
     get data() {
@@ -236,11 +263,11 @@
       </div>
       <div class="flex flex-row items-center gap-4 text-sm">
         {m.common_rows_per_page()}
-        <Select.Root type="single" bind:value={pageSize}>
+        <Select.Root type="single" value={pageSize} onValueChange={changePageSize}>
           <Select.Trigger size="sm">{pageSize}</Select.Trigger>
           <Select.Content>
             {#each PAGE_SIZE_OPTIONS as rowsPerPage, index}
-              <Select.Item value={rowsPerPage.toString()} id={index.toString()}>
+              <Select.Item value={rowsPerPage} id={index.toString()}>
                 {rowsPerPage}
               </Select.Item>
             {/each}
