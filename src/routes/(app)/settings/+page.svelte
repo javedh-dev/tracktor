@@ -250,7 +250,7 @@
     <!-- Sidebar Navigation -->
     <aside class="w-full shrink-0 sm:w-64">
       <nav
-        class="bg-card sticky top-20 flex flex-row gap-2 overflow-x-auto rounded-xl border p-2 sm:top-6 sm:flex-col sm:gap-1 sm:overflow-visible"
+        class="bg-card sticky top-20 flex flex-row gap-2 overflow-x-auto rounded-xl border p-2 sm:flex-col sm:gap-1 sm:overflow-visible"
       >
         {#each sidebarItems as item (item.id)}
           {@const Icon = item.icon}
