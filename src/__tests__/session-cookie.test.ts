@@ -10,11 +10,10 @@ vi.mock('#server/config/logger', () => ({ default: { error: vi.fn() } }));
 import { POST, DELETE } from '../routes/api/auth/+server';
 
 it.each([
-  ['https://tracktor.example/api/auth', 'http', true],
-  ['http://localhost/api/auth', 'http', false],
-  ['http://localhost/api/auth', 'https', true]
-])('selects secure cookies for %s with mode %s', (url, mode, secure) => {
-  expect(sessionCookieOptions(new URL(url), mode)).toEqual({
+  ['http', false],
+  ['https', true]
+])('selects secure cookies for mode %s', (mode, secure) => {
+  expect(sessionCookieOptions(mode)).toEqual({
     path: '/',
     httpOnly: true,
     sameSite: 'lax',
@@ -25,7 +24,8 @@ it.each([
 
 it('applies the same policy on the actual login and logout routes', async () => {
   const cookies = { set: vi.fn(), get: vi.fn(() => undefined) };
-  const url = new URL('https://tracktor.example/api/auth');
+  // adapter-node's default URL for a plain-HTTP install (#305)
+  const url = new URL('https://192.168.1.10:3000/api/auth');
   await POST({
     url,
     cookies,
@@ -38,12 +38,18 @@ it('applies the same policy on the actual login and logout routes', async () => 
   expect(cookies.set).toHaveBeenLastCalledWith(
     'session',
     'test-token',
-    expect.objectContaining({ secure: true, httpOnly: true, maxAge: 2592000 })
+    expect.objectContaining({ secure: false, httpOnly: true, maxAge: 2592000 })
   );
   await DELETE({ url, cookies } as any);
   expect(cookies.set).toHaveBeenLastCalledWith(
     'session',
     '',
-    expect.objectContaining({ path: '/', secure: true, httpOnly: true, sameSite: 'lax', maxAge: 0 })
+    expect.objectContaining({
+      path: '/',
+      secure: false,
+      httpOnly: true,
+      sameSite: 'lax',
+      maxAge: 0
+    })
   );
 });
