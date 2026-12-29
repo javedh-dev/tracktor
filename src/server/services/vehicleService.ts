@@ -4,7 +4,7 @@ import { eq, sql } from 'drizzle-orm';
 import type { Vehicle, VehicleActivityEntry } from '#lib/domain/vehicle';
 import { performDelete } from '../utils/serviceUtils';
 import { requireRecord } from './service-response.helper';
-import { getMileageConverter } from './configService';
+import { getMileageConverter, getMileageStorageConverter } from './configService';
 import {
   computeAverageMileage,
   computeLatestOdometer,
@@ -12,27 +12,36 @@ import {
 } from '#lib/domain/fuel/mileage';
 
 type VehicleMutationPayload = Omit<Vehicle, 'id'>;
+type MileageConverter = (mileage: number | null, fuelType?: string | null) => number | null;
 
-function serializeVehiclePayload(vehicleData: VehicleMutationPayload) {
+async function serializeVehiclePayload(vehicleData: VehicleMutationPayload) {
   const { id: _, ...data } = vehicleData as VehicleMutationPayload & { id?: unknown };
+  const toStoredMileage = await getMileageStorageConverter();
   return {
     ...data,
+    expectedMileage: toStoredMileage(vehicleData.expectedMileage ?? null, vehicleData.fuelType),
     customFields: vehicleData.customFields ? JSON.stringify(vehicleData.customFields) : null
   };
 }
 
-function parseVehicleRecord<T extends { customFields: string | null }>(vehicle: T) {
+function parseVehicleRecord<
+  T extends { customFields: string | null; expectedMileage?: number | null; fuelType: string }
+>(vehicle: T, toDisplayMileage?: MileageConverter) {
+  const expectedMileage = vehicle.expectedMileage ?? null;
   return {
     ...vehicle,
+    expectedMileage: toDisplayMileage
+      ? toDisplayMileage(expectedMileage, vehicle.fuelType)
+      : expectedMileage,
     customFields: vehicle.customFields ? JSON.parse(vehicle.customFields) : null
   };
 }
 
 export const addVehicle = async (vehicleData: VehicleMutationPayload) => {
-  const processedData = serializeVehiclePayload(vehicleData);
+  const processedData = await serializeVehiclePayload(vehicleData);
   const [vehicle] = await db.insert(schema.vehicleTable).values(processedData).returning();
 
-  return parseVehicleRecord(vehicle);
+  return parseVehicleRecord(vehicle, await getMileageConverter());
 };
 
 export const getAllVehicles = async () => {
@@ -47,6 +56,7 @@ export const getAllVehicles = async () => {
           licensePlate: true,
           color: true,
           odometer: true,
+          expectedMileage: true,
           vin: true,
           image: true,
           fuelType: true,
@@ -110,7 +120,7 @@ export const getAllVehicles = async () => {
       vehicle.fuelType
     );
 
-    const parsedVehicle = parseVehicleRecord(vehicle);
+    const parsedVehicle = parseVehicleRecord(vehicle, toDisplayMileage);
 
     return {
       ...parsedVehicle,
@@ -153,13 +163,11 @@ export const getVehicleById = async (id: string) => {
     maxFuelOdometerRow?.odometer ?? null,
     maxMaintenanceOdometerRow?.odometer ?? null
   );
-  const overallMileage = (await getMileageConverter())(
-    computeAverageMileage(fuelLogs),
-    vehicle.fuelType
-  );
+  const toDisplayMileage = await getMileageConverter();
+  const overallMileage = toDisplayMileage(computeAverageMileage(fuelLogs), vehicle.fuelType);
 
   return {
-    ...parseVehicleRecord(vehicle),
+    ...parseVehicleRecord(vehicle, toDisplayMileage),
     currentOdometer: currentOdometer || vehicle.odometer || 0,
     overallMileage
   };
@@ -174,7 +182,7 @@ export const updateVehicle = async (id: string, vehicleData: VehicleMutationPayl
     `No vehicle found for id : ${id}`
   );
 
-  const processedData = serializeVehiclePayload(vehicleData);
+  const processedData = await serializeVehiclePayload(vehicleData);
 
   const [updatedVehicle] = await db
     .update(schema.vehicleTable)
@@ -182,7 +190,7 @@ export const updateVehicle = async (id: string, vehicleData: VehicleMutationPayl
     .where(eq(schema.vehicleTable.id, id))
     .returning();
 
-  return parseVehicleRecord(updatedVehicle);
+  return parseVehicleRecord(updatedVehicle, await getMileageConverter());
 };
 
 export const deleteVehicle = async (id: string) => {

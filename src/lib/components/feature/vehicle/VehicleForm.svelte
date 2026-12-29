@@ -1,5 +1,6 @@
 <script lang="ts">
   import { withBase } from '#lib/utils';
+  import { getMileageUnit } from '#lib/helper/format.helper';
   import { FileDropZone, AutocompleteInput } from '#lib/components/app';
   import CustomFieldsEditor from '#lib/components/app/CustomFieldsEditor.svelte';
   import {
@@ -314,6 +315,24 @@
         <Form.FieldErrors />
       </Form.Field>
     </div>
+    <Form.Field {form} name="expectedMileage" class="w-full">
+      <Form.Control>
+        {#snippet children({ props })}
+          <FormLabel description={m.vehicle_form_expected_mileage_desc()}>
+            {m.vehicle_form_expected_mileage_label({ unit: getMileageUnit($formData.fuelType) })}
+          </FormLabel>
+          <Input
+            {...props}
+            bind:value={$formData.expectedMileage}
+            icon={CircleGauge}
+            type="number"
+            min="0"
+            step="any"
+          />
+        {/snippet}
+      </Form.Control>
+      <Form.FieldErrors />
+    </Form.Field>
     <Form.Field {form} name="vin" class="w-full">
       <Form.Control>
         {#snippet children({ props })}

@@ -1,0 +1,1 @@
+ALTER TABLE `vehicles` ADD `expected_mileage` real;

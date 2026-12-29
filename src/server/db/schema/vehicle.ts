@@ -14,6 +14,7 @@ export const vehicleTable = table('vehicles', {
   vin: t.text(),
   color: t.text(),
   odometer: t.integer(),
+  expectedMileage: t.real(),
   image: t.text(),
   fuelType: t
     .text({

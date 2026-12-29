@@ -162,6 +162,13 @@
       "when": 1794105430907,
       "tag": "20261108023710_normalize-lpg-unit",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1798541688771,
+      "tag": "20261229105448_add_expected_mileage_to_vehicles",
+      "breakpoints": true
     }
   ]
 }

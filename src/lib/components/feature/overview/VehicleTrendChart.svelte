@@ -3,7 +3,8 @@
   import { scaleUtc } from 'd3-scale';
   import { curveCatmullRom } from 'd3-shape';
   import { cubicOut } from 'svelte/easing';
-  import { Area, AreaChart, LinearGradient, type AreaChartProps } from 'layerchart';
+  import { Area, AreaChart, LinearGradient, Rule, type AreaChartProps } from 'layerchart';
+  import { getMileageDomainWithExpected } from '#lib/domain/fuel/mileage';
   import type { Snippet } from 'svelte';
   import type { VehicleTrendSeries } from '#stores/chart.svelte';
   import ChartPoints from '#appui/ChartPoints.svelte';
@@ -21,6 +22,8 @@
     valueFormatter,
     loading = false,
     bare = false,
+    showExpected = false,
+    expectedLabel,
     filter
   }: {
     series: VehicleTrendSeries[];
@@ -31,6 +34,8 @@
     loading?: boolean;
     /** Render content only — surrounding card chrome is provided by the parent. */
     bare?: boolean;
+    showExpected?: boolean;
+    expectedLabel?: string;
     /** Rendered on the right of the header, alongside the legend/average badge. */
     filter?: Snippet;
   } = $props();
@@ -55,18 +60,32 @@
   const coloredSeries = $derived(
     series.map((s, i) => {
       const average = computeAverage(s);
+      const expected = typeof s.expectedMileage === 'number' ? s.expectedMileage : undefined;
+      const formattedExpected =
+        expected !== undefined && expectedLabel
+          ? `${expectedLabel} ${valueFormatter?.(expected, s) ?? expected.toFixed(2)}`
+          : undefined;
       return {
         ...s,
         color: s.color ?? PALETTE[i % PALETTE.length],
         average,
         formattedAverage:
-          average !== undefined ? (valueFormatter?.(average, s) ?? average.toFixed(2)) : undefined
+          average !== undefined ? (valueFormatter?.(average, s) ?? average.toFixed(2)) : undefined,
+        formattedExpected
       };
     })
   );
 
   const combinedData = $derived(series.flatMap((s) => s.data));
   const hasData = $derived(combinedData.length > 0);
+  const expectedDomain = $derived(
+    showExpected
+      ? getMileageDomainWithExpected(
+          combinedData.map((d) => d.y),
+          coloredSeries.map((s) => s.expectedMileage)
+        )
+      : undefined
+  );
 
   const chartProps = {
     xAxis: {
@@ -104,7 +123,13 @@
           items={coloredSeries.map((s) => ({
             color: s.color,
             label: s.label,
-            detail: s.formattedAverage !== undefined ? `Avg ${s.formattedAverage}` : undefined
+            detail:
+              [
+                s.formattedAverage !== undefined ? `Avg ${s.formattedAverage}` : undefined,
+                showExpected ? s.formattedExpected : undefined
+              ]
+                .filter(Boolean)
+                .join(' · ') || undefined
           }))}
         />
       {/if}
@@ -133,6 +158,7 @@
         x="x"
         y="y"
         xScale={scaleUtc()}
+        yDomain={expectedDomain}
         padding={{ left: 48, bottom: 24 }}
         series={coloredSeries.map((s) => ({
           key: s.vehicleId,
@@ -184,6 +210,16 @@
               {/snippet}
             </LinearGradient>
             <ChartPoints seriesKey={s.vehicleId} data={s.data} color={s.color} />
+            {#if showExpected && typeof s.expectedMileage === 'number'}
+              <Rule
+                seriesKey={s.vehicleId}
+                y={s.expectedMileage}
+                stroke={s.color}
+                style={`stroke: ${s.color}; stroke-width: 1.5px;`}
+                dashArray="6 4"
+                opacity={0.9}
+              />
+            {/if}
           {/each}
         {/snippet}
       </AreaChart>
