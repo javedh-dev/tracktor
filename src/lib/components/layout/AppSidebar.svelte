@@ -151,10 +151,10 @@
     </a>
   </Sidebar.Header>
 
-  <Sidebar.Content>
+  <Sidebar.Content class="overflow-x-hidden overflow-y-auto">
     {#each navGroups as group, i (group.label)}
       {#if i > 0}
-        <Sidebar.Separator />
+        <Sidebar.Separator class="data-[orientation=horizontal]:w-auto" />
       {/if}
       <Sidebar.Group>
         <Sidebar.GroupLabel>{group.label}</Sidebar.GroupLabel>
