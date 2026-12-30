@@ -3,6 +3,7 @@ import type { Transporter } from 'nodemailer';
 
 import type { EmailProviderConfig } from '#lib/domain/notification-provider';
 import logger from '#server/config/logger';
+import { assertAllowedHost, guardedLookup } from '#server/utils/outbound-guard';
 
 import { AppError, Status } from '../exceptions/AppError';
 import { getEnabledProvidersByType } from './notificationProviderService';
@@ -14,7 +15,13 @@ interface EmailOptions {
   providerId?: string;
 }
 
-const createTransporter = (config: EmailProviderConfig): Transporter => {
+const createTransporter = async (config: EmailProviderConfig): Promise<Transporter> => {
+  // shortcut: checked before nodemailer resolves again; pin the address if DNS rebinding matters.
+  assertAllowedHost(config.host);
+  await new Promise<void>((resolve, reject) =>
+    guardedLookup(config.host, {}, (error) => (error ? reject(error) : resolve()))
+  );
+
   return nodemailer.createTransport({
     host: config.host,
     port: config.port,
@@ -52,7 +59,7 @@ export const sendEmail = async (
   try {
     const provider = await resolveEmailProvider(emailOptions.providerId);
     const config = provider.config as EmailProviderConfig;
-    const transporter = createTransporter(config);
+    const transporter = await createTransporter(config);
 
     const info = await transporter.sendMail({
       from: config.fromName ? `"${config.fromName}" <${config.from}>` : config.from,
@@ -90,7 +97,7 @@ export const testEmailProvider = async (
   testEmail?: string
 ): Promise<{ success: boolean; error?: string }> => {
   try {
-    const transporter = createTransporter(config);
+    const transporter = await createTransporter(config);
 
     await transporter.verify();
 
