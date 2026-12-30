@@ -1,20 +1,13 @@
-<script lang="ts" generics="TData, TValue">
-  import {
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
-    type ColumnDef,
-    type ColumnFiltersState,
-    type PaginationState,
-    type RowSelectionState,
-    type SortingState,
-    type Table as TanstackTable,
-    type VisibilityState
-  } from '@tanstack/table-core';
+<script lang="ts" generics="TData extends RowData">
+  import { createTable, FlexRender, type RowData } from '@tanstack/svelte-table';
   import type { Snippet } from 'svelte';
-  import { applyUpdater, getColumnDisplayName, getVisiblePageItems } from '#helper/table.helper';
-  import { createSvelteTable, FlexRender } from '#ui/data-table/index.js';
+  import {
+    appTableFeatures,
+    getColumnDisplayName,
+    getVisiblePageItems,
+    type AppColumnDef,
+    type AppTableInstance
+  } from '#helper/table.helper';
   import * as Table from '#ui/table/index.js';
   import LabelWithIcon from '#appui/LabelWithIcon.svelte';
   import CircleSlash2 from '@lucide/svelte/icons/circle-slash-2';
@@ -32,69 +25,34 @@
 
   const PAGE_SIZE_OPTIONS = [5, 10, 15, 25, 50, 100];
 
-  type DataTableProps<TData, TValue> = {
-    columns: ColumnDef<TData, TValue>[];
+  type DataTableProps<TData extends RowData> = {
+    columns: AppColumnDef<TData>[];
     data: TData[];
     /** Replaces the default search+columns row with a caller-supplied toolbar. */
-    toolbar?: Snippet<[TanstackTable<TData>]>;
+    toolbar?: Snippet<[AppTableInstance<TData>]>;
     /** Enables click-to-select rows by returning a stable id per row (e.g. `(r) => r.id`). */
     getRowId?: (row: TData) => string | null | undefined;
     /** Id of the currently selected row; bind to render a details panel outside this component. */
     selectedId?: string | null | undefined;
   };
-  let pageSize = $state('10');
   let {
     columns,
     data,
     toolbar,
     getRowId,
     selectedId = $bindable<string | null | undefined>(null)
-  }: DataTableProps<TData, TValue> = $props();
-  let pagination = $derived<PaginationState>({
-    pageIndex: 0,
-    pageSize: Number(pageSize)
-  });
-  let sorting = $state<SortingState>([]);
-  let columnFilters = $state<ColumnFiltersState>([]);
-  let rowSelection = $state<RowSelectionState>({});
-  let columnVisibility = $state<VisibilityState>({});
-
-  const table = createSvelteTable({
+  }: DataTableProps<TData> = $props();
+  const table = createTable({
+    features: appTableFeatures,
     get data() {
       return data;
     },
     get columns() {
       return columns;
-    },
-    state: {
-      get pagination() {
-        return pagination;
-      },
-      get sorting() {
-        return sorting;
-      },
-      get columnVisibility() {
-        return columnVisibility;
-      },
-      get rowSelection() {
-        return rowSelection;
-      },
-      get columnFilters() {
-        return columnFilters;
-      }
-    },
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    onPaginationChange: (updater) => (pagination = applyUpdater(updater, pagination)),
-    onSortingChange: (updater) => (sorting = applyUpdater(updater, sorting)),
-    onColumnFiltersChange: (updater) => (columnFilters = applyUpdater(updater, columnFilters)),
-    onColumnVisibilityChange: (updater) =>
-      (columnVisibility = applyUpdater(updater, columnVisibility)),
-    onRowSelectionChange: (updater) => (rowSelection = applyUpdater(updater, rowSelection))
+    }
   });
 
+  const pageSize = $derived(String(table.atoms.pagination.get().pageSize));
   const visiblePages = $derived(getVisiblePageItems(table));
 </script>
 
@@ -152,10 +110,7 @@
               {#each headerGroup.headers as header (header.id)}
                 <Table.Head colspan={header.colSpan}>
                   {#if !header.isPlaceholder}
-                    <FlexRender
-                      content={header.column.columnDef.header}
-                      context={header.getContext()}
-                    />
+                    <FlexRender {header} />
                   {/if}
                 </Table.Head>
               {/each}
@@ -177,7 +132,7 @@
             >
               {#each row.getVisibleCells() as cell (cell.id)}
                 <Table.Cell>
-                  <FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
+                  <FlexRender {cell} />
                 </Table.Cell>
               {/each}
             </Table.Row>
@@ -213,7 +168,7 @@
               variant="outline"
               onclick={() => table.setPageIndex(pageItem)}
               class={`hover:bg-primary hover:text-background hidden cursor-pointer lg:inline-block ${
-                table.getState().pagination.pageIndex === pageItem
+                table.atoms.pagination.get().pageIndex === pageItem
                   ? 'bg-primary text-background'
                   : ''
               }`}
@@ -236,7 +191,11 @@
       </div>
       <div class="flex flex-row items-center gap-4 text-sm">
         {m.common_rows_per_page()}
-        <Select.Root type="single" bind:value={pageSize}>
+        <Select.Root
+          type="single"
+          value={pageSize}
+          onValueChange={(value) => table.setPageSize(Number(value))}
+        >
           <Select.Trigger size="sm">{pageSize}</Select.Trigger>
           <Select.Content>
             {#each PAGE_SIZE_OPTIONS as rowsPerPage, index}

@@ -9,6 +9,8 @@
   import { cn } from '#lib/utils';
   import { scale } from 'svelte/transition';
   import * as m from '#lib/paraglide/messages';
+  import { isPreviewableImage } from '#helper/image-preview.helper';
+  import { createImagePreview } from '#lib/hooks/image-preview.svelte';
 
   let {
     open = $bindable(false),
@@ -22,10 +24,10 @@
   let previewUrl = $derived(`${fileUrl}?preview=true`);
 
   let isPdf = $derived(fileName.toLowerCase().endsWith('.pdf'));
-  let isImage = $derived(
-    ['.jpg', '.jpeg', '.png', '.gif', '.webp'].some((ext) => fileName.toLowerCase().endsWith(ext))
-  );
-  let isViewable = $derived(isPdf || isImage);
+  const isImage = $derived(isPreviewableImage(fileName));
+  const imagePreview = createImagePreview(() => (open && isImage ? previewUrl : undefined));
+  const showImage = $derived(isImage && !imagePreview.failed);
+  let isViewable = $derived(isPdf || showImage);
 
   let loadedFile = $state('');
   let isLoading = $derived(open && isViewable && loadedFile !== fileName);
@@ -44,7 +46,7 @@
       'file-preview-content max-w-[95vw] min-w-xs gap-0 border-none bg-transparent p-0 shadow-none transition-[max-width,height] duration-300',
       isLoading
         ? 'h-[50vh] w-full'
-        : isImage
+        : showImage
           ? 'h-auto w-auto'
           : isPdf
             ? 'h-[90vh] w-full'
@@ -116,14 +118,16 @@
           </div>
         {/if}
 
-        {#if isImage}
-          <img
-            src={previewUrl}
-            alt={fileName}
-            in:scale={{ start: 0.95, duration: 300 }}
-            class={cn('block max-h-[85vh] max-w-full object-contain', isLoading && 'invisible')}
-            onload={() => (loadedFile = fileName)}
-          />
+        {#if showImage}
+          {#if imagePreview.src}
+            <img
+              src={imagePreview.src}
+              alt={fileName}
+              in:scale={{ start: 0.95, duration: 300 }}
+              class={cn('block max-h-[85vh] max-w-full object-contain', isLoading && 'invisible')}
+              onload={() => (loadedFile = fileName)}
+            />
+          {/if}
         {:else if isPdf}
           <iframe
             src={previewUrl}

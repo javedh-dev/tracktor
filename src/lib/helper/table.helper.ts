@@ -1,21 +1,45 @@
-import type { Column, Table, Updater } from '@tanstack/table-core';
+import {
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFns,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  type Column,
+  type ColumnDef,
+  type RowData,
+  type Table
+} from '@tanstack/svelte-table';
+
+export const appTableFeatures = tableFeatures({
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  filterFns,
+  sortFns
+});
+
+export type AppColumnDef<TData extends RowData> = ColumnDef<typeof appTableFeatures, TData>;
+export type AppTableInstance<TData extends RowData> = Table<typeof appTableFeatures, TData>;
 
 export type VisiblePageItem = number | 'ellipsis-start' | 'ellipsis-end';
 
-export function applyUpdater<T>(updater: Updater<T>, current: T): T {
-  if (typeof updater === 'function') {
-    return (updater as (old: T) => T)(current);
-  }
-
-  return updater;
-}
-
-export function getVisiblePageItems<TData>(
-  table: Table<TData>,
+export function getVisiblePageItems<TData extends RowData>(
+  table: AppTableInstance<TData>,
   maxVisiblePages = 7
 ): VisiblePageItem[] {
   const totalPages = table.getPageCount();
-  const currentPage = table.getState().pagination.pageIndex;
+  const currentPage = table.atoms.pagination.get().pageIndex;
 
   if (totalPages <= maxVisiblePages) {
     return Array.from({ length: totalPages }, (_, index) => index);
@@ -42,7 +66,9 @@ export function getVisiblePageItems<TData>(
   return pages;
 }
 
-export function getColumnDisplayName<TData>(column: Column<TData, unknown>): string {
+export function getColumnDisplayName<TData extends RowData>(
+  column: Column<typeof appTableFeatures, TData, unknown>
+): string {
   const headerContent = column.columnDef.header;
 
   if (typeof headerContent !== 'function') {

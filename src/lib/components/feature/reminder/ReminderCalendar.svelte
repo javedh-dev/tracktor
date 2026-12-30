@@ -99,7 +99,7 @@
               {#each month.weeks as weekDates (weekDates)}
                 <CalendarUI.GridRow class="contents">
                   {#each weekDates as date (date)}
-                    {@const events = eventsByDate.get(date.toString()) ?? []}
+                    {const events = $derived(eventsByDate.get(date.toString()) ?? [])}
                     <CalendarUI.Cell
                       {date}
                       month={month.value}

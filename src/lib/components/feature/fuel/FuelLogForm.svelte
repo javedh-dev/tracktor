@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { withBase } from '#lib/utils';
   import Checkbox from '#ui/checkbox/checkbox.svelte';
   import * as Form from '#ui/form/index.js';
@@ -27,6 +28,8 @@
   import { toast } from 'svelte-sonner';
   import { sheetStore } from '#stores/sheet.svelte';
   import { vehicleStore } from '#stores/vehicle.svelte';
+  import { dashboardStore } from '#stores/dashboard.svelte';
+  import { refreshAll } from '$app/navigation';
   import { page } from '$app/state';
   import { readVehicleScope } from '#lib/scope/vehicle-scope.svelte';
   import VehicleSelectField from '#feature/shared/VehicleSelectField.svelte';
@@ -80,7 +83,13 @@
           if (res.status == 'OK') {
             toast.success(data?.id ? fuel_toast_updated() : fuel_toast_saved());
             sf.attachment = undefined;
-            sheetStore.closeSheet(() => fuelLogStore.reloadFuelLogs());
+            sheetStore.closeSheet(() => {
+              fuelLogStore.reloadFuelLogs();
+              refreshAll();
+              if (page.route.id === '/(app)/dashboard' || page.route.id === '/(app)/reports') {
+                dashboardStore.fetchSummary();
+              }
+            });
           } else {
             toast.error(`${fuel_toast_error_prefix()}${res.error}`);
           }
@@ -197,7 +206,7 @@
   });
 </script>
 
-<form id="fuel-log-form" use:enhance onsubmit={(e) => e.preventDefault()}>
+<form id="fuel-log-form" {@attach fromAction(enhance)} onsubmit={(e) => e.preventDefault()}>
   <fieldset class="flex flex-col gap-4" disabled={sf.processing}>
     {#if !suppliedVehicleId}
       <VehicleSelectField {form} {formData} vehicles={vehicleStore.vehicles ?? []} />

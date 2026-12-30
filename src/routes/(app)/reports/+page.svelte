@@ -63,7 +63,7 @@
 
 <FeaturePageShell title={reports_page_title()} description={reports_page_description()}>
   {#snippet children(scope)}
-    {@const costs = scopedCosts(scope)}
+    {const costs = $derived(scopedCosts(scope))}
     <section class="space-y-4">
       <h2 class="text-lg font-semibold">{reports_section_costs()}</h2>
 

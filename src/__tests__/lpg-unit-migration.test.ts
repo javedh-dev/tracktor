@@ -16,10 +16,11 @@ describe('LPG unit migration (#247)', () => {
       try {
         const source = 'src/server/db/migrations';
         const journal = JSON.parse(await readFile(`${source}/meta/_journal.json`, 'utf8'));
-        const normalizeIndex = journal.entries.findIndex((entry: { tag: string }) =>
+        const migrationIndex = journal.entries.findIndex((entry: { tag: string }) =>
           entry.tag.endsWith('_normalize-lpg-unit')
         );
-        journal.entries = journal.entries.slice(0, normalizeIndex);
+        expect(migrationIndex).toBeGreaterThan(0);
+        journal.entries = journal.entries.slice(0, migrationIndex);
         await mkdir(join(folder, 'meta'));
         await writeFile(join(folder, 'meta/_journal.json'), JSON.stringify(journal));
         for (const entry of journal.entries) {

@@ -8,7 +8,11 @@
   } from '#helper/table-cell.helper';
   import { parseDate } from '#helper/format.helper';
   import { downloadCsv } from '#helper/csv-export.helper';
-  import { getColumnDisplayName } from '#helper/table.helper';
+  import {
+    getColumnDisplayName,
+    type AppColumnDef,
+    type AppTableInstance
+  } from '#helper/table.helper';
   import Banknote from '@lucide/svelte/icons/banknote';
   import Calendar1 from '@lucide/svelte/icons/calendar-1';
   import CircleGauge from '@lucide/svelte/icons/circle-gauge';
@@ -27,8 +31,7 @@
   import Button from '#ui/button/button.svelte';
   import Input from '#appui/input.svelte';
   import * as DropdownMenu from '#ui/dropdown-menu';
-  import type { ColumnDef, Table } from '@tanstack/table-core';
-  import { renderComponent, renderSnippet } from '#ui/data-table';
+  import { renderComponent, renderSnippet } from '@tanstack/svelte-table';
   import LabelWithIcon from '#appui/LabelWithIcon.svelte';
   import StoreResourceState from '#appui/StoreResourceState.svelte';
   import MaintenanceContextMenu from './MaintenanceContextMenu.svelte';
@@ -95,6 +98,9 @@
                 }
               ]
             : []),
+          ...(selectedLog.taskName
+            ? [{ label: m.maintenance_task_label(), value: selectedLog.taskName, icon: Wrench }]
+            : []),
           { label: m.col_date(), value: formatTableDate(selectedLog.date), icon: Calendar1 },
           {
             label: m.col_odometer(),
@@ -116,7 +122,7 @@
       : []
   );
 
-  const columns = $derived<ColumnDef<MaintenanceLog>[]>([
+  const columns = $derived<AppColumnDef<MaintenanceLog>[]>([
     ...(scope.isFleet
       ? [
           {
@@ -135,7 +141,7 @@
                 model: row.original.vehicleModel,
                 plate: row.original.vehiclePlate
               })
-          } satisfies ColumnDef<MaintenanceLog>
+          } satisfies AppColumnDef<MaintenanceLog>
         ]
       : []),
     {
@@ -232,7 +238,7 @@
     return v ? [`${v.make} ${v.model}`.trim(), v.licensePlate].filter(Boolean).join(' · ') : '';
   }
 
-  function exportCsv(table: Table<MaintenanceLog>) {
+  function exportCsv(table: AppTableInstance<MaintenanceLog>) {
     const header = [
       ...(scope.isFleet ? [m.col_vehicle()] : []),
       m.col_date(),
@@ -276,7 +282,7 @@
         <TableSkeleton containerId="maintenance-log-list-skeleton" />
       {/snippet}
       <AppTable data={logs} {columns} getRowId={(l) => l.id} bind:selectedId>
-        {#snippet toolbar(table: Table<MaintenanceLog>)}
+        {#snippet toolbar(table: AppTableInstance<MaintenanceLog>)}
           <div class="mb-4 flex flex-row flex-wrap items-center justify-between gap-2">
             <Input
               placeholder={m.common_search()}

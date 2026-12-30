@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "8527456e-34fa-439a-884a-9412883cba5d",
+  "id": "eeb8be30-3938-4e12-8008-e2567ff4d487",
   "prevId": "4ddf5859-9ccd-4f0f-a44c-28208d5e3a2b",
   "tables": {
     "sessions": {
@@ -427,6 +427,13 @@
           "notNull": true,
           "autoincrement": false
         },
+        "maintenance_task_id": {
+          "name": "maintenance_task_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "date": {
           "name": "date",
           "type": "text",
@@ -489,6 +496,11 @@
           "name": "idx_maintenance_logs_vehicle_id",
           "columns": ["vehicle_id"],
           "isUnique": false
+        },
+        "idx_maintenance_logs_task_id": {
+          "name": "idx_maintenance_logs_task_id",
+          "columns": ["maintenance_task_id"],
+          "isUnique": false
         }
       },
       "foreignKeys": {
@@ -500,8 +512,134 @@
           "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
+        },
+        "maintenance_logs_maintenance_task_id_maintenance_tasks_id_fk": {
+          "name": "maintenance_logs_maintenance_task_id_maintenance_tasks_id_fk",
+          "tableFrom": "maintenance_logs",
+          "tableTo": "maintenance_tasks",
+          "columnsFrom": ["maintenance_task_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "maintenance_schedules": {
+      "name": "maintenance_schedules",
+      "columns": {
+        "task_id": {
+          "name": "task_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "vehicle_id": {
+          "name": "vehicle_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "completion_log_id": {
+          "name": "completion_log_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "recurrence": {
+          "name": "recurrence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'{\"mode\":\"none\"}'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "maintenance_schedules_task_id_maintenance_tasks_id_fk": {
+          "name": "maintenance_schedules_task_id_maintenance_tasks_id_fk",
+          "tableFrom": "maintenance_schedules",
+          "tableTo": "maintenance_tasks",
+          "columnsFrom": ["task_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "maintenance_schedules_vehicle_id_vehicles_id_fk": {
+          "name": "maintenance_schedules_vehicle_id_vehicles_id_fk",
+          "tableFrom": "maintenance_schedules",
+          "tableTo": "vehicles",
+          "columnsFrom": ["vehicle_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "maintenance_schedules_completion_log_id_maintenance_logs_id_fk": {
+          "name": "maintenance_schedules_completion_log_id_maintenance_logs_id_fk",
+          "tableFrom": "maintenance_schedules",
+          "tableTo": "maintenance_logs",
+          "columnsFrom": ["completion_log_id"],
+          "columnsTo": ["id"],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "maintenance_schedules_vehicle_id_task_id_pk": {
+          "columns": ["vehicle_id", "task_id"],
+          "name": "maintenance_schedules_vehicle_id_task_id_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "maintenance_tasks": {
+      "name": "maintenance_tasks",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {}
@@ -631,7 +769,7 @@
           "name": "due_date",
           "type": "text",
           "primaryKey": false,
-          "notNull": true,
+          "notNull": false,
           "autoincrement": false
         },
         "is_read": {
@@ -859,13 +997,6 @@
         "odometer": {
           "name": "odometer",
           "type": "integer",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "expected_mileage": {
-          "name": "expected_mileage",
-          "type": "real",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false

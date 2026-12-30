@@ -377,8 +377,8 @@
 </FeaturePageShell>
 
 {#snippet reminderRow(reminder: Reminder, done: boolean)}
-  {@const typeStyle = TYPE_STYLES[reminder.type]}
-  {@const info = statusFor(reminder)}
+  {const typeStyle = $derived(TYPE_STYLES[reminder.type])}
+  {const info = $derived(statusFor(reminder))}
   <li class="rounded-xl border p-3 {done ? 'opacity-60' : ''}">
     <div class="flex items-start gap-3">
       <span

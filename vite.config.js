@@ -6,6 +6,20 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              // All locales' messages ship together and would exceed the 500 kB chunk warning.
+              codeSplitting: {
+                groups: [{ name: 'messages', test: /virtual:paraglide/, maxSize: 400_000 }]
+              }
+            }
+          }
+        }
+      }
+    },
     plugins: [
       tailwindcss(),
       sveltekit({

@@ -27,7 +27,7 @@ export interface Notification {
   type: keyof typeof NOTIFICATION_TYPES;
   message: string;
   source: keyof typeof NOTIFICATION_SOURCES;
-  dueDate: Date | string;
+  dueDate: Date | string | null;
   isRead: boolean;
   created_at: Date | string;
   updated_at: Date | string;
@@ -65,7 +65,7 @@ export const notificationSchema = z.object({
       ...Array<keyof typeof NOTIFICATION_SOURCES>
     ]
   ),
-  dueDate: z.string(),
+  dueDate: z.string().nullable(),
   isRead: z.boolean().default(false),
   created_at: z.string(),
   updated_at: z.string()

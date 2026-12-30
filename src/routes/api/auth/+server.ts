@@ -75,13 +75,16 @@ export const GET: RequestHandler = async (event) => {
 // DELETE /api/auth - Logout
 export const DELETE: RequestHandler = async (event) => {
   return withRouteErrorHandling('Auth DELETE error:', async () => {
-    const sessionToken = event.cookies.get('session');
+    // Revoke whichever credential the client sent; the auth middleware accepts both.
+    const tokens = [
+      event.request.headers.get('Authorization')?.replace('Bearer ', ''),
+      event.cookies.get('session')
+    ];
+    const { validateSessionToken } = await import('#server/utils/session');
 
-    if (sessionToken) {
-      // Get session ID from token for logout
-      const { validateSessionToken } = await import('#server/utils/session');
-      const { session } = await validateSessionToken(sessionToken);
-
+    for (const token of tokens) {
+      if (!token) continue;
+      const { session } = await validateSessionToken(token);
       if (session) {
         await authService.logoutUser(session.id);
       }

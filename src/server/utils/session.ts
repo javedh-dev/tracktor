@@ -2,7 +2,7 @@ import { encodeBase32LowerCaseNoPadding, encodeHexLowerCase } from '@oslojs/enco
 import { sha256 } from '@oslojs/crypto/sha2';
 import { db } from '../db/index';
 import { sessionsTable, usersTable } from '../db/schema/index';
-import { eq } from 'drizzle-orm';
+import { and, eq, ne } from 'drizzle-orm';
 
 export function generateSessionToken(): string {
   const bytes = new Uint8Array(20);
@@ -96,6 +96,13 @@ export async function validateSessionToken(token: string): Promise<SessionValida
 
 export async function invalidateSession(sessionId: string): Promise<void> {
   await db.delete(sessionsTable).where(eq(sessionsTable.id, sessionId));
+}
+
+export async function invalidateOtherSessions(userId: string, keepToken: string): Promise<void> {
+  const keepId = encodeHexLowerCase(sha256(new TextEncoder().encode(keepToken)));
+  await db
+    .delete(sessionsTable)
+    .where(and(eq(sessionsTable.userId, userId), ne(sessionsTable.id, keepId)));
 }
 
 export interface Session {

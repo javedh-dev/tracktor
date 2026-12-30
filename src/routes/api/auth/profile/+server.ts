@@ -33,11 +33,15 @@ export const PUT: RequestHandler = async (event) => {
       throw error(400, 'Password must be at least 6 characters long');
     }
 
-    const result = await authService.updateUserProfile(user.id, {
-      username: body.username,
-      currentPassword: body.currentPassword,
-      newPassword: body.newPassword
-    });
+    const result = await authService.updateUserProfile(
+      user.id,
+      {
+        username: body.username,
+        currentPassword: body.currentPassword,
+        newPassword: body.newPassword
+      },
+      sessionToken
+    );
 
     return jsonResponse(result);
   });

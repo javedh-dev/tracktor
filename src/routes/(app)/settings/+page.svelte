@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import SettingsSection from '#feature/settings/SettingsSection.svelte';
   import PageHeader from '#dashboard/PageHeader.svelte';
   import { configStore } from '#stores/config.svelte';
@@ -250,10 +251,10 @@
     <!-- Sidebar Navigation -->
     <aside class="w-full shrink-0 sm:w-64">
       <nav
-        class="bg-card sticky top-20 flex flex-row gap-2 overflow-x-auto rounded-xl border p-2 sm:top-6 sm:flex-col sm:gap-1 sm:overflow-visible"
+        class="bg-card sticky top-20 flex flex-row gap-2 overflow-x-auto rounded-xl border p-2 sm:flex-col sm:gap-1 sm:overflow-visible"
       >
         {#each sidebarItems as item (item.id)}
-          {@const Icon = item.icon}
+          {const Icon = $derived(item.icon)}
           <button
             type="button"
             onclick={() => scrollToSection(item.id)}
@@ -278,7 +279,7 @@
 
     <!-- Main Content Area -->
     <div id="settings-content" class="min-w-0 flex-1">
-      <form id="settings-form" use:enhance onsubmit={(e) => e.preventDefault()}>
+      <form id="settings-form" {@attach fromAction(enhance)} onsubmit={(e) => e.preventDefault()}>
         <div bind:this={contentEl} class="space-y-6">
           <SettingsSection
             id="personalization"
