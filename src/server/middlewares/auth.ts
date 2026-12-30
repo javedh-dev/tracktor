@@ -4,18 +4,24 @@ import { errorResponse } from './cors';
 import { AppError, Status } from '#server/exceptions/AppError';
 import { validateSession, getUsersCount } from '#server/services/authService';
 
-const BYPASS_PATHS = ['/api/auth', '/api/health', '/api/config/branding'];
+const PUBLIC_ROUTES = new Set([
+  '/api/auth',
+  '/api/auth/register',
+  '/api/health',
+  '/api/config/branding'
+]);
 
-function requiresAuth(pathname: string): boolean {
-  if (env.DISABLE_AUTH || !pathname.startsWith('/api')) {
+// Decide on the matched route: the raw URL can be encoded or locale-prefixed and still reach /api.
+function requiresAuth(routeId: string | null): boolean {
+  if (env.DISABLE_AUTH || !routeId?.startsWith('/api/')) {
     return false;
   }
 
-  return !BYPASS_PATHS.some((path) => pathname.startsWith(path));
+  return !PUBLIC_ROUTES.has(routeId);
 }
 
 export const handleAuth: Handle = async ({ event, resolve }) => {
-  if (!requiresAuth(event.url.pathname)) {
+  if (!requiresAuth(event.route.id)) {
     return resolve(event);
   }
 
