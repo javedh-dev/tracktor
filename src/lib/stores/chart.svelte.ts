@@ -49,6 +49,7 @@ export interface VehicleTrendSeries {
   data: DataPoint[];
   /** Server-computed average; when set it replaces the mean of the plotted points. */
   average?: number | null;
+  expectedMileage?: number | null;
 }
 
 type VehicleWithMileage = Vehicle & { overallMileage?: number | null };
@@ -79,6 +80,7 @@ const groupByVehicle = (
       label,
       fuelType: vehicle?.fuelType ?? 'petrol',
       color: vehicleTrendColor(vehicle?.color),
+      expectedMileage: vehicle?.expectedMileage,
       data: calculate(vehicleLogs)
     };
   });

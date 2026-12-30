@@ -136,6 +136,7 @@ export interface Vehicle {
   vin: string | null;
   color: string | null;
   odometer: number | null;
+  expectedMileage?: number | null;
   image?: string | null;
   fuelType: 'petrol' | 'diesel' | 'electric' | 'lpg' | 'cng';
   vehicleType:
@@ -295,6 +296,7 @@ export const vehicleSchema = z.object({
     .regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, 'Only hex color codes allowed.')
     .nullable(),
   odometer: z.number().nonnegative().nullable(),
+  expectedMileage: z.number().positive().nullable().optional(),
   image: z.string().nullable().optional(),
   fuelType: z.enum(['petrol', 'diesel', 'electric', 'lpg', 'cng']).default('petrol'),
   vehicleType: z

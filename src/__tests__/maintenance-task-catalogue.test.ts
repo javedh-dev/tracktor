@@ -72,15 +72,14 @@ beforeAll(async () => {
       await copyFile(join(migrations, `${tag}.sql`), join(previous, `${tag}.sql`));
     }
     await migrate(db, { migrationsFolder: previous });
-    const [first, second] = await db
-      .insert(vehicleTable)
-      .values([
-        { make: 'Volvo', model: '240', year: 1990 },
-        { make: 'Saab', model: '900', year: 1992 }
-      ])
-      .returning();
-    firstVehicle = first.id;
-    secondVehicle = second.id;
+    // Raw SQL: the current schema may have columns this older database lacks.
+    firstVehicle = crypto.randomUUID();
+    secondVehicle = crypto.randomUUID();
+    await db.run(
+      sql`insert into vehicles (id, make, model, year, created_at, updated_at)
+        values (${firstVehicle}, 'Volvo', '240', 1990, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+        (${secondVehicle}, 'Saab', '900', 1992, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)`
+    );
     legacyLogId = crypto.randomUUID();
     await db.run(
       sql`insert into maintenance_logs
