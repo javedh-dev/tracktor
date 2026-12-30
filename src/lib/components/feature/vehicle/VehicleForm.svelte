@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { withBase } from '#lib/utils';
   import { FileDropZone, AutocompleteInput } from '#lib/components/app';
   import CustomFieldsEditor from '#lib/components/app/CustomFieldsEditor.svelte';
@@ -110,7 +111,7 @@
 
 <form
   id="vehicle-form"
-  use:enhance
+  {@attach fromAction(enhance)}
   onsubmit={(e) => e.preventDefault()}
   encType="multipart/form-data"
   class="w-full"
@@ -231,7 +232,7 @@
       <Form.Field {form} name="vehicleType" class="w-full">
         <Form.Control>
           {#snippet children({ props })}
-            {@const VehicleTypeIcon = getVehicleTypeIcon($formData.vehicleType)}
+            {const VehicleTypeIcon = $derived(getVehicleTypeIcon($formData.vehicleType))}
             <FormLabel description={m.vehicle_form_vehicle_type_desc()} required>
               {m.vehicle_form_vehicle_type_label()}
             </FormLabel>
@@ -248,7 +249,7 @@
               </Select.Trigger>
               <Select.Content>
                 {#each Object.keys(VEHICLE_TYPES) as value}
-                  {@const ItemIcon = getVehicleTypeIcon(value)}
+                  {const ItemIcon = $derived(getVehicleTypeIcon(value))}
                   <Select.Item {value}>
                     <ItemIcon class="mr-2 h-4 w-4" />
                     {getVehicleTypeLabel(value, m)}

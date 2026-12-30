@@ -157,8 +157,8 @@
           Drag 'n' drop files here, or click to select files
         </span>
         {#if maxFiles || maxFileSize}
-          {@const currentMaxFiles = maxFiles}
-          {@const currentMaxFileSize = maxFileSize}
+          {const currentMaxFiles = $derived(maxFiles)}
+          {const currentMaxFileSize = $derived(maxFileSize)}
           <span class="text-muted-foreground/75 text-sm">
             {#if currentMaxFiles}
               <span>You can upload {currentMaxFiles} files</span>

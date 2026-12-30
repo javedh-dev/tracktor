@@ -4,7 +4,11 @@
   import Input from '#appui/input.svelte';
   import * as DropdownMenu from '#ui/dropdown-menu';
   import { endOfDay } from 'date-fns';
-  import { getColumnDisplayName } from '#helper/table.helper';
+  import {
+    getColumnDisplayName,
+    type AppColumnDef,
+    type AppTableInstance
+  } from '#helper/table.helper';
   import { formatTableDate, formatTableCurrency, formatTableText } from '#helper/table-cell.helper';
   import { parseDate } from '#helper/format.helper';
   import { downloadCsv } from '#helper/csv-export.helper';
@@ -23,8 +27,7 @@
   import Columns3 from '@lucide/svelte/icons/columns-3';
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import SearchIcon from '@lucide/svelte/icons/search';
-  import type { ColumnDef, Table } from '@tanstack/table-core';
-  import { renderComponent, renderSnippet } from '#ui/data-table';
+  import { renderComponent, renderSnippet } from '@tanstack/svelte-table';
   import LabelWithIcon from '#appui/LabelWithIcon.svelte';
   import StoreResourceState from '#appui/StoreResourceState.svelte';
   import TableSkeleton from '#appui/TableSkeleton.svelte';
@@ -175,7 +178,7 @@
 
   const daysLeft = (nextDue: Date) => Math.ceil((nextDue.getTime() - Date.now()) / 86_400_000);
 
-  const columns = $derived<ColumnDef<Compliance>[]>([
+  const columns = $derived<AppColumnDef<Compliance>[]>([
     ...(scope.isFleet
       ? [
           {
@@ -194,7 +197,7 @@
                 model: row.original.vehicleModel,
                 plate: row.original.vehiclePlate
               })
-          } satisfies ColumnDef<Compliance>
+          } satisfies AppColumnDef<Compliance>
         ]
       : []),
     {
@@ -279,7 +282,7 @@
     return v ? [`${v.make} ${v.model}`.trim(), v.licensePlate].filter(Boolean).join(' · ') : '';
   }
 
-  function exportCsv(table: Table<Compliance>) {
+  function exportCsv(table: AppTableInstance<Compliance>) {
     const header = [
       ...(scope.isFleet ? [m.col_vehicle()] : []),
       m.compliance_col_document(),
@@ -329,7 +332,7 @@
         <TableSkeleton containerId="compliance-list-skeleton" />
       {/snippet}
       <AppTable data={documents} {columns} getRowId={(d) => d.id} bind:selectedId>
-        {#snippet toolbar(table: Table<Compliance>)}
+        {#snippet toolbar(table: AppTableInstance<Compliance>)}
           <div class="mb-4 flex flex-row flex-wrap items-center justify-between gap-2">
             <Input
               placeholder={m.common_search()}
@@ -390,7 +393,7 @@
   </div>
 
   {#if selectedDoc}
-    {@const status = getComplianceStatus(selectedDoc)}
+    {const status = $derived(getComplianceStatus(selectedDoc))}
     <TableDetailPanel onClose={() => (selectedId = null)}>
       <div class="mb-3 flex items-center gap-2">
         <StatusPill {status} label={getStatusLabel(status)} />
@@ -412,8 +415,8 @@
 </div>
 
 {#snippet documentCell({ doc }: { doc: Compliance })}
-  {@const TypeIcon = getComplianceTypeIcon(doc.type)}
-  {@const style = TYPE_STYLES[doc.type] ?? TYPE_STYLES.other}
+  {const TypeIcon = $derived(getComplianceTypeIcon(doc.type))}
+  {const style = $derived(TYPE_STYLES[doc.type] ?? TYPE_STYLES.other)}
   <div class="flex items-center gap-3">
     <span
       class="flex size-9 shrink-0 items-center justify-center rounded-lg {style.bg} {style.text}"
@@ -432,7 +435,7 @@
 {/snippet}
 
 {#snippet nextDueCell({ doc }: { doc: Compliance })}
-  {@const nextDue = getComplianceNextDue(doc)}
+  {const nextDue = $derived(getComplianceNextDue(doc))}
   <div class="flex flex-row justify-start whitespace-nowrap">
     {#if nextDue}
       {formatTableDate(nextDue)}
@@ -451,9 +454,9 @@
 {/snippet}
 
 {#snippet daysLeftCell({ doc }: { doc: Compliance })}
-  {@const nextDue = getComplianceNextDue(doc)}
-  {@const status = getComplianceStatus(doc)}
-  {@const days = nextDue ? daysLeft(nextDue) : null}
+  {const nextDue = $derived(getComplianceNextDue(doc))}
+  {const status = $derived(getComplianceStatus(doc))}
+  {const days = $derived(nextDue ? daysLeft(nextDue) : null)}
   <div class="flex flex-row justify-center whitespace-nowrap {DAYS_LEFT_COLOR[status]}">
     {#if days != null}
       <Badge variant="outline">{days} {m.recurrence_interval_days()}</Badge>

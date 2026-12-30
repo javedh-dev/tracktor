@@ -126,7 +126,7 @@
                   {#each month.weeks as weekDates (weekDates)}
                     <CalendarUI.GridRow class="contents">
                       {#each weekDates as date (date)}
-                        {@const events = eventsByDate.get(date.toString()) ?? []}
+                        {const events = $derived(eventsByDate.get(date.toString()) ?? [])}
                         <CalendarUI.Cell
                           {date}
                           month={month.value}
@@ -164,7 +164,7 @@
       {:else}
         <ul class="space-y-1.5">
           {#each selectedEvents as event (event.id)}
-            {@const Icon = KIND_ICONS[event.kind]}
+            {const Icon = $derived(KIND_ICONS[event.kind])}
             <li class="flex items-center gap-2 text-sm">
               <span
                 class="flex size-6 shrink-0 items-center justify-center rounded-md {KIND_STYLES[

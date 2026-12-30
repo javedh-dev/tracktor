@@ -94,7 +94,7 @@
     onCommit={(items) => dashboardLayoutStore.commitLayout(items)}
   >
     {#snippet children(item)}
-      {@const def = WIDGET_REGISTRY[item.type]}
+      {const def = $derived(WIDGET_REGISTRY[item.type])}
       <WidgetCard
         layout={item}
         title={def.title}

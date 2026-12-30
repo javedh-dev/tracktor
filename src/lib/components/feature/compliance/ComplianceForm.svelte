@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { withBase } from '#lib/utils';
   import * as Form from '#ui/form/index.js';
   import * as Select from '#ui/select/index.js';
@@ -109,7 +110,7 @@
   });
 </script>
 
-<form id="compliance-form" use:enhance onsubmit={(e) => e.preventDefault()}>
+<form id="compliance-form" {@attach fromAction(enhance)} onsubmit={(e) => e.preventDefault()}>
   <fieldset class="flex flex-col gap-4" disabled={sf.processing}>
     {#if !suppliedVehicleId}
       <VehicleSelectField {form} {formData} vehicles={vehicleStore.vehicles ?? []} />
@@ -117,7 +118,7 @@
     <Form.Field {form} name="type" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
-          {@const TypeIcon = getComplianceTypeIcon($formData.type)}
+          {const TypeIcon = $derived(getComplianceTypeIcon($formData.type))}
           <FormLabel description={m.compliance_form_type_desc()} required>
             {m.compliance_form_type_label()}
           </FormLabel>
@@ -130,7 +131,7 @@
             </Select.Trigger>
             <Select.Content>
               {#each Object.keys(COMPLIANCE_TYPES) as value}
-                {@const ItemIcon = getComplianceTypeIcon(value)}
+                {const ItemIcon = $derived(getComplianceTypeIcon(value))}
                 <Select.Item {value}>
                   <ItemIcon class="mr-2 h-4 w-4" />
                   {getComplianceTypeLabel(value, m)}

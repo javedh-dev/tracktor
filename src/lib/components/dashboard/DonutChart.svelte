@@ -129,9 +129,9 @@
       <span class="text-muted-foreground text-sm">{donut_chart_no_data()}</span>
     </div>
   {:else if data.length === 1}
-    {@const size = ringSize}
-    {@const strokeWidth = size * 0.2}
-    {@const radius = (size - strokeWidth) / 2}
+    {const size = $derived(ringSize)}
+    {const strokeWidth = $derived(size * 0.2)}
+    {const radius = $derived((size - strokeWidth) / 2)}
     <!-- A pie chart with a single 100% slice has no adjacent slice to derive a
          color scale from, so the underlying chart lib's fill resolution falls
          back to an unstyled default. Draw the single-value ring directly. -->
