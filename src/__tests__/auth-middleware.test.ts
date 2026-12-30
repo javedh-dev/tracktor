@@ -30,3 +30,9 @@ it('leaves public routes and pages open', async () => {
   expect(await status('/api/auth', '/api/auth')).toBe(200);
   expect(await status('/login', '/(auth)/login')).toBe(200);
 });
+
+it('redirects anonymous requests for app pages, including their data', async () => {
+  await expect(
+    status('/garage/1/__data.json?x-sveltekit-invalidated=001', '/(app)/garage/[id]')
+  ).rejects.toMatchObject({ status: 307, location: '/login' });
+});
