@@ -10,7 +10,10 @@ import { resolve } from '$app/paths';
 
 const CACHE = `cache-${version}`;
 // manifest paths are relative to the base path
-const ASSETS: string[] = [...immutable, ...assets].map(({ path }) => `${resolve('/')}${path}`);
+const ASSETS: string[] = [...immutable, ...assets]
+  // Download the HEIF decoder only when a HEIC or HEIF preview is requested.
+  .filter(({ path }) => !/\/assets\/heic-to[.-]/.test(path))
+  .map(({ path }) => `${resolve('/')}${path}`);
 
 // Install service worker
 self.addEventListener('install', (event: any) => {

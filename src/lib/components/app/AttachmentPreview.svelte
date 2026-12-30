@@ -5,15 +5,16 @@
   import Download from '@lucide/svelte/icons/download';
   import ExternalLink from '@lucide/svelte/icons/external-link';
   import * as m from '#lib/paraglide/messages';
+  import { isPreviewableImage } from '#helper/image-preview.helper';
+  import { createImagePreview } from '#lib/hooks/image-preview.svelte';
 
   let { fileName }: { fileName: string } = $props();
 
   const fileUrl = $derived(withBase(`/api/files/${fileName}`));
   const previewUrl = $derived(`${fileUrl}?preview=true`);
   const isPdf = $derived(fileName.toLowerCase().endsWith('.pdf'));
-  const isImage = $derived(
-    ['.jpg', '.jpeg', '.png', '.gif', '.webp'].some((ext) => fileName.toLowerCase().endsWith(ext))
-  );
+  const isImage = $derived(isPreviewableImage(fileName));
+  const imagePreview = createImagePreview(() => (isImage ? previewUrl : undefined));
 
   let loaded = $state(false);
   $effect(() => {
@@ -23,17 +24,19 @@
 </script>
 
 <div id="attachment-preview" class="overflow-hidden rounded-lg border">
-  {#if isImage}
+  {#if isImage && !imagePreview.failed}
     <div class="bg-muted/40 relative">
       {#if !loaded}
         <Skeleton class="h-48 w-full rounded-none" />
       {/if}
-      <img
-        src={previewUrl}
-        alt={fileName}
-        class={cn('max-h-64 w-full object-contain', !loaded && 'absolute inset-0 opacity-0')}
-        onload={() => (loaded = true)}
-      />
+      {#if imagePreview.src}
+        <img
+          src={imagePreview.src}
+          alt={fileName}
+          class={cn('max-h-64 w-full object-contain', !loaded && 'absolute inset-0 opacity-0')}
+          onload={() => (loaded = true)}
+        />
+      {/if}
     </div>
   {:else if isPdf}
     <div class="relative">

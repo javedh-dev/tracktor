@@ -16,6 +16,12 @@
   import * as m from '#lib/paraglide/messages';
 
   import AttachmentLink from '#lib/components/app/AttachmentLink.svelte';
+  import {
+    HEIF_EXTENSIONS,
+    isHeifFilename,
+    isPreviewableImage
+  } from '#helper/image-preview.helper';
+  import { createImagePreview } from '#lib/hooks/image-preview.svelte';
 
   interface Props {
     id?: string;
@@ -54,8 +60,6 @@
   const labelId = $derived(`${inputId}-label`);
 
   let uploading = $state(false);
-  let previewSrc = $state<string>();
-  let fileType = $state<'image' | 'pdf' | 'unknown'>('unknown');
 
   // Use existingImageUrl for backward compatibility with ImageDropZone
   const effectiveExistingUrl = $derived(existingImageUrl || existingFileUrl);
@@ -68,35 +72,21 @@
           : m.dropzone_placeholder_default())
   );
 
-  $effect(() => {
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        previewSrc = e.target?.result as string;
-        fileType = getFileType(file!);
-      };
-      reader.readAsDataURL(file);
-    } else if (effectiveExistingUrl && !removeExisting) {
-      previewSrc = effectiveExistingUrl;
-      fileType = getFileTypeFromUrl(effectiveExistingUrl);
-    } else {
-      previewSrc = undefined;
-      fileType = 'unknown';
-    }
+  const acceptedTypes = $derived.by(() => {
+    const types = accept
+      .toLowerCase()
+      .split(',')
+      .map((type) => type.trim());
+    return types.includes('image/*') ? [...new Set([...types, ...HEIF_EXTENSIONS])] : types;
   });
 
-  const getFileType = (file: File): 'image' | 'pdf' | 'unknown' => {
-    if (file.type.startsWith('image/')) return 'image';
-    if (file.type === 'application/pdf') return 'pdf';
-    return 'unknown';
-  };
-
-  const getFileTypeFromUrl = (url: string): 'image' | 'pdf' | 'unknown' => {
-    const extension = url.split('.').pop()?.toLowerCase();
-    if (['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(extension || '')) return 'image';
-    if (extension === 'pdf') return 'pdf';
-    return 'unknown';
-  };
+  const imagePreview = createImagePreview(() => {
+    if (!showPreview) return;
+    if (file) return file.type.startsWith('image/') || isHeifFilename(file.name) ? file : undefined;
+    if (!removeExisting && effectiveExistingUrl && isPreviewableImage(effectiveExistingUrl)) {
+      return effectiveExistingUrl;
+    }
+  });
 
   const drop = async (
     e: DragEvent & {
@@ -142,7 +132,6 @@
     }
 
     // Parse accept attribute
-    const acceptedTypes = accept.split(',').map((type) => type.trim());
     const fileType = file.type.toLowerCase();
     const fileName = file.name.toLowerCase();
 
@@ -177,7 +166,6 @@
 
     if (shouldAcceptFile(uploadFile)) {
       // Clear existing preview immediately to prevent flash
-      previewSrc = undefined;
       file = uploadFile;
       // Reset remove existing flag when new file is uploaded
       if (removeExisting !== undefined) {
@@ -190,14 +178,12 @@
   };
 
   const removeFile = () => {
+    // Clear preview immediately
     file = undefined;
-    fileType = 'unknown';
     // If there's an existing file, mark it for removal
     if (effectiveExistingUrl && removeExisting !== undefined) {
       removeExisting = true;
     }
-    // Clear preview immediately
-    previewSrc = undefined;
     onFileSelect?.(undefined);
   };
 
@@ -217,9 +203,7 @@
   );
 
   // Determine if we should show file content
-  const shouldShowFile = $derived(
-    (file && previewSrc) || (effectiveExistingUrl && !removeExisting && previewSrc)
-  );
+  const shouldShowFile = $derived(file || (effectiveExistingUrl && !removeExisting));
 
   const canUploadFiles = $derived(!disabled && !uploading);
 </script>
@@ -227,13 +211,13 @@
 <div id="file-drop-zone-container" class="w-full min-w-0">
   {#if shouldShowFile}
     <!-- File is selected - show based on file type -->
-    {#if fileType === 'image' && previewSrc && showPreview}
+    {#if imagePreview.src}
       <!-- Always show image preview for images -->
       <div
         id="file-preview-image"
         class="file-preview border-border relative h-48 w-full overflow-hidden rounded-lg border-2 border-dashed"
       >
-        <img src={previewSrc} alt="Uploaded" class="h-full w-full object-cover" />
+        <img src={imagePreview.src} alt="Uploaded" class="h-full w-full object-cover" />
         <button
           type="button"
           id="file-preview-remove-btn"
@@ -353,7 +337,7 @@
         {...rest}
         disabled={!canUploadFiles}
         id={inputId}
-        {accept}
+        accept={acceptedTypes.join(',')}
         multiple={false}
         type="file"
         onchange={change}
