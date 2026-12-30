@@ -54,7 +54,7 @@
     </div>
 
     {#if nextReminder}
-      {@const days = daysUntil(nextReminder.dueDate)}
+      {const days = $derived(daysUntil(nextReminder.dueDate))}
       <StatusPill
         status={days < 0 ? 'expired' : days <= 7 ? 'expiring_soon' : 'valid'}
         label={days < 0 ? m.reminder_status_overdue() : days === 0 ? 'Today' : `in ${days}d`}
@@ -114,7 +114,7 @@
               <div class="flex items-center justify-between gap-2">
                 <p class="text-sm font-semibold tabular-nums">{formatDate(entry.date)}</p>
                 {#if entry.kind === 'upcoming'}
-                  {@const days = daysUntil(entry.reminder.dueDate)}
+                  {const days = $derived(daysUntil(entry.reminder.dueDate))}
                   <StatusPill
                     status={days < 0 ? 'expired' : days <= 7 ? 'expiring_soon' : 'valid'}
                     label={days < 0

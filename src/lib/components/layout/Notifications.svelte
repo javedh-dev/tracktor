@@ -166,8 +166,8 @@
       <div id="notifications-list-container" class="max-h-80 space-y-3 overflow-auto px-1 py-2">
         <ul id="notifications-api-list" class="space-y-2">
           {#each notificationStore.apiNotifications as notification (notification.id)}
-            {@const notifStyle = notificationTypeStyles[notification.type]}
-            {@const NotifIcon = notifStyle.icon}
+            {const notifStyle = $derived(notificationTypeStyles[notification.type])}
+            {const NotifIcon = $derived(notifStyle.icon)}
             <li id="notification-api-{notification.id}" class="relative">
               <button
                 type="button"

@@ -15,7 +15,11 @@
     formatTableMileage,
     formatTableText
   } from '#helper/table-cell.helper';
-  import { getColumnDisplayName } from '#helper/table.helper';
+  import {
+    getColumnDisplayName,
+    type AppColumnDef,
+    type AppTableInstance
+  } from '#helper/table.helper';
   import FuelLogContextMenu from './FuelLogContextMenu.svelte';
   import Banknote from '@lucide/svelte/icons/banknote';
   import Rabbit from '@lucide/svelte/icons/rabbit';
@@ -34,8 +38,7 @@
   import Columns3 from '@lucide/svelte/icons/columns-3';
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import SearchIcon from '@lucide/svelte/icons/search';
-  import type { ColumnDef, Table } from '@tanstack/table-core';
-  import { renderComponent, renderSnippet } from '#ui/data-table';
+  import { renderComponent, renderSnippet } from '@tanstack/svelte-table';
   import LabelWithIcon from '#appui/LabelWithIcon.svelte';
   import StoreResourceState from '#appui/StoreResourceState.svelte';
   import TableSkeleton from '#appui/TableSkeleton.svelte';
@@ -170,7 +173,7 @@
 
   let lastScopeKey: string | undefined;
 
-  const columns = $derived<ColumnDef<FuelLog>[]>([
+  const columns = $derived<AppColumnDef<FuelLog>[]>([
     ...(scope.isFleet
       ? [
           {
@@ -189,7 +192,7 @@
                 model: row.original.vehicleModel,
                 plate: row.original.vehiclePlate
               })
-          } satisfies ColumnDef<FuelLog>
+          } satisfies AppColumnDef<FuelLog>
         ]
       : []),
     {
@@ -337,7 +340,7 @@
     return v ? [`${v.make} ${v.model}`.trim(), v.licensePlate].filter(Boolean).join(' · ') : '';
   }
 
-  function exportCsv(table: Table<FuelLog>) {
+  function exportCsv(table: AppTableInstance<FuelLog>) {
     const header = [
       ...(scope.isFleet ? [col_vehicle()] : []),
       col_date(),
@@ -388,7 +391,7 @@
         <TableSkeleton containerId="fuel-log-list-skeleton" />
       {/snippet}
       <AppTable data={logs} {columns} getRowId={(l) => l.id} bind:selectedId>
-        {#snippet toolbar(table: Table<FuelLog>)}
+        {#snippet toolbar(table: AppTableInstance<FuelLog>)}
           <div class="mb-4 flex flex-row flex-wrap items-center justify-between gap-2">
             <Input
               placeholder={m.common_search()}

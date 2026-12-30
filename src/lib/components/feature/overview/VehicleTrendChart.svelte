@@ -146,11 +146,12 @@
         {#snippet tooltip()}
           <Chart.Tooltip labelFormatter={xFormatter} indicator="line">
             {#snippet formatter({ value, name })}
-              {@const matched = coloredSeries.find((s) => s.label === name)}
-              {@const formattedValue =
+              {const matched = $derived(coloredSeries.find((s) => s.label === name))}
+              {const formattedValue = $derived(
                 typeof value === 'number'
                   ? ((matched ? valueFormatter?.(value, matched) : undefined) ?? value.toFixed(2))
-                  : value}
+                  : value
+              )}
               <span class="text-muted-foreground">{name}</span>
               <span class="font-mono font-medium tabular-nums">{formattedValue}</span>
             {/snippet}

@@ -91,8 +91,8 @@
   {:else}
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
       {#each entries as entry (entry.id)}
-        {@const style = KIND_STYLES[entry.kind]}
-        {@const sub = subtitle(entry)}
+        {const style = $derived(KIND_STYLES[entry.kind])}
+        {const sub = $derived(subtitle(entry))}
         <button
           type="button"
           class="bg-muted/40 hover:bg-muted/70 flex items-center gap-3 rounded-lg border p-3 text-left transition-colors"

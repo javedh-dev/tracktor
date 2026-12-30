@@ -143,8 +143,9 @@
         {#snippet tooltip()}
           <Chart.Tooltip labelFormatter={xFormatter} indicator="line">
             {#snippet formatter({ value, name })}
-              {@const formattedValue =
-                typeof value === 'number' ? (valueFormatter?.(value) ?? value.toFixed(2)) : value}
+              {const formattedValue = $derived(
+                typeof value === 'number' ? (valueFormatter?.(value) ?? value.toFixed(2)) : value
+              )}
               <span class="text-muted-foreground">{name}</span>
               <span class="font-mono font-medium tabular-nums">{formattedValue}</span>
             {/snippet}

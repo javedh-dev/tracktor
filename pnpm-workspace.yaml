@@ -10,7 +10,7 @@ minimumReleaseAgeExclude:
   - tailwind-variants@3.3.0
   - svelte-dnd-action@0.9.78
   - '@inlang/paraglide-js@2.23.2'
-  - '@lucide/svelte@1.30.0 || 1.89.0'
+  - '@lucide/svelte@1.30.0 || 1.89.0 || 1.96.0'
   - '@sveltejs/load-config@0.2.2'
   - nodemailer@9.0.5
   - svelte-check@4.7.5
@@ -28,6 +28,8 @@ minimumReleaseAgeExclude:
   - '@typescript-eslint/visitor-keys@8.75.0'
   - eslint-config-prettier@10.2.0
   - vite@8.4.2
+  - bits-ui@2.24.5
+  - svelte@5.64.0
 overrides:
   'esbuild@<0.28.1': '>=0.28.1'
   'yaml@<1.10.3': '>=1.10.3'

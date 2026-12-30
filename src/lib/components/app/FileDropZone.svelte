@@ -250,7 +250,7 @@
         class="border-border bg-muted/25 grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 rounded-lg border p-4"
       >
         {#if file}
-          {@const Icon = getFileIcon(file.name)}
+          {const Icon = $derived(getFileIcon(file.name))}
           <Icon id="file-icon" class="text-muted-foreground h-8 w-8" />
           <div id="file-info" class="min-w-0">
             <p id="file-name" class="truncate text-sm font-medium" title={file.name}>
@@ -259,7 +259,7 @@
             <p id="file-size" class="text-muted-foreground text-xs">{displaySize(file.size)}</p>
           </div>
         {:else if effectiveExistingUrl && !removeExisting}
-          {@const Icon = getFileIcon(effectiveExistingUrl)}
+          {const Icon = $derived(getFileIcon(effectiveExistingUrl))}
           <Icon id="existing-file-icon" class="text-muted-foreground h-8 w-8" />
           <div id="existing-file-info" class="min-w-0">
             <AttachmentLink fileName={displayFileName || ''}>

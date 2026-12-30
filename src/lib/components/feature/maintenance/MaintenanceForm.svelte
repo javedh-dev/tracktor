@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { withBase } from '#lib/utils';
   import * as Form from '#ui/form/index.js';
   import FormLabel from '#appui/FormLabel.svelte';
@@ -82,7 +83,7 @@
   });
 </script>
 
-<form id="maintenance-form" use:enhance onsubmit={(e) => e.preventDefault()}>
+<form id="maintenance-form" {@attach fromAction(enhance)} onsubmit={(e) => e.preventDefault()}>
   <fieldset class="flex flex-col gap-4" disabled={sf.processing}>
     {#if !suppliedVehicleId}
       <VehicleSelectField {form} {formData} vehicles={vehicleStore.vehicles ?? []} />
