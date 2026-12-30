@@ -29,6 +29,8 @@ const settingsConfigSchema = z.object({
   notificationProcessingSchedule: z.string().default('0 9 * * *')
 });
 
+export const SETTINGS_KEYS: string[] = Object.keys(settingsConfigSchema.shape);
+
 export type SettingsConfig = z.infer<typeof settingsConfigSchema>;
 
 export function createSettingsConfigSchema(
