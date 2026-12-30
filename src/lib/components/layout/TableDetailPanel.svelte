@@ -9,7 +9,7 @@
 
 <aside
   id="app-table-detail-panel"
-  class="bg-card w-full min-w-0 rounded-2xl border p-4 lg:sticky lg:top-4"
+  class="bg-card w-full min-w-0 rounded-2xl border p-4 lg:sticky lg:top-20"
 >
   <div class="mb-3 flex items-center justify-between">
     <h3 class="text-sm font-semibold">{m.common_details()}</h3>
