@@ -9,6 +9,7 @@ import {
   createSession,
   validateSessionToken,
   invalidateSession,
+  invalidateOtherSessions,
   type User
 } from '../utils/session';
 import { requireRecord } from './service-response.helper';
@@ -116,7 +117,8 @@ export const getUsersCount = async () => {
 
 export const updateUserProfile = async (
   userId: string,
-  data: { username?: string; currentPassword?: string; newPassword?: string }
+  data: { username?: string; currentPassword?: string; newPassword?: string },
+  currentToken: string
 ) => {
   const user = requireRecord(
     await db.query.usersTable.findFirst({
@@ -159,6 +161,9 @@ export const updateUserProfile = async (
   }
 
   await db.update(schema.usersTable).set(updates).where(eq(schema.usersTable.id, userId));
+  if (updates.passwordHash) {
+    await invalidateOtherSessions(userId, currentToken);
+  }
 
   return { id: user.id, username: updates.username || user.username };
 };

@@ -1,9 +1,11 @@
+import http from 'node:http';
+import https from 'node:https';
+
 import type {
   GotifyProviderConfig,
   WebhookProviderConfig
 } from '#lib/domain/notification-provider';
-
-/* global RequestInit */
+import { assertAllowedHost, guardedLookup } from '#server/utils/outbound-guard';
 
 export type ProviderSendResult = { success: boolean; error?: string };
 
@@ -27,17 +29,40 @@ export function buildWebhookHeaders(config: WebhookProviderConfig): Record<strin
   return headers;
 }
 
+type OutboundRequest = { method: string; headers: Record<string, string>; body: string };
+
+// node:http rather than fetch: it takes a lookup guard and does not follow redirects.
+function send(url: string, { method, headers, body }: OutboundRequest) {
+  const target = new URL(url);
+  assertAllowedHost(target.hostname);
+  const client = target.protocol === 'https:' ? https : http;
+
+  return new Promise<http.IncomingMessage>((resolve, reject) => {
+    client
+      .request(
+        target,
+        { method, headers, lookup: guardedLookup, signal: AbortSignal.timeout(30_000) },
+        (response) => {
+          response.resume();
+          resolve(response);
+        }
+      )
+      .on('error', reject)
+      .end(body);
+  });
+}
+
 async function post(
   url: string,
-  init: RequestInit,
+  init: OutboundRequest,
   fallbackError: string
 ): Promise<ProviderSendResult> {
   try {
-    const response = await fetch(url, init);
+    const { statusCode = 0, statusMessage } = await send(url, init);
 
-    return response.ok
+    return statusCode >= 200 && statusCode < 300
       ? { success: true }
-      : { success: false, error: `HTTP ${response.status}: ${response.statusText}` };
+      : { success: false, error: `HTTP ${statusCode}: ${statusMessage}` };
   } catch (error) {
     return { success: false, error: (error as Error).message || fallbackError };
   }
