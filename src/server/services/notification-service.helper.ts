@@ -14,7 +14,7 @@ export type GeneratedNotification = {
   channel: NotificationChannel;
   message: string;
   source: NotificationSource;
-  dueDate: string;
+  dueDate: string | null;
   notificationKey: string;
 };
 
@@ -82,12 +82,13 @@ export function getDaysUntil(targetDate: Date): number {
   return Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
 }
 
-export function formatDate(dateString: string | Date): string {
+export function formatDate(dateString: string | Date, timeZone?: string): string {
   const date = typeof dateString === 'string' ? new Date(dateString) : dateString;
   return date.toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
-    day: 'numeric'
+    day: 'numeric',
+    timeZone
   });
 }
 
@@ -117,6 +118,6 @@ export function sortNotificationsByDueDate(
   notifications: GeneratedNotification[]
 ): GeneratedNotification[] {
   return notifications.sort(
-    (a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()
+    (a, b) => (a.dueDate ? Date.parse(a.dueDate) : 0) - (b.dueDate ? Date.parse(b.dueDate) : 0)
   );
 }

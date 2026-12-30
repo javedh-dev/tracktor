@@ -162,6 +162,13 @@
       "when": 1794105430907,
       "tag": "20261108023710_normalize-lpg-unit",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1796997837835,
+      "tag": "20261211140357_maintenance_task_catalogue",
+      "breakpoints": true
     }
   ]
 }

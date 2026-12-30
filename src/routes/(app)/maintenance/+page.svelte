@@ -13,6 +13,7 @@
   import { reminderStore } from '#stores/reminder.svelte';
   import { ACCENT } from '#lib/helper/accent-color.helper';
   import MaintenenceLogTab from '#feature/maintenance/MaintenenceLogTab.svelte';
+  import MaintenanceTasksTab from '#feature/maintenance/MaintenanceTasksTab.svelte';
   import MaintenanceTimeline from '#feature/maintenance/MaintenanceTimeline.svelte';
   import { Features } from '#lib/helper/feature.helper';
   import FeaturePageShell from '#feature/shared/FeaturePageShell.svelte';
@@ -30,6 +31,7 @@
     maintenance_stat_total_spent,
     maintenance_stat_due_soon,
     maintenance_tab_overview,
+    maintenance_tasks_title,
     maintenance_tab_history
   } from '#lib/paraglide/messages';
 
@@ -44,6 +46,7 @@
       lastScopeKey = scopeKey;
       maintenanceStore.refreshMaintenanceLogs(vehicleId);
       reminderStore.refreshReminders(vehicleId);
+      maintenanceStore.refreshCatalogue();
     }
   });
 
@@ -58,9 +61,19 @@
       .sort((a, b) => a.dueDate.getTime() - b.dueDate.getTime())
   );
 
+  const scopedSchedules = $derived(
+    (maintenanceStore.catalogue?.schedules ?? []).filter(
+      (schedule) => !scope.vehicleId || schedule.vehicleId === scope.vehicleId
+    )
+  );
+
   // Single-vehicle stats
   const lastServiceDate = $derived(logs.length > 0 ? logs[0].date : null);
-  const nextServiceDate = $derived(upcomingReminders[0]?.dueDate ?? null);
+  const nextServiceDate = $derived.by(() => {
+    const dates = scopedSchedules.flatMap(({ nextDate }) => (nextDate ? [new Date(nextDate)] : []));
+    if (upcomingReminders[0]) dates.push(upcomingReminders[0].dueDate);
+    return dates.sort((a, b) => a.getTime() - b.getTime())[0] ?? null;
+  });
   const currentOdometer = $derived(scope.vehicle?.odometer ?? logs[0]?.odometer ?? 0);
 
   // Fleet-wide stats
@@ -71,6 +84,14 @@
     const vehicleIds = new Set(
       upcomingReminders.filter((r) => r.dueDate.getTime() <= dueSoonMs).map((r) => r.vehicleId)
     );
+    for (const schedule of scopedSchedules) {
+      if (
+        schedule.shouldNotify ||
+        (schedule.nextDate && Date.parse(schedule.nextDate) <= dueSoonMs)
+      ) {
+        vehicleIds.add(schedule.vehicleId);
+      }
+    }
     return vehicleIds.size;
   });
 </script>
@@ -127,8 +148,9 @@
   {/if}
 
   <Tabs.Root value="overview" class="w-full">
-    <Tabs.List class="grid w-full max-w-xs grid-cols-2">
+    <Tabs.List class="grid w-full max-w-md grid-cols-3">
       <Tabs.Trigger value="overview">{maintenance_tab_overview()}</Tabs.Trigger>
+      <Tabs.Trigger value="tasks">{maintenance_tasks_title()}</Tabs.Trigger>
       <Tabs.Trigger value="history">{maintenance_tab_history()}</Tabs.Trigger>
     </Tabs.List>
 
@@ -140,6 +162,10 @@
           isFleet={scope.isFleet}
         />
       </div>
+    </Tabs.Content>
+
+    <Tabs.Content value="tasks">
+      <MaintenanceTasksTab vehicleId={scope.vehicleId} />
     </Tabs.Content>
 
     <Tabs.Content value="history">
