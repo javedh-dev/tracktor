@@ -3,7 +3,7 @@ import { Status } from '../exceptions/AppError';
 import * as schema from '../db/schema/index';
 import { db } from '../db/index';
 import { eq, inArray } from 'drizzle-orm';
-import { convertMileage } from '#lib/domain/fuel/mileage';
+import { convertMileage, convertMileageToStorage } from '#lib/domain/fuel/mileage';
 import { requireRecord } from './service-response.helper';
 
 export const getAppConfigs = async () => {
@@ -36,6 +36,22 @@ export const getMileageConverter = async () => {
       ? mileage
       : parseFloat(
           convertMileage(mileage, c.mileageUnitFormat, c.unitOfDistance, c.unitOfVolume).toFixed(2)
+        );
+};
+
+export const getMileageStorageConverter = async () => {
+  const rows = await getConfigsByKeys(['mileageUnitFormat', 'unitOfDistance', 'unitOfVolume']);
+  const c = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  return (mileage: number | null, fuelType?: string | null) =>
+    mileage === null || fuelType === 'electric'
+      ? mileage
+      : parseFloat(
+          convertMileageToStorage(
+            mileage,
+            c.mileageUnitFormat,
+            c.unitOfDistance,
+            c.unitOfVolume
+          ).toFixed(4)
         );
 };
 

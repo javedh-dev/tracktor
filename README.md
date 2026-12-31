@@ -91,6 +91,8 @@ PRs and issues are welcome — read the [contributing guide](./docs/contributing
 
 MIT — see [LICENSE](LICENSE).
 
+HEIC and HEIF previews use [heic-to](https://github.com/hoppergee/heic-to), which is LGPL-3.0. See [third-party notices](./static/third-party-notices.txt).
+
 ## Contributors
 
 <a href="https://github.com/javedh-dev/tracktor/graphs/contributors">

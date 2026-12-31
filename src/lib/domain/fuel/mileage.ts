@@ -91,6 +91,32 @@ export function convertMileage(
   return distancePerFuel;
 }
 
+/** Converts the configured display format back to the stored distance-per-fuel basis. */
+export function convertMileageToStorage(
+  displayMileage: number,
+  format: string | undefined,
+  distanceUnit: string | undefined,
+  volumeUnit: string | undefined
+): number {
+  if (format === 'fuel-per-distance') return 100 / displayMileage;
+  if (format === 'uk-mpg' && distanceUnit === 'mile' && volumeUnit === 'liter') {
+    return displayMileage / 4.546;
+  }
+  return displayMileage;
+}
+
+export function getMileageDomainWithExpected(
+  values: Array<number | null | undefined>,
+  expectedValues: Array<number | null | undefined>
+): [number, number] | undefined {
+  const isFiniteNumber = (value: number | null | undefined): value is number =>
+    typeof value === 'number' && Number.isFinite(value);
+  const expected = expectedValues.filter(isFiniteNumber);
+  if (!expected.length) return undefined;
+  const actual = values.filter(isFiniteNumber);
+  return [0, Math.max(...actual, ...expected)];
+}
+
 export function computeTotalDistance(fuelLogs: FuelLogInput[]): number {
   const windows = [...findMileageWindows(fuelLogs).values()];
   return windows.reduce((sum, w) => sum + w.distance, 0);

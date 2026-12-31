@@ -81,11 +81,13 @@ export function generatePlainTextDigest(
     text += `${'-'.repeat(40)}\n`;
 
     group.notifications.forEach((notification, index) => {
-      const daysInfo = getDaysUntilDue(notification.dueDate);
       text += `${index + 1}. ${notification.message}\n`;
       text += `   Type: ${group.label}\n`;
-      text += `   Due: ${formatDate(notification.dueDate)}\n`;
-      text += `   Status: ${daysInfo.label}\n`;
+      if (notification.dueDate) {
+        const daysInfo = getDaysUntilDue(notification.dueDate);
+        text += `   Due: ${formatDate(notification.dueDate)}\n`;
+        text += `   Status: ${daysInfo.label}\n`;
+      }
       if (index < group.notifications.length - 1) {
         text += '\n';
       }
@@ -112,8 +114,11 @@ export function generateHtmlDigest(
     .map((group) => {
       const notificationsHtml = group.notifications
         .map((notification, index) => {
+          const message = `${index + 1}. ${escapeHtml(notification.message)}`;
+          if (!notification.dueDate) return message;
+
           const daysInfo = getDaysUntilDue(notification.dueDate);
-          return `${index + 1}. ${escapeHtml(notification.message)}<br>Due: ${formatDate(notification.dueDate)}<br>Status: <strong>${escapeHtml(daysInfo.label)}</strong>`;
+          return `${message}<br>Due: ${formatDate(notification.dueDate)}<br>Status: <strong>${escapeHtml(daysInfo.label)}</strong>`;
         })
         .join('<br><br>');
 
