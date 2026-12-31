@@ -7,6 +7,8 @@
   import StatCard from '#dashboard/StatCard.svelte';
   import type { DashboardSummary } from '#lib/domain/dashboard';
   import { formatCurrency, formatDistance, getDistanceUnit } from '#lib/helper/format.helper';
+  import { formatFuelTotals } from '#lib/helper/unit.helper';
+  import configs from '#stores/config.svelte';
 
   let {
     summary,
@@ -27,9 +29,7 @@
           ? formatDistance(summary.fleet.totalDistance)
           : '--';
       case 'fuel-used':
-        return summary && summary.fleet.totalFuelUsed > 0
-          ? `${summary.fleet.totalFuelUsed.toFixed(1)} L`
-          : '--';
+        return formatFuelTotals(summary?.fleet.fuelUsed ?? [], configs) || '--';
       case 'total-expenses':
         return summary && summary.fleet.totalExpenses > 0
           ? formatCurrency(summary.fleet.totalExpenses)
