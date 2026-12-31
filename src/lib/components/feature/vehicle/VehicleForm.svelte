@@ -117,7 +117,7 @@
   encType="multipart/form-data"
   class="w-full"
 >
-  <fieldset class="flex flex-col gap-4" disabled={processing}>
+  <fieldset class="flex min-w-0 flex-col gap-4" disabled={processing}>
     <Form.Field {form} name="image" class="w-full">
       <Form.Control>
         {#snippet children({ props })}
@@ -135,7 +135,7 @@
       </Form.Control>
       <Form.FieldErrors />
     </Form.Field>
-    <div class="flex w-full flex-row gap-4">
+    <div class="flex w-full flex-col gap-4 sm:flex-row">
       <Form.Field {form} name="make" class="w-full">
         <Form.Control>
           {#snippet children({ props })}
@@ -172,7 +172,7 @@
         <Form.FieldErrors />
       </Form.Field>
     </div>
-    <div class="flex w-full flex-row gap-4">
+    <div class="flex w-full flex-col gap-4 sm:flex-row">
       <Form.Field {form} name="year" class="w-full">
         <Form.Control>
           {#snippet children({ props })}
@@ -229,7 +229,7 @@
         <Form.FieldErrors />
       </Form.Field>
     </div>
-    <div class="flex w-full flex-row gap-4">
+    <div class="flex w-full flex-col gap-4 sm:flex-row">
       <Form.Field {form} name="vehicleType" class="w-full">
         <Form.Control>
           {#snippet children({ props })}
@@ -290,7 +290,7 @@
         <Form.FieldErrors />
       </Form.Field>
     </div>
-    <div class="flex w-full flex-row gap-4">
+    <div class="flex w-full flex-col gap-4 sm:flex-row">
       <Form.Field {form} name="odometer" class="w-full">
         <Form.Control>
           {#snippet children({ props })}
