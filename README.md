@@ -91,7 +91,7 @@ PRs and issues are welcome — read the [contributing guide](./docs/contributing
 
 MIT — see [LICENSE](LICENSE).
 
-HEIC and HEIF previews use [heic-to](https://github.com/hoppergee/heic-to). Its [source releases](https://github.com/hoppergee/heic-to/tags) include the [LGPL license](https://github.com/hoppergee/heic-to/blob/main/LICENSE).
+HEIC and HEIF previews use [heic-to](https://github.com/hoppergee/heic-to), which is LGPL-3.0. See [third-party notices](./static/third-party-notices.txt).
 
 ## Contributors
 
