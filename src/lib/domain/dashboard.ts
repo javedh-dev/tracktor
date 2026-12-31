@@ -61,7 +61,8 @@ export interface DashboardSummary {
   fleet: {
     totalVehicles: number;
     totalDistance: number;
-    totalFuelUsed: number;
+    /** One entry per fill-up: units differ by fuel type, so the client totals them. */
+    fuelUsed: Array<{ fuelAmount: number | null; fuelType: string }>;
     totalExpenses: number;
     costPerDistance: number | null;
   };

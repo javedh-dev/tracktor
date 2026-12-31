@@ -6,7 +6,7 @@
   import Shield from '@lucide/svelte/icons/shield';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
   import { formatDistanceToNow } from 'date-fns';
-  import { formatCurrency } from '#lib/helper/format.helper';
+  import { formatCurrency, formatFuel } from '#lib/helper/format.helper';
   import type { VehicleActivityEntry, VehicleHubSummary } from '#lib/domain/vehicle';
   import * as m from '#lib/paraglide/messages';
   import { ACCENT } from '#lib/helper/accent-color.helper';
@@ -53,7 +53,7 @@
     switch (entry.kind) {
       case 'fuel':
         return [
-          entry.fuelAmount ? `${entry.fuelAmount}L` : null,
+          entry.fuelAmount ? formatFuel(entry.fuelAmount, vehicle.fuelType) : null,
           entry.cost ? formatCurrency(entry.cost) : null
         ]
           .filter(Boolean)

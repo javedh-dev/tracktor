@@ -1,5 +1,7 @@
 import { db } from '../db/index';
-import { getMileageConverter } from './configService';
+import { getConfigsByKeys, getMileageConverter } from './configService';
+import type { FormatConfig } from '#lib/helper/date.helper';
+import { formatFuel } from '#lib/helper/unit.helper';
 import {
   computeAverageMileage,
   computeTotalDistance,
@@ -201,14 +203,14 @@ function buildVehicleSummaries(
 
 function buildFleetSection(
   vehicles: VehicleSummary[],
-  totalFuelUsed: number
+  fuelUsed: DashboardSummary['fleet']['fuelUsed']
 ): DashboardSummary['fleet'] {
   const totalDistance = vehicles.reduce((sum, v) => sum + v.totalDistance, 0);
   const totalExpenses = vehicles.reduce((sum, v) => sum + v.totalExpenses, 0);
   return {
     totalVehicles: vehicles.length,
     totalDistance,
-    totalFuelUsed,
+    fuelUsed,
     totalExpenses,
     costPerDistance:
       totalDistance > 0 ? parseFloat((totalExpenses / totalDistance).toFixed(2)) : null
@@ -330,7 +332,7 @@ function buildComplianceSection(
   };
 }
 
-function buildActivitySection(raw: RawData): ActivityEntry[] {
+function buildActivitySection(raw: RawData, unitConfig: FormatConfig): ActivityEntry[] {
   const vehicleMap = new Map(raw.vehicles.map((v) => [v.id, v]));
   const vehicleName = (vehicleId: string) => {
     const vehicle = vehicleMap.get(vehicleId);
@@ -343,7 +345,9 @@ function buildActivitySection(raw: RawData): ActivityEntry[] {
     vehicleId: l.vehicleId,
     vehicleName: vehicleName(l.vehicleId),
     date: l.date,
-    description: l.fuelAmount ? `${l.fuelAmount.toFixed(1)}L fill-up` : 'Fuel log',
+    description: l.fuelAmount
+      ? `${formatFuel(l.fuelAmount, vehicleMap.get(l.vehicleId)?.fuelType ?? 'petrol', unitConfig)} fill-up`
+      : 'Fuel log',
     cost: l.cost
   }));
 
@@ -365,14 +369,22 @@ function buildActivitySection(raw: RawData): ActivityEntry[] {
 export async function getDashboardSummary(): Promise<DashboardSummary> {
   const raw = await fetchRawData();
   const vehicles = buildVehicleSummaries(raw, await getMileageConverter());
-  const totalFuelUsed = raw.fuelLogs.reduce((sum, l) => sum + (l.fuelAmount || 0), 0);
+  const fuelTypes = new Map(raw.vehicles.map((v) => [v.id, v.fuelType]));
+  const fuelUsed = raw.fuelLogs.map((l) => ({
+    fuelAmount: l.fuelAmount,
+    fuelType: fuelTypes.get(l.vehicleId) ?? 'petrol'
+  }));
+  const unitRows = await getConfigsByKeys(['locale', 'unitOfVolume', 'unitOfLpg', 'unitOfCng']);
+  const unitConfig = Object.fromEntries(
+    unitRows.map((r) => [r.key, r.value])
+  ) as unknown as FormatConfig;
 
   return {
-    fleet: buildFleetSection(vehicles, totalFuelUsed),
+    fleet: buildFleetSection(vehicles, fuelUsed),
     expenses: buildExpensesSection(raw),
     fuel: buildFuelSection(raw),
     compliance: buildComplianceSection(raw, vehicles),
     vehicles,
-    activity: buildActivitySection(raw)
+    activity: buildActivitySection(raw, unitConfig)
   };
 }

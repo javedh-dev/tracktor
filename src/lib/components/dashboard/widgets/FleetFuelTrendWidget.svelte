@@ -5,7 +5,7 @@
   import { fuelLogStore } from '#stores/fuel-log.svelte';
   import { vehicleStore } from '#stores/vehicle.svelte';
   import { getLocale } from '#lib/paraglide/runtime.js';
-  import { formatDate } from '#lib/helper/format.helper';
+  import { formatDate, formatFuel, getFuelUnit } from '#lib/helper/format.helper';
 
   let { loading }: { loading: boolean } = $props();
 
@@ -25,6 +25,14 @@
   );
 
   const chartData = $derived(calculateFuelAmountData(filteredLogs));
+
+  // One axis can only carry one unit; with mixed units show bare numbers.
+  const fuelType = $derived.by(() => {
+    const types = filteredLogs.map(
+      (log) => vehicleStore.vehicles?.find((v) => v.id === log.vehicleId)?.fuelType ?? 'petrol'
+    );
+    return new Set(types.map(getFuelUnit)).size === 1 ? types[0] : null;
+  });
 </script>
 
 <AreaChart
@@ -34,7 +42,7 @@
   title="Fleet Fuel Trend"
   color="var(--chart-1)"
   loading={loading || fuelLogStore.processing}
-  valueFormatter={(value: number) => `${value.toFixed(1)} L`}
+  valueFormatter={(value: number) => (fuelType ? formatFuel(value, fuelType) : value.toFixed(1))}
   xFormatter={(value: Date) => formatDate(value)}
   xAxisFormatter={(value: Date) => value.toLocaleDateString(getLocale(), { month: 'short' })}
 >
